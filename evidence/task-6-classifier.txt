@@ -1,0 +1,5 @@
+content+metadata  features= 341 PR-AUC=0.996 F1=0.976
+   top by gain: ['Level_FATAL', 'tok_data', 'tok_program', 'tok_ciostream', 'tok_rts']
+content_only      features= 331 PR-AUC=0.995 F1=0.976
+   top by gain: ['tok_data', 'tok_ciostream', 'tok_lustre', 'tok_reason', 'tok_network']
+Saved artifacts/metrics_logs.json
