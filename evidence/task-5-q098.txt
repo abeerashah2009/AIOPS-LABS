@@ -1,0 +1,2 @@
+Autoencoder ROC-AUC=0.883 PR-AUC=0.326 thr=0.1778 detected=True first=2014-02-09 12:05:00 FA episodes=4 (0.21/day)
+IsolationFor ROC-AUC=0.991 PR-AUC=0.875 detected=True first=2014-02-07 18:50:00 FA episodes=13 (0.70/day)

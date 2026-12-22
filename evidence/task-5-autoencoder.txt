@@ -1,0 +1,13 @@
+2026/12/22 10:33:48 INFO mlflow.tracking._tracking_service.client: 🏃 View run autoencoder-vs-iforest at: http://localhost:5000/#/experiments/1/runs/a037e1ba078d4b59aa09a360c7490289.
+2026/12/22 10:33:48 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+windows total=22660 train(normal)=15484 test=5370
+epoch  1 train_mse=0.4966 val_mse=0.5221
+epoch  5 train_mse=0.0601 val_mse=0.0697
+epoch 10 train_mse=0.0246 val_mse=0.0275
+epoch 15 train_mse=0.0195 val_mse=0.0219
+epoch 20 train_mse=0.0180 val_mse=0.0199
+epoch 25 train_mse=0.0123 val_mse=0.0134
+
+Autoencoder ROC-AUC=0.883 PR-AUC=0.326 thr=0.1778 detected=True first=2014-02-09 12:05:00 FA episodes=4 (0.21/day)
+IsolationFor ROC-AUC=0.991 PR-AUC=0.875 detected=True first=2014-02-07 18:50:00 FA episodes=13 (0.70/day)
+Saved artifacts/metrics_unsupervised.json
