@@ -1,0 +1,12 @@
+{
+  "name": "machine-temp-anomaly",
+  "aliases": [
+    {
+      "alias": "champion",
+      "version": "1"
+    }
+  ],
+  "latest": [
+    "1"
+  ]
+}

@@ -1,0 +1,79 @@
+2026/12/22 10:28:57 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-00 at: http://localhost:5000/#/experiments/1/runs/9104e90cce014ca1a7cfcbfffb039af3.
+2026/12/22 10:28:57 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:28:59 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-01 at: http://localhost:5000/#/experiments/1/runs/8f96a2c50add4bbdacd3fc3414de239f.
+2026/12/22 10:28:59 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:28:59 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-02 at: http://localhost:5000/#/experiments/1/runs/e1e661aacb8a471bb15d05e163479594.
+2026/12/22 10:28:59 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:00 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-03 at: http://localhost:5000/#/experiments/1/runs/a93769acaddb45c191426428cdd40d86.
+2026/12/22 10:29:00 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:01 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-04 at: http://localhost:5000/#/experiments/1/runs/711421dd6b344db287a7ed2f3e4f241f.
+2026/12/22 10:29:01 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:02 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-05 at: http://localhost:5000/#/experiments/1/runs/a5b1e2794b08482dbdb2941d77efa0cb.
+2026/12/22 10:29:02 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:02 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-06 at: http://localhost:5000/#/experiments/1/runs/bd04395aa8a84bc5a8f5cba6fd1c594c.
+2026/12/22 10:29:02 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:03 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-07 at: http://localhost:5000/#/experiments/1/runs/b86cdd606910427a99aa280d9e490161.
+2026/12/22 10:29:03 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:05 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-08 at: http://localhost:5000/#/experiments/1/runs/2fc40fab340449c6bbd70a8ad28d2949.
+2026/12/22 10:29:05 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:06 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-09 at: http://localhost:5000/#/experiments/1/runs/37d187f29221484b8a48b9bad060d31c.
+2026/12/22 10:29:06 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:07 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-10 at: http://localhost:5000/#/experiments/1/runs/fa554bef67dd43c5a549aaa17da81ca0.
+2026/12/22 10:29:07 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:08 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-11 at: http://localhost:5000/#/experiments/1/runs/0b6c535e1b694174bcb92c6dab1f5f7d.
+2026/12/22 10:29:08 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:08 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-12 at: http://localhost:5000/#/experiments/1/runs/b53479fa18cc46cd9ade94fdbf5e133a.
+2026/12/22 10:29:08 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:09 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-13 at: http://localhost:5000/#/experiments/1/runs/aa1901328845450c8e5ce8bceddcd3cf.
+2026/12/22 10:29:09 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:10 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-14 at: http://localhost:5000/#/experiments/1/runs/d401cf3c45c444a5b6b7b6d227e5d8cd.
+2026/12/22 10:29:10 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:11 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-15 at: http://localhost:5000/#/experiments/1/runs/04be606e1d85474aa2cf28bfea0600b0.
+2026/12/22 10:29:11 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:12 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-16 at: http://localhost:5000/#/experiments/1/runs/8a0725a2f6de44c289cac2914f419e49.
+2026/12/22 10:29:12 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:13 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-17 at: http://localhost:5000/#/experiments/1/runs/964747fb6586400f8c9c551a7597fe7d.
+2026/12/22 10:29:13 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:15 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-18 at: http://localhost:5000/#/experiments/1/runs/af8de815cd874c89aaf07a82429c67c9.
+2026/12/22 10:29:15 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:17 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-19 at: http://localhost:5000/#/experiments/1/runs/21c3c8c4364f40d7a6a6770066b5e874.
+2026/12/22 10:29:17 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:18 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-20 at: http://localhost:5000/#/experiments/1/runs/4b87d5211a8b42548c4545f894f6e1b7.
+2026/12/22 10:29:18 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:18 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-21 at: http://localhost:5000/#/experiments/1/runs/d56242f4f9c147b6bfbe7dfa0210b036.
+2026/12/22 10:29:18 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:19 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-22 at: http://localhost:5000/#/experiments/1/runs/14d7b30305ca4d2ab51acc48160f9fb9.
+2026/12/22 10:29:19 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:20 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-23 at: http://localhost:5000/#/experiments/1/runs/c4cad1c4b32041feb3e75f18521cbeca.
+2026/12/22 10:29:20 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:21 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-24 at: http://localhost:5000/#/experiments/1/runs/3e8a6249c109457e97de5908007277dd.
+2026/12/22 10:29:21 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:22 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-25 at: http://localhost:5000/#/experiments/1/runs/a81799b5644a46cc92e14b0d350e71b0.
+2026/12/22 10:29:22 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:23 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-26 at: http://localhost:5000/#/experiments/1/runs/00fcfde658ee4c2eb39fca72b21fe021.
+2026/12/22 10:29:23 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:24 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-27 at: http://localhost:5000/#/experiments/1/runs/a52c42ccf7b240ae9ad0598a9ee58342.
+2026/12/22 10:29:24 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:25 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-28 at: http://localhost:5000/#/experiments/1/runs/1173755d5e5e455f8ab6181b12a0f8ce.
+2026/12/22 10:29:25 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+2026/12/22 10:29:26 INFO mlflow.tracking._tracking_service.client: 🏃 View run trial-29 at: http://localhost:5000/#/experiments/1/runs/10c705b00c184cca84334241fd9fe188.
+2026/12/22 10:29:26 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+Successfully registered model 'machine-temp-anomaly'.
+2026/12/22 10:29:33 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: machine-temp-anomaly, version 1
+Created version '1' of model 'machine-temp-anomaly'.
+Best validation PR-AUC: 0.619
+Best params: {
+ "n_estimators": 250,
+ "learning_rate": 0.0010285022663326562,
+ "num_leaves": 26,
+ "min_child_samples": 46,
+ "subsample": 0.9182402312280954,
+ "colsample_bytree": 0.5890743630773815,
+ "reg_lambda": 0.0027335352381469224
+}
+Test ROC-AUC=0.865 Test PR-AUC=0.299
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 24.99it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 47.73it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 55.59it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00,  9.42it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00,  9.42it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00,  9.42it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00,  9.42it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00,  9.42it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 15.61it/s]
+2026/12/22 10:29:34 INFO mlflow.tracking._tracking_service.client: 🏃 View run optuna-lightgbm at: http://localhost:5000/#/experiments/1/runs/4878bd2e9c5a4ab480fb0de760bcef17.
+2026/12/22 10:29:34 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+Registered machine-temp-anomaly version 1 with alias 'champion'
+Saved tuned model and metrics.
