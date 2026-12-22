@@ -5,3 +5,18 @@ artifacts/*.joblib
 artifacts/*.pt
 __pycache__/
 *.log
+
+# Generated experiment outputs
+artifacts/*.png
+artifacts/*.csv
+artifacts/*.json
+artifacts/*.joblib
+artifacts/*.pt
+
+# Local serving and request files
+serve.log
+serve.pid
+payload.json
+payload_meta.json
+prediction.json
+bad.json
