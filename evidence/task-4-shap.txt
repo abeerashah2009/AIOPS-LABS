@@ -1,0 +1,33 @@
+/home/ubuntu/AIOPS-LABS/Lab_1_Advanced_ML_for_AIOps_Gradient_Boosting_Autoencoder_Anomaly_Detection_and_Explainability/.venv/lib/python3.12/site-packages/shap/explainers/_tree.py:448: UserWarning: LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray
+  warnings.warn('LightGBM binary classifier with TreeExplainer shap values output has changed to a list of ndarray')
+2026/12/22 10:31:45 INFO mlflow.tracking._tracking_service.client: 🏃 View run shap-explanations at: http://localhost:5000/#/experiments/1/runs/a67b988d9bb140afa76f765bdfc4349c.
+2026/12/22 10:31:45 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://localhost:5000/#/experiments/1.
+SHAP matrix shape: (5370, 17)
+Max additivity error: 8.44e-15
+
+Global importance (mean |SHAP|, log-odds):
+roll_std_288        0.1231
+dayofweek           0.1061
+roll_mean_288       0.0961
+roll_mean_36        0.0564
+roll_mean_12        0.0229
+hour                0.0226
+zscore_288          0.0167
+lag_12              0.0161
+roll_std_36         0.0124
+value               0.0100
+lag_6               0.0065
+lag_1               0.0054
+dev_from_mean_36    0.0048
+lag_3               0.0036
+roll_std_12         0.0031
+diff_12             0.0020
+diff_1              0.0000
+
+Top alarm at 2014-02-03 06:25:00  p=0.301  true label=0
+               value   shap
+roll_std_288  15.579  0.453
+roll_mean_36  55.952  0.312
+dayofweek      0.000  0.270
+roll_mean_12  54.432  0.123
+lag_12        55.540  0.079
