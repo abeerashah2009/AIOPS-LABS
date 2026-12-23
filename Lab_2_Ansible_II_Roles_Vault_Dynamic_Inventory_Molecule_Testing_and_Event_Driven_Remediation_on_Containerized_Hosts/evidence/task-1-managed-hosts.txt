@@ -1,0 +1,37 @@
+AIOps Ansible II - Lab 2
+Task 1: Containerized Managed Hosts
+2026-12-23T06:28:30+00:00
+
+Docker Compose status:
+NAME      IMAGE                      COMMAND                  SERVICE   CREATED          STATUS          PORTS
+db1       aiops/managed-node:24.04   "/usr/sbin/sshd -D -e"   db1       18 seconds ago   Up 17 seconds   8080/tcp, 127.0.0.1:2223->22/tcp
+web1      aiops/managed-node:24.04   "/usr/sbin/sshd -D -e"   web1      18 seconds ago   Up 17 seconds   127.0.0.1:2221->22/tcp, 127.0.0.1:8081->8080/tcp
+web2      aiops/managed-node:24.04   "/usr/sbin/sshd -D -e"   web2      18 seconds ago   Up 17 seconds   127.0.0.1:2222->22/tcp, 127.0.0.1:8082->8080/tcp
+
+SSH connectivity:
+web1
+sudo-ok
+Python 3.12.3
+web2
+sudo-ok
+Python 3.12.3
+db1
+sudo-ok
+Python 3.12.3
+
+Docker labels:
+{
+  "com.aiops.env": "prod",
+  "com.aiops.lab": "ansible2",
+  "com.aiops.role": "web"
+}
+{
+  "com.aiops.env": "prod",
+  "com.aiops.lab": "ansible2",
+  "com.aiops.role": "web"
+}
+{
+  "com.aiops.env": "prod",
+  "com.aiops.lab": "ansible2",
+  "com.aiops.role": "db"
+}

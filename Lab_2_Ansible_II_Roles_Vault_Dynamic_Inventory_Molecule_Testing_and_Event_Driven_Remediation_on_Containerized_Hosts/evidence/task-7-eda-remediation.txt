@@ -1,0 +1,24 @@
+TASK 7 - EVENT-DRIVEN REMEDIATION
+2026-12-23T06:46:03+00:00
+
+Alertmanager status:
+ready
+0.27.0
+
+Rulebook listener:
+LISTEN 0      128               0.0.0.0:5000       0.0.0.0:*
+
+EDA remediation and resolution:
+[0;32m    "msg": "Remediating web1 for alert WebappDown"[0m
+PLAY RECAP *********************************************************************
+RESOLVED WebappDown on web1
+
+Web1 health:
+{"status":"ok","host":"web1","version":"1.4.2"}
+Remediation audit:
+2026-12-23T06:45:32.955260 nginx remediated by EDA
+
+Rulebook lint:
+
+[32mPassed[0m: 0 failure(s), 0 warning(s) on 2 files. Profile 'production' was required, and it passed.
+[33mA new release of ansible-lint is available: [33m24.12.2[0m → [32m[34m]8;;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\26.11.1]8;;\[0m[/][0m Upgrade by running: [34mpip install --upgrade ansible-lint[0m[0m

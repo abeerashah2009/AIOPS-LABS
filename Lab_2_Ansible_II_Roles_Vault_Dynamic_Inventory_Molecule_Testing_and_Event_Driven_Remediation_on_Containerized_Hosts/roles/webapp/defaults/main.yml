@@ -1,0 +1,8 @@
+---
+webapp_packages:
+  - nginx
+webapp_port: 8080
+webapp_version: "1.0.0"
+webapp_conf_path: /etc/nginx/sites-available/webapp.conf
+webapp_api_token: "change-me-in-vault"
+webapp_allow_placeholder_token: false

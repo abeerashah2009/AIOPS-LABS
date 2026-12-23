@@ -1,0 +1,30 @@
+TASK 2 - DYNAMIC INVENTORY VERIFICATION
+2026-12-23T06:30:59+00:00
+ansible.eda                              1.4.7
+community.docker                         3.13.10
+
+@all:
+  |--@ungrouped:
+  |--@role_web:
+  |  |--web1
+  |  |--web2
+  |--@env_prod:
+  |  |--web1
+  |  |--db1
+  |  |--web2
+  |--@role_db:
+  |  |--db1
+
+{
+  "ansible_ssh_host": "127.0.0.1",
+  "ansible_ssh_port": "2221",
+  "ansible_user": "ansible",
+  "docker_name": "/web1"
+}
+
+web2 | SUCCESS => {"changed": false,"ping": "pong"}
+db1 | SUCCESS => {"changed": false,"ping": "pong"}
+web1 | SUCCESS => {"changed": false,"ping": "pong"}
+
+web1 | CHANGED | rc=0 | (stdout) root
+web2 | CHANGED | rc=0 | (stdout) root

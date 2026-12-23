@@ -1,0 +1,42 @@
+# Python environments
+ansible2/
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Ansible and EDA runtime
+*.retry
+*.log
+eda.pid
+
+# Molecule generated files
+.molecule/
+**/.molecule/
+**/molecule/**/.ansible/
+
+# Private credentials and secrets
+vault_pass*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+id_rsa
+id_ed25519
+
+# Generated archives and databases
+*.tar
+*.tar.gz
+*.zip
+*.sqlite
+*.db
+.ansible/

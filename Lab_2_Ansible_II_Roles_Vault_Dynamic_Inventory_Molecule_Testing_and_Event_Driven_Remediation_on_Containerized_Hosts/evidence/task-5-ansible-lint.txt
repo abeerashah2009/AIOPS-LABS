@@ -1,0 +1,17 @@
+TASK 5 - ANSIBLE LINT
+2026-12-23T06:35:41+00:00
+
+
+[32mPassed[0m: 0 failure(s), 0 warning(s) on 10 files. Profile 'production' was required, and it passed.
+[33mA new release of ansible-lint is available: [33m24.12.2[0m → [32m[34m]8;;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\26.11.1]8;;\[0m[/][0m Upgrade by running: [34mpip install --upgrade ansible-lint[0m[0m
+
+
+playbook: playbooks/legacy.yml
+
+TASK [Reload nginx] ************************************************************
+changed: [web2]
+changed: [web1]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+web2                       : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

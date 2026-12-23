@@ -1,0 +1,17 @@
+TASK 3 - WEBAPP ROLE BUILD
+2026-12-23T06:32:05+00:00
+
+roles/webapp/README.md
+roles/webapp/defaults/main.yml
+roles/webapp/handlers/main.yml
+roles/webapp/meta/main.yml
+roles/webapp/tasks/main.yml
+roles/webapp/templates/webapp.conf.j2
+
+- webapp, (unknown version)
+- webapp, (unknown version)
+
+1
+
+
+playbook: /dev/stdin

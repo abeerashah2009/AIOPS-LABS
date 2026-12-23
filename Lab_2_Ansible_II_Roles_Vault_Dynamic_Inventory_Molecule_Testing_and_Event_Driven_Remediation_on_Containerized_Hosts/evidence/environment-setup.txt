@@ -1,0 +1,47 @@
+AIOps Ansible II - Lab 2
+Environment Setup Verification
+2026-12-23T06:25:33+00:00
+
+Python:
+Python 3.12.3
+/home/ubuntu/AIOPS-LABS/Lab_2_Ansible_II_Roles_Vault_Dynamic_Inventory_Molecule_Testing_and_Event_Driven_Remediation_on_Containerized_Hosts/ansible2/bin/python
+
+Ansible:
+ansible [core 2.16.20]
+
+Ansible Lint:
+ansible-lint [1;36m24.12.2[0m using[1;30m ansible-core:[1;36m2.16.20[0m ansible-compat:[1;36m26.11.1[0m ruamel-yaml:[1;36m0.19.1[0m ruamel-yaml-clib:[1;36mNone[0m[0m
+
+Molecule:
+molecule [32m24.12.0[0m using python [1;36m3.12[0m
+    [33mansible[0m[2m:[0m[1;36m2.16.20[0m
+    [33mpodman[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins requiring collections: [0m[2;33mcontainers.podman[0m[2m>=[0m[1;2;36m1.7.0[0m[2m [0m[2;33mansible.posix[0m[2m>=[0m[1;2;36m1.3.0[0m
+    [33mazure[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins[0m
+    [33mdefault[0m[2m:[0m[1;36m24.12.0[0m[2m from molecule[0m
+    [33mcontainers[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins requiring collections: [0m[2;33mansible.posix[0m[2m>=[0m[1;2;36m1.3.0[0m[2m [0m[2;33mcommunity.docker[0m[2m>=[0m[1;2;36m1.9.1[0m[2m [0m[2;33mcontainers.podman[0m[2m>=[0m[1;2;36m1.8.1[0m
+    [33mgce[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins requiring collections: [0m[2;33mgoogle.cloud[0m[2m>=[0m[1;2;36m1.0.2[0m[2m [0m[2;33mcommunity.crypto[0m[2m>=[0m[1;2;36m1.8.0[0m
+    [33mopenstack[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins requiring collections: [0m[2;33mopenstack.cloud[0m[2m>=[0m[1;2;36m2.1.0[0m
+    [33mvagrant[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins[0m
+    [33mec2[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins[0m
+    [33mdocker[0m[2m:[0m[1;36m23.6.0[0m[2m from molecule_plugins requiring collections: [0m[2;33mcommunity.docker[0m[2m>=[0m[1;2;36m3.4.11[0m[2m [0m[2;33mansible.posix[0m[2m>=[0m[1;2;36m1.4.0[0m
+
+Event-Driven Ansible:
+ansible-rulebook [1.1.7]
+  Executable location = /home/ubuntu/AIOPS-LABS/Lab_2_Ansible_II_Roles_Vault_Dynamic_Inventory_Molecule_Testing_and_Event_Driven_Remediation_on_Containerized_Hosts/ansible2/bin/ansible-rulebook
+  Drools_jpy version = 0.3.10
+  Java home = /usr/lib/jvm/java-17-openjdk-amd64
+  Java version = 17.0.21.1
+  Ansible core version = 2.16.20
+  Python version = 3.12.3
+  Python executable = /home/ubuntu/AIOPS-LABS/Lab_2_Ansible_II_Roles_Vault_Dynamic_Inventory_Molecule_Testing_and_Event_Driven_Remediation_on_Containerized_Hosts/ansible2/bin/python3.12.real
+  Platform = Linux-7.0.0-1014-aws-x86_64-with-glibc2.39
+
+Docker:
+29.10.2
+Docker Compose version v5.8.1
+
+Java:
+openjdk version "17.0.21.1" 2026-11-17
+
+Python dependency check:
+No broken requirements found.

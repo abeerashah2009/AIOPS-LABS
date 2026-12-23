@@ -1,0 +1,22 @@
+TASK 4 - VAULT AND SITE PLAYBOOK
+2026-12-23T06:34:28+00:00
+Vault file header:
+$ANSIBLE_VAULT;1.1;AES256
+
+Idempotence:
+ok: [web1]
+ok: [web2]
+
+PLAY RECAP *********************************************************************
+db1                        : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+web1                       : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+web2                       : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+
+Health:
+{"status":"ok","host":"web1","version":"1.4.2"}
+Unauthenticated API status:
+401
+
+Nginx config mode:
+        "mode": "0640",

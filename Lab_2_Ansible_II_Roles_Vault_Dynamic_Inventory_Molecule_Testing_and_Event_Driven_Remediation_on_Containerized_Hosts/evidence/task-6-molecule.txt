@@ -1,0 +1,25 @@
+TASK 6 - MOLECULE DOCKER TEST
+2026-12-23T06:41:50+00:00
+
+Full Molecule test:
+PLAY RECAP *********************************************************************
+PLAY RECAP *********************************************************************
+PLAY RECAP *********************************************************************
+PLAY RECAP *********************************************************************
+[34mINFO    [0m Idempotence completed successfully.
+PLAY RECAP *********************************************************************
+[34mINFO    [0m Verifier completed successfully.
+PLAY RECAP *********************************************************************
+
+Intentional idempotence failure:
+TASK [webapp : Record deploy time (BAD - not idempotent)] **********************
+[33mchanged: [instance][0m
+[1;31mCRITICAL[0m Idempotence test failed because of the following tasks:
+*  => webapp : Record deploy time (BAD - not idempotent)
+
+Container cleanup:
+
+Role lint:
+
+[32mPassed[0m: 0 failure(s), 0 warning(s) on 10 files. Profile 'production' was required, and it passed.
+[33mA new release of ansible-lint is available: [33m24.12.2[0m → [32m[34m]8;;https://github.com/ansible/ansible-lint/releases/tag/v26.11.1\26.11.1]8;;\[0m[/][0m Upgrade by running: [34mpip install --upgrade ansible-lint[0m[0m
