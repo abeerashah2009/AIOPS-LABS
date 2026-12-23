@@ -1,0 +1,4 @@
+=== TASK 5 LINT VERIFICATION ===
+shellcheck_rc=0
+bash_syntax_rc=0
+python_syntax_rc=0

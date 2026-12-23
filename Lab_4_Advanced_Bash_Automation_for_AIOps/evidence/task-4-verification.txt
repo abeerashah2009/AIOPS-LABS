@@ -1,0 +1,48 @@
+=== TASK 4: MULTI-SOURCE COLLECTION ===
+--- 1. FILE SOURCE ---
+2026-12-23T07:54:21Z [INFO] aiops-detect: source=file events=1200
+minute	errors	total	avg_latency_ms	zscore	reasons
+2024-05-01T10:30	10	20	973.5	4.36	error_spike,high_latency
+2024-05-01T10:31	10	20	973.5	4.36	error_spike,high_latency
+2024-05-01T10:32	10	20	973.5	4.36	error_spike,high_latency
+2026-12-23T07:54:21Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-23T07:54:21Z [WARN] aiops-detect: alerting not configured yet (Task 5)
+file_rc=2
+--- 2. JOURNAL SOURCE ---
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+level=ERROR service=auth status=500 latency_ms=800 msg="db timeout"
+2026-12-23T07:54:21Z [INFO] aiops-detect: source=journal events=5
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-23T07:54	5	5	800.0	0.00	high_latency
+2026-12-23T07:54:21Z [WARN] aiops-detect: 1 anomalous minute(s) detected
+2026-12-23T07:54:21Z [WARN] aiops-detect: alerting not configured yet (Task 5)
+journal_rc=2
+--- 3. DOCKER HEALTHY SOURCE ---
+5ffa8f0f2d48d7cbd48a9ceb60533750c0fca7efa6e7ffbe3ca55884072edf90
+2026-12-23T07:54:25Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-23T07:54:26Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-23T07:54:27Z level=INFO service=web status=200 latency_ms=45 msg=ok
+2026-12-23T07:54:28Z [INFO] aiops-detect: source=docker events=7
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-23T07:54:28Z [INFO] aiops-detect: no anomalies detected
+docker_healthy_rc=0
+--- 4. DOCKER FAULT INJECTION (65 SECONDS) ---
+2026-12-23T07:55:33Z [INFO] aiops-detect: source=docker events=72
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-23T07:54	32	39	1238.8	-1.00	high_latency
+2026-12-23T07:55	33	33	1500.0	1.00	high_latency
+2026-12-23T07:55:33Z [WARN] aiops-detect: 2 anomalous minute(s) detected
+2026-12-23T07:55:33Z [WARN] aiops-detect: alerting not configured yet (Task 5)
+docker_fault_rc=2
+ls: /tmp/fault: No such file or directory
+--- 5. INVALID SOURCE CHECKS ---
+2026-12-23T07:55:33Z [ERROR] aiops-detect: cannot read log file: /nope
+missing_file_rc=1
+2026-12-23T07:55:33Z [ERROR] aiops-detect: container not running: does-not-exist
+missing_container_rc=1
+--- 6. FINAL LINT ---
+lint OK
+--- 7. FINAL SOURCE CHECKS ---
+file_rc=2
+journal_rc=2
+docker_rc=2

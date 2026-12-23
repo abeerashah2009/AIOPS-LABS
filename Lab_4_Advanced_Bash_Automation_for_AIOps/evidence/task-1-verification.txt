@@ -1,0 +1,39 @@
+TASK 1 - STRICT MODE, CLI, CONFIGURATION AND SHELLCHECK
+Wed Dec 23 07:50:11 UTC 2026
+
+=== FILE INVENTORY ===
+-rwxrwxr-x 1 ubuntu ubuntu 5.6K Dec 23 07:49 bin/aiops-detect
+-rw-rw-r-- 1 ubuntu ubuntu  238 Dec 23 07:49 etc/aiops.conf
+-rw-rw-r-- 1 ubuntu ubuntu  740 Dec 23 07:49 lib/common.sh
+-rw-rw-r-- 1 ubuntu ubuntu  172 Dec 23 07:49 scratch/bad.sh
+-rw-rw-r-- 1 ubuntu ubuntu  274 Dec 23 07:49 scratch/good.sh
+
+=== BASH SYNTAX ===
+All Bash syntax checks passed
+
+=== SHELLCHECK ===
+ShellCheck passed
+
+=== CONFIGURATION ===
+SOURCE=file
+LOG_FILE=/home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/data/app.log
+CONTAINER=aiops-app
+JOURNAL_TAG=aiops-demo
+SINCE_MINUTES=10
+Z_THRESHOLD=2.5
+MIN_ERRORS=3
+LATENCY_MS=500
+OUTPUT_FORMAT=json
+DRY_RUN=0
+WEBHOOK_URL=http://127.0.0.1:8080/alert
+ALERT_RETRIES=3
+STATE_DIR=/home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/state
+AIOPS_CONFIG=/home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/etc/aiops.conf
+
+=== CLI ERROR CODES ===
+-z abc => exit 64
+-q => exit 64
+-m => exit 64
+
+=== NOT-YET-IMPLEMENTED STAGE ===
+CLI before Task 3 => exit 1

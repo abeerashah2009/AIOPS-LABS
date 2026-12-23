@@ -1,0 +1,73 @@
+ADVANCED BASH AUTOMATION FOR AIOPS
+Environment Setup Evidence
+Date: 2026-12-23T07:46:07+00:00
+
+=== OS ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+=== USER ===
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),105(lxd)
+
+=== BASH ===
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+
+=== SHELLCHECK ===
+version: 0.9.0
+
+=== JQ ===
+jq-1.7
+
+=== BATS ===
+Bats 1.11.0
+
+=== DOCKER ===
+Client 29.9.0 / Server 29.9.0
+
+=== IMAGES ===
+docker: 'docker images' requires at most 1 argument
+
+Usage:  docker images [OPTIONS] [REPOSITORY[:TAG]]
+
+Run 'docker images --help' for more information
+
+=== PROJECT STRUCTURE ===
+.
+./bin
+./data
+./etc
+./evidence
+./lib
+./scratch
+./state
+./tests
+./webhook
+./webhook/data
+
+=== CORRECTED DOCKER IMAGE VERIFICATION ===
+IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.19   6baf43584bcb       11.6MB         3.51MB
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.12-slim   d348349087e7        180MB         45.5MB
+
+=== JQ VERSION ===
+jq-1.7
+
+=== GROUP CONFIGURATION ===
+docker:x:984:ubuntu
+systemd-journal:x:999:ubuntu
+
+=== JOURNAL ACCESS ===
+Dec 23 07:46:48 ip-172-31-10-164 sudo[18954]: pam_unix(sudo:session): session opened for user ubuntu(uid=1000) by (uid=0)
+Dec 23 07:46:48 ip-172-31-10-164 sudo[18954]: pam_unix(sudo:session): session closed for user ubuntu

@@ -1,0 +1,64 @@
+=== SYSTEMD UNIT VALIDATION ===
+verify_rc=0
+  Original form: *:0/2
+Normalized form: *-*-* *:00/2:00
+    Next elapse: Wed 2026-12-23 08:02:00 UTC
+
+=== ENABLE TIMER ===
+Created symlink /etc/systemd/system/timers.target.wants/aiops-detect.timer → /etc/systemd/system/aiops-detect.timer.
+enabled
+active
+NEXT                            LEFT LAST PASSED UNIT               ACTIVATES
+Wed 2026-12-23 08:02:00 UTC 1min 25s -         - aiops-detect.timer aiops-detect.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+=== DOCKER CONTAINER CHECK ===
+CONTAINER ID   IMAGE         COMMAND                   CREATED         STATUS         PORTS     NAMES
+5ffa8f0f2d48   alpine:3.19   "sh -c '\n  while tru…"   6 minutes ago   Up 6 minutes             aiops-app
+
+=== INJECT 70-SECOND FAULT ===
+fault_injection_rc=0
+
+=== FIRST SYSTEMD RUN ===
+Result=success
+ExecMainStatus=2
+2026-12-23T08:01:45Z [INFO] aiops-detect: source=docker events=300
+minute	errors	total	avg_latency_ms	zscore	reasons
+2026-12-23T08:00	25	60	651.2	0.76	high_latency
+2026-12-23T08:01	45	45	1500.0	1.91	high_latency
+2026-12-23T08:01:45Z [WARN] aiops-detect: 2 anomalous minute(s) detected
+anomaly source=docker minute=2026-12-23T08:00 errors=25/60 avg_latency_ms=651.2 z=0.76 reasons=high_latency
+2026-12-23T08:01:45Z [INFO] aiops-detect: alert sent: 2026-12-23T08:00 (high_latency)
+anomaly source=docker minute=2026-12-23T08:01 errors=45/45 avg_latency_ms=1500.0 z=1.91 reasons=high_latency
+2026-12-23T08:01:45Z [INFO] aiops-detect: alert sent: 2026-12-23T08:01 (high_latency)
+2026-12-23T08:01:45Z [INFO] aiops-detect: alerts sent=2 spooled=0
+aiops-detect.service: Deactivated successfully.
+Finished aiops-detect.service - AIOps log anomaly detector (one-shot run).
+
+=== SECOND RUN: DEDUPLICATION ===
+2026-12-23T08:01:45Z [INFO] aiops-detect: source=docker events=300
+anomaly source=docker minute=2026-12-23T08:00 errors=25/60 avg_latency_ms=651.2 z=0.76 reasons=high_latency
+anomaly source=docker minute=2026-12-23T08:01 errors=45/45 avg_latency_ms=1500.0 z=1.91 reasons=high_latency
+2026-12-23T08:01:45Z [INFO] aiops-detect: alerts sent=2 spooled=0
+2026-12-23T08:01:45Z [INFO] aiops-detect: source=docker events=300
+2026-12-23T08:01:45Z [INFO] aiops-detect: duplicate suppressed: 2026-12-23T08:00 (high_latency)
+2026-12-23T08:01:45Z [INFO] aiops-detect: duplicate suppressed: 2026-12-23T08:01 (high_latency)
+2026-12-23T08:01:45Z [INFO] aiops-detect: alerts sent=0 spooled=0
+
+=== WEBHOOK DOCKER ALERTS ===
+{"minute":"2026-12-23T08:00","severity":"warning"}
+{"minute":"2026-12-23T08:01","severity":"warning"}
+
+=== CRON COMPARISON ===
+*/5 * * * * flock -n /tmp/aiops-cron.lock /home/ubuntu/aiops-lab/bin/aiops-detect -s docker -c aiops-app -m 5 -o tsv >> /home/ubuntu/aiops-lab/state/cron.log 2>&1
+
+=== REMOVE CRON ENTRY ===
+remaining_cron_entries=0
+
+=== FINAL TASK 7 VERIFICATION ===
+timer_enabled=enabled
+timer_active=active
+service_result=success
+docker_runs=4

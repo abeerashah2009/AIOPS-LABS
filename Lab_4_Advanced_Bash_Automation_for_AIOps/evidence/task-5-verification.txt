@@ -1,0 +1,67 @@
+=== TASK 5 VERIFICATION ===
+--- Webhook health ---
+{"status": "ok"}
+--- Lint ---
+
+In webhook/receiver.py line 1:
+#!/usr/bin/env python3
+^-- SC1071 (error): ShellCheck only supports sh/bash/dash/ksh scripts. Sorry!
+
+For more information:
+  https://www.shellcheck.net/wiki/SC1071 -- ShellCheck only supports sh/bash/...
+lint_rc=1
+--- First alert delivery ---
+2026-12-23T07:56:55Z [INFO] aiops-detect: source=file events=1200
+2026-12-23T07:56:55Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-23T07:56:55Z [INFO] aiops-detect: alert sent: 2024-05-01T10:30 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: alert sent: 2024-05-01T10:31 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: alert sent: 2024-05-01T10:32 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: alerts sent=3 spooled=0
+first_run_rc=2
+  3 state/sent.keys
+  3 webhook/data/alerts.jsonl
+  6 total
+--- De-duplication ---
+2026-12-23T07:56:55Z [INFO] aiops-detect: source=file events=1200
+2026-12-23T07:56:55Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-23T07:56:55Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:30 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:31 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: duplicate suppressed: 2024-05-01T10:32 (error_spike,high_latency)
+2026-12-23T07:56:55Z [INFO] aiops-detect: alerts sent=0 spooled=0
+duplicate_run_rc=2
+3 webhook/data/alerts.jsonl
+--- Simulated outage and retry/spool ---
+2026-12-23T07:56:55Z [INFO] aiops-detect: source=file events=1200
+2026-12-23T07:56:55Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-23T07:56:55Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-23T07:56:56Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-23T07:56:58Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-23T07:56:58Z [WARN] aiops-detect: alert spooled to /home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/state/spool.jsonl: 2024-05-01T10:30
+2026-12-23T07:56:58Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-23T07:56:59Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-23T07:57:01Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-23T07:57:01Z [WARN] aiops-detect: alert spooled to /home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/state/spool.jsonl: 2024-05-01T10:31
+2026-12-23T07:57:01Z [WARN] aiops-detect: webhook attempt 1/3 failed (HTTP 503); retrying in 1s
+2026-12-23T07:57:02Z [WARN] aiops-detect: webhook attempt 2/3 failed (HTTP 503); retrying in 2s
+2026-12-23T07:57:04Z [ERROR] aiops-detect: webhook delivery failed after 3 attempt(s) (last HTTP 503)
+2026-12-23T07:57:04Z [WARN] aiops-detect: alert spooled to /home/ubuntu/AIOPS-LABS/Lab_4_Advanced_Bash_Automation_for_AIOps/state/spool.jsonl: 2024-05-01T10:32
+2026-12-23T07:57:04Z [INFO] aiops-detect: alerts sent=0 spooled=3
+2026-12-23T07:57:04Z [WARN] aiops-detect: some alerts could not be delivered and were spooled
+outage_run_rc=2
+3 state/spool.jsonl
+--- Recovery and at-least-once delivery ---
+2026-12-23T07:57:04Z [INFO] aiops-detect: source=file events=1200
+2026-12-23T07:57:04Z [WARN] aiops-detect: 3 anomalous minute(s) detected
+2026-12-23T07:57:04Z [INFO] aiops-detect: alert sent: 2024-05-01T10:30 (error_spike,high_latency)
+2026-12-23T07:57:04Z [INFO] aiops-detect: alert sent: 2024-05-01T10:31 (error_spike,high_latency)
+2026-12-23T07:57:04Z [INFO] aiops-detect: alert sent: 2024-05-01T10:32 (error_spike,high_latency)
+2026-12-23T07:57:04Z [INFO] aiops-detect: alerts sent=3 spooled=0
+recovery_run_rc=2
+   6 webhook/data/alerts.jsonl
+   3 state/sent.keys
+   9 total
+--- Final verification ---
+lint OK
+6
+sent_keys=3
+spooled=3

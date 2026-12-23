@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime state and logs
+state/*
+!state/.gitkeep
+webhook/data/*
+*.log
+!data/app.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# Credentials and sensitive material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*token*
+*secret*
+encryption-config.yaml
+cosign.key
+
+# Generated archives
+*.zip
+*.tar
+*.tar.gz

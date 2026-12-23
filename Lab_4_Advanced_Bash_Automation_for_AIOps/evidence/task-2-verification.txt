@@ -1,0 +1,30 @@
+TASK 2 - DETERMINISTIC LOG GENERATION AND DATA EXPLORATION
+Wed Dec 23 07:51:40 UTC 2026
+
+=== GENERATOR VERSION ===
+usage: bin/gen-logs [HH]
+
+=== DATASET LINE COUNT ===
+1202 data/app.log
+
+=== ERROR COUNTS ===
+87
+2
+
+=== SERVICE COUNTS ===
+     66 payment
+     12 checkout
+      9 inventory
+
+=== INCIDENT LATENCY ===
+awk: cmd. line:8: (FILENAME=data/app.log FNR=1202) fatal: not enough arguments to satisfy format string
+	`incident %.1f
+normal %.1f
+'
+	                        ^ ran out for this one
+
+=== SHELLCHECK ===
+ShellCheck passed
+
+=== DETERMINISM ===
+Generator is deterministic
