@@ -1,0 +1,51 @@
+TASK 7 - CONTAINERISED INFERENCE API
+Wed Dec 23 07:21:53 UTC 2026
+
+Docker image:
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+aiops-api:1.0   4a6e16f9e2d7        681MB          157MB   U
+
+Container status and user:
+Health=healthy User=appuser
+
+API health:
+{"status":"ok","models":["ticket_clf","iforest"],"detector_window":15}
+Classification:
+{
+  "category": "database",
+  "confidence": 0.8353,
+  "probabilities": {
+    "application": 0.0451,
+    "database": 0.8353,
+    "infrastructure": 0.0477,
+    "network": 0.0319,
+    "security": 0.04
+  }
+}
+
+Anomaly detection:
+{
+  "timestamp": "2024-05-07 11:10:00",
+  "score": 0.6095,
+  "threshold": 0.5037,
+  "is_anomaly": true,
+  "top_signals": {
+    "cpu": -2.39,
+    "mem": 2.2
+  }
+}
+
+Normal detection:
+{
+  "timestamp": "2024-05-07 03:59:00",
+  "score": 0.3674,
+  "threshold": 0.5037,
+  "is_anomaly": false,
+  "top_signals": {
+    "req_rate": -0.52,
+    "cpu": 0.44
+  }
+}
+
+Validation:
+HTTP 422

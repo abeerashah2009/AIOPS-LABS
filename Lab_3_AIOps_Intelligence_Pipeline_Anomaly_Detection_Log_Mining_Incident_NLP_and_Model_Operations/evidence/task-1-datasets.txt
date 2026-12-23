@@ -1,0 +1,20 @@
+TASK 1: GENERATE AND INSPECT THE AIOPS DATASETS
+Wed Dec 23 07:08:22 UTC 2026
+
+===== DATASET FILES =====
+total 3.7M
+-rw-rw-r-- 1 ubuntu ubuntu 2.9M Dec 23 07:07 app.log
+-rw-rw-r-- 1 ubuntu ubuntu 556K Dec 23 07:07 metrics.csv
+-rw-rw-r-- 1 ubuntu ubuntu 161K Dec 23 07:07 metrics_week2.csv
+-rw-rw-r-- 1 ubuntu ubuntu  98K Dec 23 07:07 tickets.csv
+
+===== METRICS SUMMARY =====
+data/metrics.csv: rows=10080, anomalies=260
+data/metrics_week2.csv: rows=2880, anomalies=75
+data/tickets.csv: rows=1000, classes=5
+
+===== LOG COUNT =====
+40801 data/app.log
+
+===== VERIFICATION =====
+All Task 1 dataset assertions: PASS

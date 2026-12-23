@@ -1,0 +1,6 @@
+{
+  "model": "incident-classifier",
+  "version": "2",
+  "run_id": "2830968aab52402f8c9396bdec7d197b",
+  "f1_macro": 0.9599898392308601
+}

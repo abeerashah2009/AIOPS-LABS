@@ -1,0 +1,17 @@
+TASK 5 - INCIDENT TICKET CLASSIFICATION
+Wed Dec 23 07:14:26 UTC 2026
+
+{
+  "best_params": {
+    "clf__C": 1.0,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ]
+  },
+  "cv_f1_macro": 0.9562,
+  "accuracy": 0.96,
+  "f1_macro": 0.96
+}
+
+-rw-rw-r-- 1 ubuntu ubuntu 63K Dec 23 07:14 models/ticket_clf.joblib

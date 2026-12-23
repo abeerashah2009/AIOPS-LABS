@@ -1,0 +1,62 @@
+TASK 8 - DRIFT DETECTION, RETRAINING AND REDEPLOYMENT
+Wed Dec 23 07:26:59 UTC 2026
+
+PSI and drift report:
+{
+  "psi": {
+    "cpu": 1.1352,
+    "mem": 0.0033,
+    "latency_ms": 6.7027,
+    "error_rate": 0.008,
+    "req_rate": 1.9996
+  },
+  "drifted_features": [
+    "cpu",
+    "latency_ms",
+    "req_rate"
+  ],
+  "old_alert_rate": 0.1382,
+  "new_alert_rate": 0.0472,
+  "fp_fixed": 118
+}
+
+Retrained model:
+-rw-rw-r-- 1 ubuntu ubuntu 3.9M Dec 23 07:26 models/iforest_v2.joblib
+
+MLflow champion:
+{
+  "model_version": {
+    "name": "metric-anomaly-detector",
+    "version": "1",
+    "creation_timestamp": 1798010765496,
+    "last_updated_timestamp": 1798010765496,
+    "current_stage": "None",
+    "description": "",
+    "source": "mlflow-artifacts:/2/f39a2560d5fa4292a3bf7f630c5a768a/artifacts/model",
+    "run_id": "f39a2560d5fa4292a3bf7f630c5a768a",
+    "status": "READY",
+    "run_link": "",
+    "aliases": [
+      "champion"
+    ]
+  }
+}
+
+V1 production result (false alarm):
+{"is_anomaly":true,"score":0.6166,"threshold":0.5037}
+
+V2 production result:
+{
+  "timestamp": "2024-05-09 14:48:00",
+  "score": 0.5005,
+  "threshold": 0.5053,
+  "is_anomaly": false,
+  "top_signals": {
+    "req_rate": -3.58,
+    "latency_ms": -1.74
+  }
+}
+
+Docker image and health:
+aiops-api:1.1 Up 29 seconds (healthy)
+Health=healthy User=appuser
