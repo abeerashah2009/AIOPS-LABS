@@ -1,0 +1,40 @@
+=== TASK 6: PYTEST AUTOMATED TESTS ===
+Date: 2026-12-24T17:07:18+00:00
+
+=== FULL TEST SUITE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.1.1, pluggy-1.7.0 -- /home/ubuntu/AIOPS-LABS/Lab_11_Automating_Incident_Ticket_Workflows_with_Python_against_a_Jira_Compatible_REST_API/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/AIOPS-LABS/Lab_11_Automating_Incident_Ticket_Workflows_with_Python_against_a_Jira_Compatible_REST_API
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_alert_processor.py::test_new_critical_alert_creates_highest_priority_ticket PASSED [  8%]
+tests/test_alert_processor.py::test_refiring_alert_comments_on_existing_ticket PASSED [ 16%]
+tests/test_alert_processor.py::test_resolved_alert_resolves_existing_ticket PASSED [ 25%]
+tests/test_alert_processor.py::test_info_alert_is_skipped_without_any_api_call PASSED [ 33%]
+tests/test_alert_processor.py::test_resolved_alert_without_ticket_is_skipped PASSED [ 41%]
+tests/test_jira_client.py::test_create_issue_sends_expected_payload PASSED [ 50%]
+tests/test_jira_client.py::test_field_errors_are_exposed PASSED          [ 58%]
+tests/test_jira_client.py::test_401_message_is_readable PASSED           [ 66%]
+tests/test_jira_client.py::test_search_follows_pagination PASSED         [ 75%]
+tests/test_jira_client.py::test_transition_by_name_posts_discovered_id PASSED [ 83%]
+tests/test_jira_client.py::test_unknown_transition_raises_value_error PASSED [ 91%]
+tests/test_resilience.py::test_resilient_session_retries_idempotent_methods_only PASSED [100%]
+
+============================== 12 passed in 0.21s ==============================
+
+=== PROVE PAGINATION TEST CATCHES BUG ===
+=========================== short test summary info ============================
+FAILED tests/test_jira_client.py::test_search_follows_pagination - requests.e...
+1 failed in 0.16s
+Deliberate pagination bug detected: PASS
+
+=== RESTORED FULL TEST SUITE ===
+............                                                             [100%]
+12 passed in 0.15s
+
+=== VALIDATION ===
+Python compilation: PASS

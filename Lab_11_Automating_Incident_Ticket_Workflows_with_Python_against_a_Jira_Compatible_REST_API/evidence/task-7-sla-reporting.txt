@@ -1,0 +1,38 @@
+=== TASK 7: SLA REPORTING AND ESCALATION ===
+Date: 2026-12-24T17:08:45+00:00
+
+=== SEED 40 INCIDENTS ===
+{"seeded":40}
+
+=== FIRST REPORT AND ESCALATION ===
+Fetched 40 incidents
+=== MTTR by priority (resolved incidents) ===
+priority  resolved  mttr_hours  sla_hours  breaches
+ Highest         8        4.62          4         5
+    High         8        7.62          8         2
+  Medium         8       21.75         24         0
+     Low         8       62.62         72         0
+Resolved within SLA: 25/32 (78.1%)
+=== Open incidents by service ===
+ service  open_incidents            oldest_created
+payments               8 2024-05-01 00:00:00+00:00
+Escalated 8 stale incident(s): OPS-1, OPS-6, OPS-11, OPS-16, OPS-21, OPS-26, OPS-31, OPS-36
+Wrote reports/incidents.csv, reports/mttr_by_priority.csv, reports/open_by_service.csv
+
+=== SECOND RUN: IDEMPOTENCY ===
+Escalated 0 stale incident(s): -
+
+=== REPORT CSV VERIFICATION ===
+priority,resolved,mttr_hours,sla_hours,breaches
+Highest,8,4.62,4,5
+High,8,7.62,8,2
+Medium,8,21.75,24,0
+Low,8,62.62,72,0
+41 reports/incidents.csv
+
+=== ESCALATION VERIFICATION ===
+8
+1
+
+=== PYTHON VALIDATION ===
+DataFrame schema and incident totals: PASS

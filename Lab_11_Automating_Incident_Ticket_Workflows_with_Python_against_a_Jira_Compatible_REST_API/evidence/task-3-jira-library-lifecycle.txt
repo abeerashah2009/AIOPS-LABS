@@ -1,0 +1,54 @@
+=== TASK 3: JIRA PYTHON LIBRARY LIFECYCLE ===
+Date: 2026-12-24T17:02:19+00:00
+
+=== RESET MOCK SERVER ===
+{"reset":true}
+
+=== INCIDENT LIFECYCLE ===
+Connected to Mock Jira (AIOps Lab) 9.12.0 (Server)
+Created OPS-1 status: Open priority: Highest
+Available transitions: ['Start Progress', 'Resolve']
+Final status: Resolved | resolution: Done
+Comments:
+ - Paged on-call engineer.
+ - Rolled back release 2024.05.3; error rate normal.
+Labels: ['service-checkout', 'sev1', 'postmortem-required']
+Expected failure: Invalid transition name. Start Progress
+
+=== HTTP REQUESTS FROM SERVER LOG ===
+INFO:     127.0.0.1:35688 - "POST /rest/api/2/issue HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35688 - "POST /rest/api/2/issue/OPS-1/comment HTTP/1.1" 201 Created
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35688 - "POST /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/search?jql=project+%3D+OPS+AND+labels+%3D+demo&startAt=0&maxResults=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/issue/OPS-9999 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:35688 - "POST /rest/api/2/issue HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35704 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/search?jql=projct+%3D+OPS&startAt=0&maxResults=50 HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:35688 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35710 - "GET /rest/api/2/search?jql=project+%3D+OPS&startAt=0&maxResults=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35710 - "GET /rest/api/2/search?jql=project+%3D+OPS&startAt=20&maxResults=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/serverInfo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/serverInfo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "POST /rest/api/2/issue HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "POST /rest/api/2/issue/OPS-1/comment HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "POST /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "POST /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1/comment HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "PUT /rest/api/2/issue/10001 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/10001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41218 - "GET /rest/api/2/issue/OPS-1/transitions HTTP/1.1" 200 OK
+
+=== FINAL ISSUE VERIFICATION ===
+{"status":"Resolved","resolution":"Done","comments":2,"labels":["service-checkout","sev1","postmortem-required"]}
+
+=== PYTHON SYNTAX CHECK ===
+Python compilation: PASS

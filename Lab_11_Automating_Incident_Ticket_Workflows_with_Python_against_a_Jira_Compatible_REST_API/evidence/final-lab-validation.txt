@@ -1,0 +1,15 @@
+=== LAB 11 FULL VALIDATION ===
+PASS  T1 mock Jira version
+PASS  T1 unauthenticated request rejected
+PASS  T2 requests client demo
+PASS  T3 Jira lifecycle
+PASS  T4 alert automation first run
+PASS  T4 alert deduplication second run
+PASS  T5 WireMock running with five mappings
+PASS  T5 retry demo
+PASS  T6 pytest suite: 12 passed
+PASS  T7 first run escalates eight incidents
+PASS  T7 MTTR figures
+PASS  T7 second run is idempotent
+-----------------------------------
+PASS: 12   FAIL: 0

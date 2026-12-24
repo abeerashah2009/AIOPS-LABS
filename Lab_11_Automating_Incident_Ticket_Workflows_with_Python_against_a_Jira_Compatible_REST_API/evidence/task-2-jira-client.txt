@@ -1,0 +1,23 @@
+=== TASK 2: REQUESTS-BASED JIRA CLIENT ===
+Date: 2026-12-24T17:01:32+00:00
+
+=== CLIENT DEMO AND ERROR HANDLING ===
+Server: 9.12.0
+Created: OPS-1
+Status: Open | Priority: High
+After transition: In Progress
+Search hits: ['OPS-1']
+404 -> HTTP 404: Issue Does Not Exist
+400 -> HTTP 400: summary: You must specify a summary of the issue.
+401 -> HTTP 401: You are not authenticated. Authentication required to perform this operation.
+JQL -> HTTP 400: Field 'projct' does not exist or you do not have permission to view it.
+Workflow -> Transition 'Close' not available for OPS-1; choose from ['resolve', 'stop progress']
+
+=== PAGINATION TEST ===
+client total: 40
+
+=== SEARCH REQUEST COUNT ===
+9
+
+=== PYTHON SYNTAX CHECK ===
+Python compilation: PASS

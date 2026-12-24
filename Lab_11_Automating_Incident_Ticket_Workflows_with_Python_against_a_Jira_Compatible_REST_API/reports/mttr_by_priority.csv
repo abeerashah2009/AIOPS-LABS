@@ -1,0 +1,5 @@
+priority,resolved,mttr_hours,sla_hours,breaches
+Highest,8,4.62,4,5
+High,8,7.62,8,2
+Medium,8,21.75,24,0
+Low,8,62.62,72,0

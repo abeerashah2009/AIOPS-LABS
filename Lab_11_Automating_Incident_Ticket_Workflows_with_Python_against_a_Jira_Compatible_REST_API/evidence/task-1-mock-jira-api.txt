@@ -1,0 +1,39 @@
+TASK 1 - JIRA-COMPATIBLE MOCK REST API
+Date: 2026-12-24T17:00:30+00:00
+Python: Python 3.12.3
+
+Server information:
+{
+  "baseUrl": "http://127.0.0.1:8000",
+  "version": "9.12.0",
+  "versionNumbers": [
+    9,
+    12,
+    0
+  ],
+  "deploymentType": "Server",
+  "buildNumber": 9120000,
+  "serverTitle": "Mock Jira (AIOps Lab)"
+}
+
+Authentication:
+Unauthenticated HTTP 401
+{
+  "name": "aiops-bot",
+  "displayName": "AIOps Bot",
+  "active": true
+}
+
+Invalid JQL:
+
+Server log:
+INFO:     127.0.0.1:57834 - "GET /rest/api/2/issue/OPS-1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57838 - "POST /_mock/seed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57848 - "GET /rest/api/2/search?jql=project+%3d+OPS+AND+priority+%3d+Highest+ORDER+BY+created+DESC&maxResults=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57858 - "GET /rest/api/2/search?jql=project+%3d+OPS&maxResults=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57860 - "POST /_mock/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57866 - "GET /rest/api/2/search?jql=projct+%3d+OPS HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57872 - "GET /rest/api/2/serverInfo HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57874 - "GET /rest/api/2/myself HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57880 - "GET /rest/api/2/myself HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57896 - "GET /rest/api/2/search?jql=projct+%3d+OPS HTTP/1.1" 400 Bad Request

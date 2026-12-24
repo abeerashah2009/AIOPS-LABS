@@ -60,3 +60,9 @@ Lab_10_Defense_in_Depth_Security_Architecture_Threat_Modeling_Segmentation_IAM_P
 Lab_10_Defense_in_Depth_Security_Architecture_Threat_Modeling_Segmentation_IAM_PKI_and_Policy_as_Code/**/*.log
 Lab_10_Defense_in_Depth_Security_Architecture_Threat_Modeling_Segmentation_IAM_PKI_and_Policy_as_Code/*.tmp
 Lab_10_Defense_in_Depth_Security_Architecture_Threat_Modeling_Segmentation_IAM_PKI_and_Policy_as_Code/tools/docker-bench-security/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+**/*.log
+**/*.pid

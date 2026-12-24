@@ -1,0 +1,50 @@
+LAB 1 - ENVIRONMENT SETUP
+2026-12-24T16:51:43+00:00
+
+Python:
+Python 3.12.3
+
+Installed packages:
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+defusedxml==0.7.1
+fastapi==0.110.0
+h11==0.16.0
+idna==3.22
+iniconfig==2.3.1
+jira==3.8.0
+numpy==1.26.4
+oauthlib==4.0.1
+packaging==26.4
+pandas==2.2.2
+pillow==13.0.0
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+pytest==8.1.1
+python-dateutil==4.0.0
+pytz==2026.6
+PyYAML==6.0.5
+requests==2.31.0
+requests-oauthlib==2.0.0
+requests-toolbelt==1.0.0
+responses==0.25.0
+starlette==0.36.3
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.2.1
+uvicorn==0.29.0
+
+Docker:
+Docker version 29.10.2, build 57d3ebd
+Docker Compose version v5.8.1
+
+JQ:
+jq-1.7
+
+Project:
+/home/ubuntu/AIOPS-LABS/Lab_1_Automating_Incident_Ticket_Workflows_with_Python_against_a_Jira_Compatible_REST_API
