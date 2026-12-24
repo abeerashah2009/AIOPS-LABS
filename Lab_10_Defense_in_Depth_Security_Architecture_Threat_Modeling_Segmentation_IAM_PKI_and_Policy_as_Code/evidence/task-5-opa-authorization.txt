@@ -1,0 +1,35 @@
+TASK 5 - OPEN POLICY AGENT AUTHORIZATION
+2026-12-24T16:25:33+00:00
+
+OPA version:
+Version: 0.65.0
+Build Commit: f05497530d337dfd30dbd31851209d3a25c1cf95
+Build Timestamp: 2024-05-30T14:54:05Z
+Build Hostname: cf8e795a3f57
+Go Version: go1.22.3
+Platform: linux/amd64
+WebAssembly: available
+
+OPA health:
+{}
+
+Policy check:
+
+JWT issuer:
+http://localhost:8081/realms/medledger
+
+Authorization matrix:
+alice GET /records                 expected=true  got=true  PASS
+alice GET /records/1               expected=true  got=true  PASS
+alice DELETE /records/1            expected=false got=false PASS
+alice GET /audit                   expected=false got=false PASS
+bob GET /audit                     expected=true  got=true  PASS
+bob GET /audit/export              expected=false got=false PASS
+bob GET /records                   expected=false got=false PASS
+carol no role                      expected=false got=false PASS
+forged signature                   expected=false got=false PASS
+no token                           expected=false got=false PASS
+failures=0
+
+PDP listener:
+LISTEN 0      4096       127.0.0.1:8181      0.0.0.0:*

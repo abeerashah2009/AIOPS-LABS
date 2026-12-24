@@ -1,0 +1,18 @@
+TASK 2 - INTERNAL PKI
+2026-12-24T16:04:00+00:00
+CA HEALTH:
+{"status":"ok"}
+
+CERTIFICATE CHAIN:
+tls/proxy.crt: OK
+tls/ops-admin.crt: OK
+
+PROXY CERTIFICATE:
+subject=CN = proxy.lab.local
+issuer=O = MedLedger Internal CA, CN = MedLedger Internal CA Intermediate CA
+notBefore=Dec 24 16:02:29 2026 GMT
+notAfter=Dec 25 16:03:29 2026 GMT
+
+KEY PERMISSIONS:
+-rw------- 1 1000 984 227 Dec 24 16:03 tls/ops-admin.key
+-r-------- 1  101 101 227 Dec 24 16:03 tls/proxy.key

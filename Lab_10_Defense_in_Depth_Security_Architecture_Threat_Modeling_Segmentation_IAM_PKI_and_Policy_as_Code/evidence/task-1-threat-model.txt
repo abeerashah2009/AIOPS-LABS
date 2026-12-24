@@ -1,0 +1,42 @@
+TASK 1 - THREAT MODEL EVIDENCE
+2026-12-24T15:56:02+00:00
+
+Threat model elements:
+internet = Boundary('Internet')
+dmz = Boundary('DMZ')
+app_zone = Boundary('Application Zone')
+data_zone = Boundary('Data Zone')
+iam = Boundary('IAM Zone')
+proxy = Server('Reverse Proxy nginx')
+api = Server('Records API')
+keycloak = Server('Keycloak IdP')
+opa = Server('OPA PDP')
+f1 = Dataflow(clinician, proxy, 'HTTPS records request')
+f2 = Dataflow(proxy, api, 'Proxied API request')
+f3 = Dataflow(api, db, 'SQL query')
+f4 = Dataflow(ops_admin, proxy, 'mTLS admin request')
+f5 = Dataflow(clinician, keycloak, 'Token request')
+f6 = Dataflow(api, opa, 'Authz decision')
+
+Threat CSV rows:
+211 reports/threats.csv
+
+Threat summary:
+threat_id,severity,target,description
+INP03,High,Reverse Proxy nginx,Server Side Include (SSI) Injection
+INP05,Very High,Reverse Proxy nginx,Command Line Execution through SQL Injection
+AA01,Medium,Reverse Proxy nginx,Authentication Abuse/ByPass
+DS01,Medium,Reverse Proxy nginx,Excavation
+DE02,Medium,Reverse Proxy nginx,Double Encoding
+AC01,Medium,Reverse Proxy nginx,Privilege Abuse
+DO01,Medium,Reverse Proxy nginx,Flooding
+HA01,Very High,Reverse Proxy nginx,Path Traversal
+DO02,Medium,Reverse Proxy nginx,Excessive Allocation
+INP08,High,Reverse Proxy nginx,Format String Injection
+INP09,High,Reverse Proxy nginx,LDAP Injection
+
+DFD:
+-rw-rw-r-- 1 ubuntu docker 8.0K Dec 24 15:56 reports/dfd.svg
+
+Control matrix:
+-rw-rw-r-- 1 ubuntu docker 1.2K Dec 24 15:56 docs/control-matrix.md

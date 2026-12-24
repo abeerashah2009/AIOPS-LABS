@@ -1,0 +1,41 @@
+TASK 3 - SEGMENTED THREE-TIER STACK
+Date: 2026-12-24
+
+1. Docker Compose
+- Proxy: running, host port 127.0.0.1:9443 -> container 8443
+- Records API: running
+- PostgreSQL: healthy
+
+2. HTTPS and API
+- TLS certificate validation: PASS
+- Nginx health endpoint: PASS
+- Records API: status ok
+- Database connectivity: reachable
+
+3. Mutual TLS
+- Admin without client certificate: HTTP 403
+- Admin with ops-admin certificate: HTTP 200
+
+4. Security Headers
+- Strict-Transport-Security: PASS
+- X-Content-Type-Options: nosniff
+- X-Frame-Options: DENY
+- Content-Security-Policy: default-src 'none'
+
+5. Network Segmentation
+- App -> DB: OPEN (expected)
+- Proxy -> App: OPEN (expected)
+- Proxy -> DB: BLOCKED
+- DMZ -> DB: BLOCKED
+- App outbound traffic: BLOCKED
+
+6. DMZ Egress
+- DMZ outbound traffic: BLOCKED
+- nftables table: inet medledger
+- Chain: forward
+- Interface: br-ml-dmz
+- New outbound connections rejected.
+
+7. Residual Risk
+- nftables rule is runtime-only and does not persist after reboot.
+- AWS DCV occupies host port 8443; proxy uses 9443 instead.

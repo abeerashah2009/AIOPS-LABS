@@ -1,0 +1,55 @@
+TASK 4 - CENTRALIZED IDENTITY WITH KEYCLOAK
+2026-12-24T16:19:46+00:00
+
+Keycloak version:
+Appending additional Java properties to JAVA_OPTS: -Xms128m -Xmx512m
+Keycloak 24.0.5
+JVM: 17.0.14 (Red Hat, Inc. OpenJDK 64-Bit Server VM 17.0.14+7-LTS)
+OS: Linux 7.0.0-1014-aws amd64
+
+Realm security configuration:
+{
+  "realm" : "medledger",
+  "accessTokenLifespan" : 300,
+  "bruteForceProtected" : true,
+  "failureFactor" : 5,
+  "passwordPolicy" : "length(12) and digits(1) and upperCase(1) and specialChars(1) and notUsername"
+}
+Alice JWT:
+{
+  "preferred_username": "alice",
+  "aud": [
+    "medledger-api",
+    "account"
+  ],
+  "roles": [
+    "clinician",
+    "offline_access",
+    "default-roles-medledger",
+    "uma_authorization"
+  ],
+  "ttl": 300
+}
+
+Bob JWT:
+{
+  "preferred_username": "bob",
+  "aud": [
+    "medledger-api",
+    "account"
+  ],
+  "roles": [
+    "offline_access",
+    "auditor",
+    "default-roles-medledger",
+    "uma_authorization"
+  ],
+  "ttl": 300
+}
+
+Verification:
+ALICE=clinician OK
+BOB=auditor OK
+AUDIENCE OK
+BRUTE FORCE PROTECTION OK
+Carol lockout tested; lockout cleared; login restored.

@@ -1,0 +1,43 @@
+TASK 6 - CONFTEST POLICY-AS-CODE EVIDENCE
+2026-12-24T16:29:51+00:00
+
+=== Conftest version ===
+Conftest: v0.53.0
+OPA: 0.65.0
+
+=== Compose policy ===
+
+[32m9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions[0m
+
+=== Dockerfile policy ===
+
+[32m3 tests, 3 passed, 0 warnings, 0 failures, 0 exceptions[0m
+
+=== Insecure fixture rejection ===
+[33mWARN[0m - policy/bad-compose.yml - compose - debug: consider read_only: true root filesystem
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: attaches to dmz and data (zone skipping)
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: cap_drop must include ALL
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: image 'busybox' must have an explicit tag
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: port 5432:5432 must bind to 127.0.0.1
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: privileged mode is forbidden
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: secret in plain environment variable DB_PASSWORD, use a *_FILE secret
+[31mFAIL[0m - policy/bad-compose.yml - compose - debug: security_opt must include no-new-privileges:true
+
+[31m9 tests, 1 passed, 1 warning, 7 failures, 0 exceptions[0m
+
+=== Running services ===
+NAME                IMAGE                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+medledger-app-1     medledger/records-api:1.0                 "python3 -u /app/ser…"   app       40 seconds ago   Up 29 seconds             8080/tcp
+medledger-db-1      postgres:16-alpine                        "docker-entrypoint.s…"   db        40 seconds ago   Up 29 seconds (healthy)   5432/tcp
+medledger-proxy-1   nginxinc/nginx-unprivileged:1.27-alpine   "/docker-entrypoint.…"   proxy     23 minutes ago   Up 23 minutes             8080/tcp, 127.0.0.1:9443->8443/tcp
+
+=== Container hardening ===
+proxy user=101 readonly=true capdrop=[ALL] security=["no-new-privileges:true"]
+app user=10001 readonly=true capdrop=[ALL] security=["no-new-privileges:true"]
+db user=70:70 readonly=true capdrop=[ALL] security=["no-new-privileges:true"]
+
+=== Database query ===
+medledger|PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+
+=== API health through TLS proxy ===
+{"service": "records-api", "status": "ok", "db": "reachable"}

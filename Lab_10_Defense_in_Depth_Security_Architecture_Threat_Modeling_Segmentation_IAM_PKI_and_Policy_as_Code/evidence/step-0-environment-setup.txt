@@ -1,0 +1,38 @@
+LAB 10 ENVIRONMENT SETUP
+2026-12-24T15:54:51+00:00
+
+HOST
+ip-172-31-10-121
+
+DOCKER
+Docker version 29.9.0, build f415da8
+Docker Compose version v5.6.0
+Server=29.9.0
+
+PYTHON
+Python 3.12.3
+pytm installed
+
+RESOURCES
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       275Mi        14Mi       2.3Gi       2.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  38% /
+
+DOCKER IMAGES
+python:3.12-slim
+postgres:16-alpine
+nginxinc/nginx-unprivileged:1.27-alpine
+quay.io/keycloak/keycloak:24.0.5
+aquasec/trivy:0.52.2
+openpolicyagent/conftest:v0.53.0
+openpolicyagent/opa:0.65.0
+smallstep/step-ca:0.26.1
+busybox:1.36
+
+IMAGE DIGESTS
+smallstep/step-ca@sha256:2b6b32589bd040c157e735abe7cbe916540ac7f392066ea9ee7b2caa26899fbd
+quay.io/keycloak/keycloak@sha256:f8ade94c1d0ad2f2fa7734a455fee5392764f402c43ca35e9af6bf63a2541dc9
+openpolicyagent/opa@sha256:7f1e3fdde8a564821726430c15ceea4a1a7099ebc7d8ef135835e839d6eb5c62
+nginxinc/nginx-unprivileged@sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0

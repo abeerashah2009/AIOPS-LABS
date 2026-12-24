@@ -1,0 +1,61 @@
+TASK 7.2 - DOCKER BENCH SECURITY
+2026-12-24T16:38:46+00:00
+Docker Bench version: v1.6.0
+Total warnings: 49
+
+Read-only filesystem findings:
+[WARN] 5.12 - Ensure that the container's root filesystem is mounted as read only (Automated)
+[WARN]       * Container running with root FS mounted R/W: opa
+[WARN]       * Container running with root FS mounted R/W: keycloak
+[WARN]       * Container running with root FS mounted R/W: stepca
+
+All warning summaries:
+[WARN] 5.2 - Ensure that, if applicable, SELinux security options are set (Automated)
+[WARN]      * No SecurityOptions Found: opa
+[WARN]      * No SecurityOptions Found: keycloak
+[WARN]      * No SecurityOptions Found: stepca
+[WARN] 5.8 - Ensure that only needed ports are open on the container (Manual)
+[WARN]      * Port in use: 8081 in keycloak
+[WARN]      * Port in use: 9443 in medledger-proxy-1
+[WARN]      * Port in use: 9000 in stepca
+[WARN] 5.9 - Ensure that the host's network namespace is not shared (Automated)
+[WARN]      * Container running with networking mode 'host': opa
+[WARN] 5.10 - Ensure that the memory usage for containers is limited (Automated)
+[WARN]       * Container running without memory restrictions: medledger-app-1
+[WARN]       * Container running without memory restrictions: medledger-db-1
+[WARN]       * Container running without memory restrictions: opa
+[WARN]       * Container running without memory restrictions: medledger-proxy-1
+[WARN]       * Container running without memory restrictions: stepca
+[WARN] 5.11 - Ensure that CPU priority is set appropriately on containers (Automated)
+[WARN]       * Container running without CPU restrictions: medledger-app-1
+[WARN]       * Container running without CPU restrictions: medledger-db-1
+[WARN]       * Container running without CPU restrictions: opa
+[WARN]       * Container running without CPU restrictions: keycloak
+[WARN]       * Container running without CPU restrictions: medledger-proxy-1
+[WARN]       * Container running without CPU restrictions: stepca
+[WARN] 5.12 - Ensure that the container's root filesystem is mounted as read only (Automated)
+[WARN]       * Container running with root FS mounted R/W: opa
+[WARN]       * Container running with root FS mounted R/W: keycloak
+[WARN]       * Container running with root FS mounted R/W: stepca
+[WARN] 5.14 - Ensure that the 'on-failure' container restart policy is set to '5' (Automated)
+[WARN]       * MaximumRetryCount is not set to 5: medledger-app-1
+[WARN]       * MaximumRetryCount is not set to 5: medledger-db-1
+[WARN]       * MaximumRetryCount is not set to 5: opa
+[WARN]       * MaximumRetryCount is not set to 5: keycloak
+[WARN]       * MaximumRetryCount is not set to 5: medledger-proxy-1
+[WARN]       * MaximumRetryCount is not set to 5: stepca
+[WARN] 5.25 - Ensure that the container is restricted from acquiring additional privileges (Automated)
+[WARN]       * Privileges not restricted: opa
+[WARN]       * Privileges not restricted: keycloak
+[WARN]       * Privileges not restricted: stepca
+[WARN] 5.26 - Ensure that container health is checked at runtime (Automated)
+[WARN]       * Health check not set: opa
+[WARN]       * Health check not set: keycloak
+[WARN]       * Health check not set: medledger-proxy-1
+[WARN] 5.28 - Ensure that the PIDs cgroup limit is used (Automated)
+[WARN]       * PIDs limit not set: medledger-app-1
+[WARN]       * PIDs limit not set: medledger-db-1
+[WARN]       * PIDs limit not set: opa
+[WARN]       * PIDs limit not set: keycloak
+[WARN]       * PIDs limit not set: medledger-proxy-1
+[WARN]       * PIDs limit not set: stepca

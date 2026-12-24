@@ -1,0 +1,9 @@
+TASK 7.1 - TRIVY VULNERABILITY AND CONFIGURATION ASSESSMENT
+2026-12-24T16:34:47+00:00
+=== Records API release gate ===
+Records API gate exit code: 0
+=== JSON report counts ===
+reports/trivy-medledger_records-api_1.0.json: 0
+reports/trivy-nginxinc_nginx-unprivileged_1.27-alpine.json: 78
+reports/trivy-postgres_16-alpine.json: 33
+=== Dockerfile config scan after HEALTHCHECK ===
