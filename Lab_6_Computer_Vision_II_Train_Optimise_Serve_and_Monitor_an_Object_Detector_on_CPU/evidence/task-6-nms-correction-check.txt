@@ -1,0 +1,4 @@
+PyTorch Ultralytics NMS: 64
+Custom ONNX NMS: 64
+PyTorch classes: [10, 12, 42]
+ONNX classes: [10, 12, 42]

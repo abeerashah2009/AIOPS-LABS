@@ -1,0 +1,24 @@
+TASK 1 - DATASET GENERATION AND QA
+2026-12-24T08:05:41+00:00
+
+Script syntax: PASS
+
+train:  298 images,  1025 boxes, per class: status_led=465, warning_sign=259, cable_tag=301
+val  :   60 images,   206 boxes, per class: status_led=94, warning_sign=40, cable_tag=72
+test :   60 images,   225 boxes, per class: status_led=105, warning_sign=53, cable_tag=67
+DATASET OK
+
+Quarantined files:
+total 164K
+-rw-rw-r-- 1 ubuntu ubuntu 78K Dec 24 08:05 img_00013.jpg
+-rw-rw-r-- 1 ubuntu ubuntu 223 Dec 24 08:05 img_00013.txt
+-rw-rw-r-- 1 ubuntu ubuntu 80K Dec 24 08:05 img_00021.jpg
+
+path: /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: status_led
+  1: warning_sign
+  2: cable_tag

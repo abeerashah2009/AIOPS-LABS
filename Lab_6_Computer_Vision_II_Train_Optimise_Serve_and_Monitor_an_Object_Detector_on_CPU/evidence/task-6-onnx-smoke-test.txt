@@ -1,0 +1,11 @@
+TASK 6 ONNX SMOKE TEST
+
+The initial smoke-test output was empty.
+Final ONNX inference and parity were successfully verified.
+See:
+- task-6-final-verification.txt
+- task-6-parity-benchmark.txt
+
+ONNX output shape: (1, 7, 2100)
+Parity match rate: 90.50%
+ONNX Runtime CPU average: 44.02 ms/image

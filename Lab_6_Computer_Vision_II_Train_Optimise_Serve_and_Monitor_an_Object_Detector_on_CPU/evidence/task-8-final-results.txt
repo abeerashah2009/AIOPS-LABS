@@ -1,0 +1,127 @@
+TASK 8 - ROBUSTNESS, LOAD TESTING AND DRIFT DETECTION
+2026-12-24T08:35:39+00:00
+
+SHIFTED DATASET
+60
+
+CLEAN VS SHIFTED METRICS
+{
+  "clean": {
+    "map50": 0.9903051288233046,
+    "map50_95": 0.8343818961976229,
+    "precision": 1.0,
+    "recall": 0.35993429942530475
+  },
+  "shifted": {
+    "map50": 0.7471360406331141,
+    "map50_95": 0.5553745653028535,
+    "precision": 1.0,
+    "recall": 0.12504487314370455
+  },
+  "map50_drop": 0.24316908819019045,
+  "map50_95_drop": 0.2790073308947695,
+  "recall_drop": 0.2348894262816002,
+  "largest_class_ap50_drop": {
+    "status_led": 0.13172755095870559,
+    "warning_sign": 0.006600806451612873,
+    "cable_tag": 0.5911789071602526
+  }
+}
+SHIFTED PER-CLASS METRICS
+{
+  "data": "datasets/rackvision_shifted/data.yaml",
+  "map50": 0.7471360406331141,
+  "map50_95": 0.5553745653028535,
+  "precision": 1.0,
+  "recall": 0.12504487314370455,
+  "per_class": {
+    "status_led": {
+      "ap50": 0.8632724490412944,
+      "ap50_95": 0.6881510047239361,
+      "precision": 1.0,
+      "recall": 0.0
+    },
+    "warning_sign": {
+      "ap50": 0.9883991935483871,
+      "ap50_95": 0.6614183873834213,
+      "precision": 1.0,
+      "recall": 0.37513461943111365
+    },
+    "cable_tag": {
+      "ap50": 0.38973647930966093,
+      "ap50_95": 0.31655430380120336,
+      "precision": 1.0,
+      "recall": 0.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      105,
+      53,
+      67,
+      0
+    ]
+  ]
+}
+CLEAN LOAD
+{
+  "requests": 120,
+  "errors": 0,
+  "throughput_rps": 20.3,
+  "client_p50_ms": 185.6,
+  "client_p95_ms": 266.6,
+  "server_infer_mean_ms": 143.2,
+  "detections_per_image": 0.37,
+  "mean_confidence": 0.161,
+  "empty_rate": 0.717
+}
+SHIFTED LOAD
+{
+  "requests": 120,
+  "errors": 0,
+  "throughput_rps": 16.4,
+  "client_p50_ms": 223.4,
+  "client_p95_ms": 378.2,
+  "server_infer_mean_ms": 168.8,
+  "detections_per_image": 0.02,
+  "mean_confidence": 0.107,
+  "empty_rate": 0.983
+}
+CLEAN DRIFT
+{
+  "images": "datasets/rackvision/images/test",
+  "n": 60,
+  "ref_mean": 53.65,
+  "ref_std": 10.4,
+  "batch_mean": 54.2,
+  "outlier_fraction": 0.0,
+  "drift": false
+}
+SHIFTED DRIFT
+{
+  "images": "datasets/rackvision_shifted/images/test",
+  "n": 60,
+  "ref_mean": 53.65,
+  "ref_std": 10.4,
+  "batch_mean": 14.09,
+  "outlier_fraction": 1.0,
+  "drift": true
+}

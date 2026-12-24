@@ -1,0 +1,23 @@
+img_00000.jpg: PyTorch=53, ONNX=96
+img_00001.jpg: PyTorch=90, ONNX=114
+img_00002.jpg: PyTorch=98, ONNX=130
+img_00003.jpg: PyTorch=46, ONNX=82
+img_00004.jpg: PyTorch=56, ONNX=89
+img_00005.jpg: PyTorch=104, ONNX=133
+img_00006.jpg: PyTorch=51, ONNX=88
+img_00007.jpg: PyTorch=59, ONNX=101
+img_00008.jpg: PyTorch=92, ONNX=122
+img_00009.jpg: PyTorch=104, ONNX=136
+img_00010.jpg: PyTorch=91, ONNX=124
+img_00011.jpg: PyTorch=108, ONNX=137
+img_00012.jpg: PyTorch=55, ONNX=97
+img_00013.jpg: PyTorch=99, ONNX=123
+img_00014.jpg: PyTorch=47, ONNX=104
+img_00015.jpg: PyTorch=91, ONNX=125
+img_00016.jpg: PyTorch=75, ONNX=106
+img_00017.jpg: PyTorch=120, ONNX=133
+img_00018.jpg: PyTorch=95, ONNX=125
+img_00019.jpg: PyTorch=75, ONNX=102
+
+TOTAL PyTorch detections: 1609
+TOTAL ONNX detections: 2267

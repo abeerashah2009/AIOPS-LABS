@@ -1,0 +1,8 @@
+path: /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: status_led
+  1: warning_sign
+  2: cable_tag

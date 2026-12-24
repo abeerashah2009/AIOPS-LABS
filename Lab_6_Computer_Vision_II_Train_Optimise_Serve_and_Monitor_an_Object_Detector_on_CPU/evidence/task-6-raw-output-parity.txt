@@ -1,0 +1,8 @@
+PyTorch raw shape: (1, 7, 2100)
+ONNX raw shape: (1, 7, 2100)
+Raw max absolute difference: 0.001068115234375
+Raw mean absolute difference: 1.9094393792329356e-05
+PyTorch Ultralytics NMS detections: 64
+Custom ONNX NMS detections: 96
+PyTorch class counts: [10, 12, 42]
+ONNX class counts: [8, 16, 72]

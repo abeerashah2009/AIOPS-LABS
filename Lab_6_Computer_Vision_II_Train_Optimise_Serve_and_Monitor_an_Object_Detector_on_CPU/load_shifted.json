@@ -1,0 +1,11 @@
+{
+  "requests": 120,
+  "errors": 0,
+  "throughput_rps": 16.4,
+  "client_p50_ms": 223.4,
+  "client_p95_ms": 378.2,
+  "server_infer_mean_ms": 168.8,
+  "detections_per_image": 0.02,
+  "mean_confidence": 0.107,
+  "empty_rate": 0.983
+}

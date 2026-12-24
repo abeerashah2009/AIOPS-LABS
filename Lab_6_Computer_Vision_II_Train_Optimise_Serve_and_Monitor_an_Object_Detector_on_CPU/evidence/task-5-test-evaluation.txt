@@ -1,0 +1,18 @@
+Ultralytics 8.3.40 🚀 Python-3.12.3 torch-2.3.1+cpu CPU (Intel Xeon Platinum 8259CL 2.50GHz)
+Model summary (fused): 168 layers, 3,006,233 parameters, 0 gradients, 8.1 GFLOPs
+[34m[1mval: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/test...:   0%|          | 0/60 [00:00<?, ?it/s][34m[1mval: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/test... 35 images, 0 backgrounds, 0 corrupt:  58%|█████▊    | 35/60 [00:00<00:00, 349.62it/s][34m[1mval: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/test... 60 images, 0 backgrounds, 0 corrupt: 100%|██████████| 60/60 [00:00<00:00, 372.47it/s]
+[34m[1mval: [0mNew cache created: /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/test.cache
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):   0%|          | 0/4 [00:00<?, ?it/s]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):  25%|██▌       | 1/4 [00:00<00:02,  1.16it/s]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):  50%|█████     | 2/4 [00:01<00:01,  1.03it/s]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):  75%|███████▌  | 3/4 [00:03<00:01,  1.13s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]
+                   all         60        225          1       0.36       0.99      0.834
+Speed: 1.4ms preprocess, 51.1ms inference, 0.0ms loss, 0.9ms postprocess per image
+Results saved to [1m/home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/rackvision_test[0m
+status_led {'ap50': 0.995, 'ap50_95': 0.838670647898188, 'precision': 1.0, 'recall': 0.21392874949281193}
+warning_sign {'ap50': 0.995, 'ap50_95': 0.8158211694641544, 'precision': 1.0, 'recall': 0.7502259189258388}
+cable_tag {'ap50': 0.9809153864699135, 'ap50_95': 0.8486538712305263, 'precision': 1.0, 'recall': 0.11564822985726363}
+ALL: {'map50': 0.9903051288233046, 'map50_95': 0.8343818961976229, 'precision': 1.0, 'recall': 0.35993429942530475}
+Confusion matrix:
+ [[  0   0   0   0]
+ [  0   2   0   0]
+ [  0   0   0   0]
+ [105  51  67   0]]
+wrote metrics_test.json

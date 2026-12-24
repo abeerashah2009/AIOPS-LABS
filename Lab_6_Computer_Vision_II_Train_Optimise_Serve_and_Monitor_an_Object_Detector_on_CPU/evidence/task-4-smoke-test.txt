@@ -1,0 +1,70 @@
+New https://pypi.org/project/ultralytics/8.4.254 available 😃 Update with 'pip install -U ultralytics'
+Ultralytics 8.3.40 🚀 Python-3.12.3 torch-2.3.1+cpu CPU (Intel Xeon Platinum 8259CL 2.50GHz)
+[34m[1mengine/trainer: [0mtask=detect, mode=train, model=yolov8n.pt, data=datasets/rackvision/data.yaml, epochs=1, time=None, patience=10, batch=16, imgsz=320, save=True, save_period=-1, cache=True, device=cpu, workers=2, project=/home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs, name=smoke, exist_ok=True, pretrained=True, optimizer=auto, verbose=True, seed=0, deterministic=True, single_cls=False, rect=False, cos_lr=False, close_mosaic=5, resume=False, amp=True, fraction=0.2, profile=False, freeze=None, multi_scale=False, overlap_mask=True, mask_ratio=4, dropout=0.0, val=True, split=val, save_json=False, save_hybrid=False, conf=None, iou=0.7, max_det=300, half=False, dnn=False, plots=True, source=None, vid_stride=1, stream_buffer=False, visualize=False, augment=False, agnostic_nms=False, classes=None, retina_masks=False, embed=None, show=False, save_frames=False, save_txt=False, save_conf=False, save_crop=False, show_labels=True, show_conf=True, show_boxes=True, line_width=None, format=torchscript, keras=False, optimize=False, int8=False, dynamic=False, simplify=True, opset=None, workspace=None, nms=False, lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=7.5, cls=0.5, dfl=1.5, pose=12.0, kobj=1.0, nbs=64, hsv_h=0.015, hsv_s=0.5, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, bgr=0.0, mosaic=1.0, mixup=0.0, copy_paste=0.0, copy_paste_mode=flip, auto_augment=randaugment, erasing=0.4, crop_fraction=1.0, cfg=None, tracker=botsort.yaml, save_dir=/home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke
+Downloading https://ultralytics.com/assets/Arial.ttf to '/home/ubuntu/.config/Ultralytics/Arial.ttf'...
+  0%|          | 0.00/755k [00:00<?, ?B/s]100%|██████████| 755k/755k [00:00<00:00, 269MB/s]
+Overriding model.yaml nc=80 with nc=3
+
+                   from  n    params  module                                       arguments
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]
+ 22        [15, 18, 21]  1    751897  ultralytics.nn.modules.head.Detect           [3, [64, 128, 256]]
+Model summary: 225 layers, 3,011,433 parameters, 3,011,417 gradients, 8.2 GFLOPs
+
+Transferred 319/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mtrain: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train...:   0%|          | 0/60 [00:00<?, ?it/s][34m[1mtrain: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train... 21 images, 0 backgrounds, 0 corrupt:  35%|███▌      | 21/60 [00:00<00:00, 167.80it/s][34m[1mtrain: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train... 38 images, 0 backgrounds, 0 corrupt:  63%|██████▎   | 38/60 [00:00<00:00, 74.49it/s] [34m[1mtrain: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train... 60 images, 0 backgrounds, 0 corrupt: 100%|██████████| 60/60 [00:00<00:00, 109.77it/s][34m[1mtrain: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train... 60 images, 0 backgrounds, 0 corrupt: 100%|██████████| 60/60 [00:00<00:00, 105.63it/s]
+[34m[1mtrain: [0mNew cache created: /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/train.cache
+WARNING ⚠️ cache='ram' may produce non-deterministic training results. Consider cache='disk' as a deterministic alternative if your disk space allows.
+  0%|          | 0/60 [00:00<?, ?it/s][34m[1mtrain: [0mCaching images (0.0GB RAM):  50%|█████     | 30/60 [00:00<00:00, 289.50it/s][34m[1mtrain: [0mCaching images (0.0GB RAM):  98%|█████████▊| 59/60 [00:00<00:00, 253.74it/s][34m[1mtrain: [0mCaching images (0.0GB RAM): 100%|██████████| 60/60 [00:00<00:00, 257.56it/s]
+[34m[1mval: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/val...:   0%|          | 0/60 [00:00<?, ?it/s][34m[1mval: [0mScanning /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/val... 60 images, 0 backgrounds, 0 corrupt: 100%|██████████| 60/60 [00:00<00:00, 1495.52it/s]
+[34m[1mval: [0mNew cache created: /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/datasets/rackvision/labels/val.cache
+WARNING ⚠️ cache='ram' may produce non-deterministic training results. Consider cache='disk' as a deterministic alternative if your disk space allows.
+  0%|          | 0/60 [00:00<?, ?it/s][34m[1mval: [0mCaching images (0.0GB RAM):  38%|███▊      | 23/60 [00:00<00:00, 226.00it/s][34m[1mval: [0mCaching images (0.0GB RAM):  80%|████████  | 48/60 [00:00<00:00, 235.15it/s][34m[1mval: [0mCaching images (0.0GB RAM): 100%|██████████| 60/60 [00:00<00:00, 228.77it/s]
+Plotting labels to /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke/labels.jpg...
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically...
+[34m[1moptimizer:[0m AdamW(lr=0.001429, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Image sizes 320 train, 320 val
+Using 0 dataloader workers
+Logging results to [1m/home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke[0m
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+  0%|          | 0/4 [00:00<?, ?it/s]        1/1         0G      1.142      4.118     0.8796         78        320:   0%|          | 0/4 [00:03<?, ?it/s]        1/1         0G      1.142      4.118     0.8796         78        320:  25%|██▌       | 1/4 [00:03<00:09,  3.13s/it]        1/1         0G      1.224      4.163     0.8941         99        320:  25%|██▌       | 1/4 [00:06<00:09,  3.13s/it]        1/1         0G      1.224      4.163     0.8941         99        320:  50%|█████     | 2/4 [00:06<00:06,  3.08s/it]        1/1         0G      1.161      4.126     0.8852         76        320:  50%|█████     | 2/4 [00:09<00:06,  3.08s/it]        1/1         0G      1.161      4.126     0.8852         76        320:  75%|███████▌  | 3/4 [00:09<00:02,  2.98s/it]        1/1         0G       1.12      4.091     0.8801         75        320:  75%|███████▌  | 3/4 [00:10<00:02,  2.98s/it]        1/1         0G       1.12      4.091     0.8801         75        320: 100%|██████████| 4/4 [00:10<00:00,  2.57s/it]        1/1         0G       1.12      4.091     0.8801         75        320: 100%|██████████| 4/4 [00:10<00:00,  2.74s/it]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):   0%|          | 0/2 [00:00<?, ?it/s]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):  50%|█████     | 1/2 [00:01<00:01,  1.78s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 2/2 [00:03<00:00,  1.58s/it]
+                   all         60        206     0.0114      0.816     0.0176     0.0114
+
+1 epochs completed in 0.005 hours.
+Optimizer stripped from /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke/weights/last.pt, 6.2MB
+Optimizer stripped from /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke/weights/best.pt, 6.2MB
+
+Validating /home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke/weights/best.pt...
+Ultralytics 8.3.40 🚀 Python-3.12.3 torch-2.3.1+cpu CPU (Intel Xeon Platinum 8259CL 2.50GHz)
+Model summary (fused): 168 layers, 3,006,233 parameters, 0 gradients, 8.1 GFLOPs
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):   0%|          | 0/2 [00:00<?, ?it/s]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95):  50%|█████     | 1/2 [00:01<00:01,  1.77s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]
+                   all         60        206     0.0114      0.816     0.0176     0.0114
+            status_led         48         94     0.0214      0.936     0.0313     0.0216
+          warning_sign         30         40    0.00736      0.775     0.0073    0.00535
+             cable_tag         42         72    0.00548      0.736     0.0141    0.00729
+Speed: 1.2ms preprocess, 44.1ms inference, 0.0ms loss, 2.7ms postprocess per image
+Results saved to [1m/home/ubuntu/AIOPS-LABS/Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/runs/smoke[0m

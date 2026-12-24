@@ -1,0 +1,30 @@
+Q1. Show why N = 8400 at 640x640 and N = 2100 at 320x320:
+    YOLOv8 predicts on three feature maps with strides 8, 16 and 32.
+    At 640x640, their grid sizes are 80x80, 40x40 and 20x20.
+    Therefore N = 80^2 + 40^2 + 20^2
+             = 6400 + 1600 + 400
+             = 8400.
+    At 320x320, their grid sizes are 40x40, 20x20 and 10x10.
+    Therefore N = 40^2 + 20^2 + 10^2
+             = 1600 + 400 + 100
+             = 2100.
+
+Q2. Why is the channel dimension 84 here, and what will it become for our 3-class model?
+    The 84 channels contain 4 bounding-box values (cx, cy, w, h)
+    plus 80 COCO class scores. There is no separate objectness score.
+    For our 3-class model, the channel count becomes 4 + 3 = 7.
+    The raw output at 320x320 will therefore be (1, 7, 2100).
+
+Q3. Why can the pretrained model not detect status_led, even though LEDs look like small circles?
+    The pretrained classification head only has outputs for the 80 COCO
+    classes. It has no status_led class output, so it cannot identify an
+    LED as that custom class. The backbone can provide reusable visual
+    features, but the detection head must be adapted and fine-tuned on
+    our labelled rack dataset. This is transfer learning.
+
+TASK 8 - ROBUSTNESS, LOAD TESTING AND DRIFT DETECTION
+
+Detection: Low input brightness was detected through the Prometheus brightness histogram and the label-free brightness z-score monitor. Reduced confidence and increased empty-prediction rate provided additional model-health signals.
+Impact: cable_tag was most affected: AP50 fell from 0.9809 to 0.3897. Shifted recall fell from 0.3599 to 0.1250; status_led and cable_tag both had zero measured recall.
+Short-term mitigation: Alert operations and route uncertain or empty predictions to human review. Lowering the confidence threshold may recover detections but increases false positives and must be monitored.
+Long-term fix: Add realistic low-light, blur and sensor-noise augmentation, retrain using training data only, and rerun quality gates on both clean and shifted test sets.

@@ -1,0 +1,17 @@
+TASK 2: IoU AND NON-MAXIMUM SUPPRESSION
+2026-12-24T08:08:42+00:00
+
+Implementation: cvlab_utils.py
+Tests: test_cvlab_utils.py
+
+[ok] hand-computed IoU cases (identical, half overlap, touching, disjoint, contained)
+[ok] box_iou matches torchvision on 50x40 random boxes
+[ok] nms matches torchvision at IoU thresholds 0.3 / 0.5 / 0.7
+[ok] YOLO <-> xyxy round trip
+ALL TESTS PASSED
+
+Python and package versions:
+Python 3.12.3
+NumPy: 1.26.4
+PyTorch: 2.3.1+cpu
+Torchvision: 0.18.1+cpu

@@ -1,0 +1,17 @@
+Task 4 - CPU Transfer Learning
+Training was manually interrupted due to time constraints.
+Completed epochs: 2
+Target epochs: 25
+Checkpoint: runs/rackvision/weights/best.pt
+Classes: status_led, warning_sign, cable_tag
+
+ epoch  train/box_loss  train/cls_loss  val/box_loss  metrics/precision(B)  metrics/recall(B)  metrics/mAP50(B)  metrics/mAP50-95(B)
+     1           1.010           3.044         0.798                 0.012              1.000             0.776                0.449
+     2           0.764           1.013         0.627                 1.000              0.322             0.990                0.826
+
+best epoch 2: mAP50=0.990 mAP50-95=0.826
+train/box_loss 1.010 -> 0.764 (decreasing)
+
+total 36M
+-rw-rw-r-- 1 ubuntu ubuntu 18M Dec 24 08:13 best.pt
+-rw-rw-r-- 1 ubuntu ubuntu 18M Dec 24 08:13 last.pt

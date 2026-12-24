@@ -1,0 +1,13 @@
+TASK 7 - CONTAINERISED RACKVISION MICROSERVICE
+2026-12-24T08:29:02+00:00
+
+Health=healthy User=appuser
+
+Image=rackvision:1.0 Size=488MB
+
+{"status":"ok","model":"rackvision-v1","classes":{"0":"status_led","1":"warning_sign","2":"cable_tag"},"imgsz":320,"conf_threshold":0.1}
+cv_requests_total{status="ok"} 1.0
+cv_requests_total{status="bad_request"} 1.0
+cv_inference_seconds_count 1.0
+cv_empty_predictions_total 1.0
+cv_empty_predictions_created 1.7981009233376899e+09

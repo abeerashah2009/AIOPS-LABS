@@ -1,0 +1,24 @@
+TASK 6 - ONNX EXPORT, FRAMEWORK-FREE INFERENCE AND PARITY
+Date: 2026-12-24T08:26:18+00:00
+
+ONNX model:
+-rw-rw-r-- 1 ubuntu ubuntu 12M Dec 24 08:16 runs/rackvision/weights/best.onnx
+
+Python syntax:
+PASS
+
+Framework-free dependencies:
+PASS
+
+Parity and benchmark:
+Images compared: 20
+PyTorch detections: 1885
+ONNX detections: 1885
+Matched detections (IoU >= 0.8): 1706
+Parity match rate: 90.50%
+Maximum confidence difference: 0.000000
+Mean confidence difference: 0.000000
+PyTorch CPU average: 57.05 ms/image
+ONNX Runtime CPU average: 44.02 ms/image
+ONNX speed change: 29.6%
+PARITY CHECK PASSED
