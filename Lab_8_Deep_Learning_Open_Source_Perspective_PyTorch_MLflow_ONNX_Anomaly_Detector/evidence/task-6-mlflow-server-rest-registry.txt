@@ -1,0 +1,37 @@
+TASK 6: MLflow Tracking Server, REST API and Model Registry
+
+Server:
+- Host: 127.0.0.1
+- Port: 5000
+- Backend: SQLite (project mlflow.db)
+- Artifact root: ~/dl-aiops/mlruns
+- Health endpoint: OK
+
+REST API:
+- Experiment ID: 1
+- Experiment: aiops-anomaly-ae
+
+Candidate comparison:
+- Run A: ec8fcf82cce6448ea282d8f6a405b555
+  Bottleneck: 16
+  F1: 0.9629629629629629
+  Validation loss: 0.16753630340099335
+
+- Run B: 92385b9aedd64a14a418a6058fc51531
+  Bottleneck: 4
+  F1: 0.9573206876111441
+  Validation loss: 0.1948598474264145
+
+Model Registry:
+- Registered model: aiops-window-ae
+- Total versions: 2
+- Version 1 selected as champion (highest F1).
+- Alias: champion
+- Alias verification: version 1
+- Local champion directory: models/run-a
+
+Promotion and local champion resolution scripts created:
+- src/promote.sh
+- src/resolve_champion.py
+
+RESULT: PASS

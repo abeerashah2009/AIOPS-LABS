@@ -1,0 +1,44 @@
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# MLflow local database and logs
+mlflow.db
+mlflow.db-*
+mlflow-server.log
+mlflow-server.pid
+*.log
+*.sqlite
+*.sqlite3
+
+# Secrets and private keys
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Temporary and OS files
+.DS_Store
+*.tmp
+*.swp
+
+# Fault-drill-only generated scaler
+data/scaler_skewed.json
+
+# Local MLflow run store
+mlruns/
+
+# Runtime files
+mlflow-server.pid
+
+# Python bytecode
+__pycache__/

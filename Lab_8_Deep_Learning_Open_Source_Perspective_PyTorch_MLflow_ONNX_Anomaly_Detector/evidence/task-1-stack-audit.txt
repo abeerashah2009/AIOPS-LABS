@@ -1,0 +1,53 @@
+TASK 1 — OPEN-SOURCE CPU STACK AND LICENCE AUDIT
+Date: 2026-12-24
+
+1. PYTHON AND PACKAGE VERSIONS
+PyTorch: 2.3.1+cpu
+CUDA available: False
+MKLDNN available: True
+Default PyTorch threads: 1
+NumPy: 1.26.4
+Pandas: 2.2.2
+Scikit-learn: 1.5.1
+ONNX: 1.16.1
+ONNX maximum opset: 21
+ONNX Runtime: 1.18.1
+ONNX Runtime providers: AzureExecutionProvider, CPUExecutionProvider
+MLflow: 2.14.3
+Setuptools: 80.9.0
+pkg_resources: available
+
+2. THREAD SCALING BENCHMARK
+Matrix: 1024 x 1024
+Iterations: 20
+Threads=1: 0.37 seconds
+Threads=2: 0.35 seconds
+
+3. CORE PACKAGE LICENCES
+mlflow 2.14.3: Apache Software License
+numpy 1.26.4: BSD License
+onnx 1.16.1: Apache License v2.0
+onnxruntime 1.18.1: MIT License
+pandas 2.2.2: BSD License
+scikit-learn 1.5.1: BSD License
+torch 2.3.1+cpu: BSD License
+
+4. ENVIRONMENT LICENCE SCAN
+Command: pip-licenses --format=csv
+GPL/AGPL grep result: No GPL-family licences found in the environment.
+Note: This is a package metadata scan, not a substitute for reviewing all third-party licence terms.
+
+5. DEPENDENCY AND LOCK VERIFICATION
+requirements.lock: 92 lines
+licenses.csv: generated successfully
+pip check: No broken requirements found.
+PyTorch CPU build check: PASS
+NumPy pin check: PASS
+MLflow import and pkg_resources check: PASS
+
+6. COMPATIBILITY NOTE
+Setuptools was pinned to 80.9.0 because MLflow 2.14.3 requires pkg_resources.
+The import succeeds. A pkg_resources deprecation warning may appear.
+
+7. HOST LIMITATION
+Host has 2 vCPUs and approximately 3.7 GiB RAM.

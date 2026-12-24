@@ -1,0 +1,14 @@
+TASK 4: THRESHOLD CALIBRATION AND DETECTOR EVALUATION
+Date: 2026-12-24
+
+- Model: models/run-a
+- Threshold calibration: 99.5th percentile of validation reconstruction error
+- Evaluation: chronological test windows
+- Metrics: precision, recall, F1, false-positive rate
+- Confusion matrix: TP, FP, FN, TN
+- Incident-wise recall: CPU spike, error burst, latency degradation, memory leak
+- Test score array: 10,049 windows
+- Compared 99.0 and 99.5 percentile thresholds.
+- Final threshold restored to 99.5 percentile.
+- Interpretation notes saved in models/run-a/notes.md
+- Verification: TASK 4 OK

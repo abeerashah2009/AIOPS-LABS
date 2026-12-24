@@ -1,0 +1,13 @@
+TASK 5: ONNX EXPORT, PARITY, BENCHMARK AND REGISTRATION
+Date: 2026-12-24
+
+- Exported trained PyTorch autoencoder to ONNX.
+- ONNX graph checked with onnx.checker.
+- Dynamic batch axis configured.
+- PyTorch and ONNX Runtime numerical parity tested.
+- CPU inference benchmarked for batch sizes 1 and 256.
+- ONNX model logged to MLflow.
+- Registered model: aiops-window-ae.
+- Dynamic batch tested with batch sizes 1, 7 and 300.
+- Invalid window shape tested for rejection.
+- Verification: Task 5 OK

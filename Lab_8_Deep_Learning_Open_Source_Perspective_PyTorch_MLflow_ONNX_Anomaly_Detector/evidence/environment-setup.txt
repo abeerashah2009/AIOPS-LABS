@@ -1,0 +1,66 @@
+LAB 8 - ENVIRONMENT SETUP EVIDENCE
+Date: 2026-12-24T09:50:29+00:00
+
+===== OPERATING SYSTEM =====
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+
+===== SYSTEM RESOURCES =====
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       424Mi        11Mi       2.2Gi       2.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  37% /
+
+===== PYTHON =====
+Python 3.12.3
+pip 24.1.2 from /home/ubuntu/AIOPS-LABS/Lab_8_Deep_Learning_Open_Source_Perspective_PyTorch_MLflow_ONNX_Anomaly_Detector/.venv/lib/python3.12/site-packages/pip (python 3.12)
+
+===== CORE PACKAGE VERSIONS =====
+Name: torch
+Version: 2.5.1+cpu
+Name: numpy
+Version: 1.26.4
+Name: lapack-lite
+Name: tempita
+Name: dragon4
+Name: libdivide
+Name: Meson
+Name: spin
+Name: OpenBLAS
+Name: LAPACK
+Name: GCC runtime library
+Name: libquadmath
+Name: pandas
+Version: 2.2.3
+Name: scikit-learn
+Version: 1.6.1
+Name: onnx
+Version: 1.17.0
+Name: onnxruntime
+Version: 1.20.1
+Name: mlflow
+Version: 2.19.0
+Name: fastapi
+Version: 0.115.6
+Name: uvicorn
+Version: 0.34.0
+Name: prometheus_client
+Version: 0.21.1
+
+===== DOCKER =====
+Docker version 29.9.0, build f415da8
+Docker Compose version v5.6.0
+
+===== DEPENDENCY VALIDATION =====
+No broken requirements found.
+
+===== PYTORCH CPU CHECK =====
+PyTorch: 2.5.1+cpu
+CUDA available: False
+CPU threads: 1
+
+===== LICENCE AUDIT FILES =====
+-rw-rw-r-- 1 ubuntu ubuntu 206K Dec 24 09:49 reports/license-metadata-review.txt
+-rw-rw-r-- 1 ubuntu ubuntu  26K Dec 24 09:48 reports/open-source-licenses.md

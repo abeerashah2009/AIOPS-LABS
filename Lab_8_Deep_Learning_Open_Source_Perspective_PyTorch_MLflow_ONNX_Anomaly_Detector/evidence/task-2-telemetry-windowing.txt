@@ -1,0 +1,50 @@
+TASK 2 — TELEMETRY GENERATION AND LEAKAGE-FREE WINDOWING
+Date: 2026-12-24
+
+1. DATASET
+File: data/telemetry.csv
+Rows: 20,160 (14 days at 1-minute resolution)
+Random seed: 42
+Anomalous minutes: 1,350
+CPU spike: 270 minutes
+Error burst: 210 minutes
+Latency degradation: 360 minutes
+Memory leak: 510 minutes
+
+2. CHRONOLOGICAL SPLIT
+Training: days 0-4, 7,200 rows
+Validation: days 5-6, 2,880 rows
+Test: days 7-13, 10,080 rows
+No shuffling performed.
+
+3. SCALING
+Scaler fitted using training data only.
+Features: cpu_pct, mem_pct, latency_ms, error_rate_pct
+Standard deviation floor: 1e-6
+Scaler saved: data/scaler.json
+
+4. WINDOWING
+Window size: 32
+Training stride: 2
+Validation stride: 2
+Test stride: 1
+X_train: (3585, 32, 4)
+X_val: (1425, 32, 4)
+X_test: (10049, 32, 4)
+Anomalous test windows: 1722
+
+5. IMPLEMENTATION
+src/generate_data.py: created and executed successfully.
+src/features.py: make_windows and fit_scaler implemented.
+data/windows.npz: generated successfully.
+
+6. VERIFICATION
+Window shape and stride test: PASS
+Input dtype preservation: PASS
+Insufficient input ValueError test: PASS
+Training window shape: PASS
+Validation window shape: PASS
+Test window shape: PASS
+Anomalous test window count: PASS (1722)
+Scaler standard deviation floor: PASS
+Task 2 OK

@@ -1,0 +1,55 @@
+TASK 8: SERVING PARITY, LOAD TESTING AND PRODUCTION FAULT DRILLS
+
+STEP 8.1 - SERVING PARITY
+- Windows replayed: 10049
+- Replay time: 3.5 seconds
+- Maximum score difference: 3.662e-04
+- Flag agreement: 100%
+- Service F1: 0.963
+- Result: PARITY OK
+
+STEP 8.2 - LOAD TEST
+- Requests: 2000
+- Concurrent clients: 8
+- Failed requests: 0
+- Throughput: 464.09 requests/second
+- 95th percentile: 38 ms
+- 99th percentile: 56 ms
+- Mean ONNX inference: 0.478 ms
+- Inference calls: 2044
+- Container memory: 60.98 MiB / 512 MiB
+- Container CPU: 0.14%
+
+STEP 8.3 - BROKEN CONTAINER FAULT DRILL
+- Injected MODEL_DIR=/app/missing
+- Container exited with status 1
+- ONNXRuntime reported NO_SUCHFILE
+- Root cause: incorrect model directory
+- Fix: configure the correct model directory
+- Broken container removed
+
+STEP 8.4 - TRAINING/SERVING SKEW
+- Skewed scaler generated using all 14 days
+- Skewed service health: ok
+- Production standard deviations:
+  [14.4221, 3.8199, 17.3718, 0.0983]
+- Skewed standard deviations:
+  [15.7942, 5.2233, 34.9919, 0.8204]
+- Skewed replay maximum score difference: 9.532e+02
+- Flag agreement: 98.965%
+- Skewed service F1: 0.947
+- Parity failure correctly detected
+- Root cause: scaler fitted using incident data
+- Remediation: version and deploy scaler with model and threshold
+- Skewed container removed
+
+FINAL PRODUCTION VERIFICATION
+- Replay: 10049 windows
+- Maximum score difference: 3.662e-04
+- Flag agreement: 100%
+- F1: 0.963
+- Production parity: passed
+- Prometheus metrics: exported
+- Fault-drill containers: removed
+
+RESULT: TASK 8 PASSED

@@ -1,0 +1,40 @@
+TASK 3: PYTORCH AUTOENCODER AND MLFLOW TRAINING
+Date: 2026-12-24
+
+MODEL
+- Architecture: Dense window autoencoder
+- Input: (batch, 32, 4)
+- Encoder: 128 -> 64 -> 16
+- Decoder: 16 -> 64 -> 128
+- Activation: ReLU
+- Trainable parameters: 18,704
+- Output shape verified: (8, 32, 4)
+- Dynamic batch reshape: view(-1, window, n_features)
+
+TRAINING
+- Run name: ae-h64-b16
+- MLflow experiment: aiops-anomaly-ae
+- MLflow run ID: ec8fcf82cce6448ea282d8f6a405b555
+- Epochs: 25
+- Batch size: 64
+- Learning rate: 0.001
+- Optimiser: Adam
+- Loss: Mean Squared Error
+- Seed: 42
+- CPU threads: 1
+- Training duration: 3.1 seconds
+- Final train loss: 0.1600
+- Final validation loss: 0.1675
+
+VALIDATION
+- Model state saved: models/run-a/ae.pt
+- Model configuration saved: models/run-a/model_config.json
+- MLflow metrics and model artifacts logged.
+- Reloaded validation loss: 0.167536
+- Saved validation loss: 0.167536
+- Difference: less than 1e-6
+- Validation loss below 0.5: PASS
+- Final result: TASK 3 OK
+
+COMPATIBILITY NOTE
+- SQLAlchemy pinned to version 2.0.59 for MLflow 2.14.3 SQLite tracking compatibility.

@@ -1,0 +1,9 @@
+{
+  "run_id": "ec8fcf82cce6448ea282d8f6a405b555",
+  "window": 32,
+  "n_features": 4,
+  "hidden": 64,
+  "bottleneck": 16,
+  "seed": 42,
+  "val_loss": 0.16753630340099335
+}

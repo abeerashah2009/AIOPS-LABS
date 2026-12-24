@@ -1,0 +1,43 @@
+TASK 7: CONTAINERISED FRAMEWORK-NEUTRAL INFERENCE SERVICE
+
+Docker image:
+- Name: aiops-ae:1.0
+- Base: python:3.12.3-slim
+- Image size: approximately 525 MB
+- ONNX Runtime used for inference
+- PyTorch is not installed in the image
+
+Security configuration:
+- Host port bound to 127.0.0.1:8000
+- CPU limit: 1
+- Memory limit: 512 MB
+- Read-only container filesystem
+- /tmp mounted as tmpfs
+- ORT_THREADS=1
+- Restart policy: unless-stopped
+- Non-root runtime UID: 10001
+
+Health endpoint:
+- Status: ok
+- Champion run: ec8fcf82cce6448ea282d8f6a405b555
+- Threshold: 0.271461
+- Window: 32
+- Features: cpu_pct, mem_pct, latency_ms, error_rate_pct
+- ONNX Runtime threads: 1
+
+Inference tests:
+- Normal: score 0.143817, not anomalous
+- CPU spike: score 1.506148, anomalous, top feature cpu_pct
+- Latency degradation: score 30.604694, anomalous, top feature latency_ms
+- Invalid 31-row input: HTTP 422
+- CPU spike detection assertion: passed
+
+Runtime verification:
+- Container health: healthy
+- PyTorch installed: False
+- Runtime UID: 10001
+- Prometheus metrics endpoint: working
+- Windows scored: 4
+- Windows flagged: 3
+
+RESULT: TASK 7 PASSED
