@@ -1,0 +1,14 @@
+LAB 7 - ENVIRONMENT SETUP
+Thu Dec 24 08:59:32 UTC 2026
+Ubuntu 24.04.5 LTS
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       327Mi        14Mi       2.3Gi       2.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  36% /
+Python 3.12.3
+Docker version 29.9.0, build f415da8
+No broken requirements found.
+torch 2.3.1+cpu CUDA False
+numpy 1.26.4 pandas 2.2.2 sklearn 1.5.1 onnx 1.16.1 ort 1.18.1

@@ -1,0 +1,1 @@
+I would ship q=99.5 as the initial production threshold because it detected all six incidents with an F1 score of 0.710, providing a useful balance between detection and false alarms. A lower threshold can increase sensitivity but may create more false alarms, while a higher threshold can reduce false alarms at the cost of missed or delayed incidents.

@@ -1,0 +1,33 @@
+TASK 7: ONNX Export, Parity Verification and Container Serving
+===============================================================
+
+ONNX model: models/lstm_ae.onnx
+ONNX checker: PASSED
+Dynamic batch dimension: enabled
+Reconstruction max absolute difference: 5.96e-07
+Score max absolute difference: 1.91e-06
+ONNX Runtime batch: 512 windows
+Batch inference time: 90.3 ms
+
+Container: dl2/ae-scorer:1.0
+Base image: python:3.12-slim
+Runtime: ONNX Runtime + FastAPI
+PyTorch included in container: NO
+Container user: uid=10001(svc)
+Memory limit: 512 MiB
+
+API test results:
+Health endpoint: PASS
+Normal window: score 0.064672, anomaly false
+Latency spike: score 20.261486, anomaly true
+Error burst: score 45.014915, anomaly true
+Invalid 59-row request: HTTP 422
+
+Serving performance (100 requests):
+p50: 7.5 ms
+p95: 8.4 ms
+Maximum: 14.1 ms
+Memory: 51.01 MiB / 512 MiB
+CPU: 0.16%
+
+Final validation: 10/10 checks passed

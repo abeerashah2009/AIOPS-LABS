@@ -1,0 +1,42 @@
+TASK 6: Transformer Encoder Session Classifier
+===============================================
+
+Architecture: Token + positional embeddings
+Transformer encoder: 2 layers, 4 attention heads
+Model parameters: 19138
+Maximum sequence length: 48
+Class-weighted cross-entropy: enabled
+
+Padding mask invariance:
+Without mask difference: 0.371538
+With mask difference: 0.000000
+
+Test results:
+{
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "recall_by_kind": {
+    "auth_failure": 1.0,
+    "checksum": 1.0,
+    "disk_error": 1.0,
+    "out_of_order": 1.0,
+    "timeout": 1.0
+  },
+  "mask_invariance_max_diff": 0.0
+}
+DeepLog comparison:
+{
+  "k": 5,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "recall_by_kind": {
+    "auth_failure": 1.0,
+    "checksum": 1.0,
+    "disk_error": 1.0,
+    "out_of_order": 1.0,
+    "timeout": 1.0
+  },
+  "fp_rate": 0.0
+}

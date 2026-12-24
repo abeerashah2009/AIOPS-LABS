@@ -1,0 +1,79 @@
+TASK 3 - RECURRENT FORECASTERS
+Date: 2026-12-24T09:14:23+00:00
+
+Model parameter counts:
+LSTM: 51525
+GRU: 38725
+
+Scaled training results:
+{
+  "persistence": {
+    "mae_ms": 5.410725116729736,
+    "mae_per_step_ms": [
+      5.456999778747559,
+      5.389999866485596,
+      5.422999858856201,
+      5.3520002365112305,
+      5.431000232696533
+    ],
+    "params": 0
+  },
+  "lstm": {
+    "mae_ms": 3.848327159881592,
+    "mae_per_step_ms": [
+      3.8580000400543213,
+      3.859999895095825,
+      3.8440001010894775,
+      3.8399999141693115,
+      3.8389999866485596
+    ],
+    "params": 51525,
+    "train_seconds": 164.4
+  },
+  "gru": {
+    "mae_ms": 3.8308374881744385,
+    "mae_per_step_ms": [
+      3.8359999656677246,
+      3.8369998931884766,
+      3.8329999446868896,
+      3.822999954223633,
+      3.825000047683716
+    ],
+    "params": 38725,
+    "train_seconds": 174.4
+  }
+}
+No-scaling experiment:
+{
+  "persistence": {
+    "mae_ms": 5.410725116729736,
+    "mae_per_step_ms": [
+      5.456999778747559,
+      5.389999866485596,
+      5.422999858856201,
+      5.3520002365112305,
+      5.431000232696533
+    ],
+    "params": 0
+  },
+  "lstm": {
+    "mae_ms": 93.91454315185547,
+    "mae_per_step_ms": [
+      94.16400146484375,
+      93.88099670410156,
+      94.02300262451172,
+      93.89299774169922,
+      93.61199951171875
+    ],
+    "params": 51525,
+    "train_seconds": 41.5
+  }
+}
+Written answers:
+Task 3: Recurrent Forecasters
+
+1. GRU has three gate blocks (reset, update, and candidate), while LSTM has four gate blocks (input, forget, cell, and output). This makes the GRU smaller for the same hidden size.
+
+2. The forecast errors at t+1 through t+5 are similar because latency changes gradually and has a strong slow-moving pattern. The model can learn this pattern across the five-minute forecast horizon.
+
+3. torch.nn.utils.clip_grad_norm_ clips gradients to a maximum norm. This helps prevent exploding gradients during recurrent network training. max_grad_norm reports the largest gradient norm observed before clipping during an epoch.

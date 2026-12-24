@@ -15,3 +15,39 @@ Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_
 Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/train.log
 Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/training.pid
 Lab_6_Computer_Vision_II_Train_Optimise_Serve_and_Monitor_an_Object_Detector_on_CPU/yolov8n.pt
+# Lab 7 - Deep Learning II: local environment and generated caches
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/.venv/
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/**/__pycache__/
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/**/*.py[cod]
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/.pytest_cache/
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/.ipynb_checkpoints/
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/*.log
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/*.pid
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/*.tmp
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/*.bak
+
+# Lab 7 - generated API test payloads
+Lab_7_Deep_Learning_II_Sequence_Models_Autoencoders_and_Attention_for_AIOps_Anomaly_Detection/serve/payload_*.json
+
+# General secrets and local credentials - never commit
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets/
+**/credentials/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/id_rsa
+**/id_ed25519
+**/encryption-config.yaml
+**/cosign.key
+**/.aws/
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*

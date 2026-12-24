@@ -1,0 +1,7 @@
+Task 3: Recurrent Forecasters
+
+1. GRU has three gate blocks (reset, update, and candidate), while LSTM has four gate blocks (input, forget, cell, and output). This makes the GRU smaller for the same hidden size.
+
+2. The forecast errors at t+1 through t+5 are similar because latency changes gradually and has a strong slow-moving pattern. The model can learn this pattern across the five-minute forecast horizon.
+
+3. torch.nn.utils.clip_grad_norm_ clips gradients to a maximum norm. This helps prevent exploding gradients during recurrent network training. max_grad_norm reports the largest gradient norm observed before clipping during an epoch.

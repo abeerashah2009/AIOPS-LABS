@@ -1,0 +1,22 @@
+LAB 7 - TASK 1: TELEMETRY AND LOG PARSING
+Thu Dec 24 09:01:43 UTC 2026
+metrics: 20160 rows, 200 anomalous points in 6 incidents -> data/metrics.csv
+logs: 3000 sessions (240 anomalous), 35691 lines -> data/app.log
+parsed lines   : 35691
+unmatched lines: 0
+sessions       : 3000
+template counts: E1=3000 E2=2952 E3=11798 E4=7888 E5=3520 E6=2904 E7=3000 E8=437 E9=48 E10=48 E11=48 E12=48
+wrote data/events.csv (3000 sessions, 240 anomalous)
+sessions: 3000
+sequences identical: True
+kind
+auth_failure      48
+checksum          48
+disk_error        48
+normal          2760
+out_of_order      48
+timeout           48
+  20161 data/metrics.csv
+  35691 data/app.log
+   3001 data/events.csv
+  58853 total

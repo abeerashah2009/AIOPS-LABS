@@ -1,0 +1,26 @@
+TASK 5: DeepLog-Style LSTM Log Anomaly Detection
+================================================
+
+Architecture: Embedding(16) + 2-layer LSTM(64) + Linear
+History window: 5 events
+Training: 12 epochs, normal sessions only
+Model parameters: 55406
+
+Target rank test:
+[1, 0]
+
+Final evaluation:
+{
+  "k": 5,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "recall_by_kind": {
+    "auth_failure": 1.0,
+    "checksum": 1.0,
+    "disk_error": 1.0,
+    "out_of_order": 1.0,
+    "timeout": 1.0
+  },
+  "fp_rate": 0.0
+}
