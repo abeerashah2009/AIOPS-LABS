@@ -1,0 +1,27 @@
+LAB 9 - TASK 7: SUPPLY CHAIN SECURITY
+2026-12-24T14:11:57+00:00
+Registry:
+{
+  "repositories": [
+    "anomalyops/anomaly-api"
+  ]
+}
+Tags:
+{
+  "name": "anomalyops/anomaly-api",
+  "tags": [
+    "1.1",
+    "1.0"
+  ]
+}
+Digest:
+sha256:c17b7a894286f8718bf19f9a76774e010b63b39ccac86b4a16fa3a3196d8213c
+Vulnerability summary:
+CRITICAL=2 HIGH=90 LOW=121 MEDIUM=186 UNKNOWN=19
+SBOM:
+CycloneDX 1.6 components=126
+CI gate exit code: 0
+
+localhost:5000/anomalyops/anomaly-api:1.0 (debian 12.15)
+========================================================
+Total: 0 (CRITICAL: 0)

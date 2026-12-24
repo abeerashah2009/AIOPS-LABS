@@ -1,0 +1,20 @@
+Lab 9 - Docker Deep Dive II
+2026-12-24T13:54:30+00:00
+Ubuntu 24.04.5 LTS
+x86_64
+Client=29.9.0 Server=29.9.0
+github.com/docker/buildx v0.38.0 0dbe87f36ed472fe36b6796c3f70b4210a731fc5
+Docker Compose version v5.6.0
+jq-1.7
+CPUs=2 Memory=4018380800 Storage=overlayfs
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  37% /
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+aquasec/trivy:0.58.1        ab70a0220059        204MB           50MB
+busybox:1.36                73aaf090f3d8       6.76MB         2.21MB
+curlimages/curl:8.7.1       25d29daeb9b1       26.1MB         7.72MB
+prom/prometheus:v2.51.2     4f6c47e39a90        369MB          104MB
+python:3.12-bookworm        1881c05f01b2       1.49GB          397MB
+python:3.12-slim-bookworm   632b142d1919        188MB         47.9MB
+redis:7.2-alpine            2f66de68111e       57.6MB         16.5MB
+registry:2.8.3              a3d8aaa63ed8       37.4MB         10.3MB

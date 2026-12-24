@@ -1,0 +1,24 @@
+LAB 9 - TASK 5: PERSISTENCE, BACKUP AND RESTORE
+2026-12-24T14:06:31+00:00
+
+BACKUP:
+-rw-r--r-- 1 root root 653 Dec 24 14:06 backups/redis-data.tgz
+./
+./appendonlydir/
+./appendonlydir/appendonly.aof.manifest
+./appendonlydir/appendonly.aof.1.base.rdb
+./appendonlydir/appendonly.aof.1.incr.aof
+./dump.rdb
+
+RESTORED REDIS:
+PONG
+INC-1042 disk pressure on node-3
+
+REDIS VOLUME:
+redis-data /var/lib/docker/volumes/redis-data/_data
+
+API CACHE:
+ok
+
+API HEALTH:
+healthy

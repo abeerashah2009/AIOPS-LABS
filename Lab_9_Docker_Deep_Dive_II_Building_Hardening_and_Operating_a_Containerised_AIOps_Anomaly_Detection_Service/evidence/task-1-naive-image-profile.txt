@@ -1,0 +1,400 @@
+LAB 9 - TASK 1: NAIVE IMAGE PROFILE
+2026-12-24T13:58:39+00:00
+
+IMAGE SIZE:
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+anomaly-api:naive   2489b6977d04       2.17GB          618MB
+
+IMAGE INSPECT:
+layers=12 user="" cmd=["/bin/sh","-c","uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+
+IMAGE HISTORY:
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+2489b6977d04   42 seconds ago       CMD ["/bin/sh" "-c" "uvicorn app.main:app --…   0B        buildkit.dockerfile.v0
+<missing>      42 seconds ago       EXPOSE [8000/tcp]                               0B        buildkit.dockerfile.v0
+<missing>      42 seconds ago       ENV MODEL_PATH=/app/model.joblib                0B        buildkit.dockerfile.v0
+<missing>      42 seconds ago       RUN /bin/sh -c python app/train.py --out /ap…   2.59MB    buildkit.dockerfile.v0
+<missing>      44 seconds ago       RUN /bin/sh -c pip install -r requirements.t…   390MB     buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c apt-get update && apt-get ins…   21.1MB    buildkit.dockerfile.v0
+<missing>      About a minute ago   COPY . . # buildkit                             52.5MB    buildkit.dockerfile.v0
+<missing>      2 minutes ago        WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      5 days ago           CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -eux;   wget -O python.ta…   73.1MB    buildkit.dockerfile.v0
+<missing>      5 days ago           ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago           ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      5 days ago           ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -eux;  apt-get update;  a…   19.7MB    buildkit.dockerfile.v0
+<missing>      5 days ago           ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      5 days ago           ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -ex;  apt-get update;  ap…   619MB     buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -eux;  apt-get update;  a…   194MB     buildkit.dockerfile.v0
+<missing>      5 days ago           RUN /bin/sh -c set -eux;  apt-get update;  a…   51.5MB    buildkit.dockerfile.v0
+<missing>      6 days ago           # debian.sh --arch 'amd64' out/ 'bookworm' '…   133MB     debuerreotype 0.18
+
+BUILD LOG:
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.naive
+#1 transferring dockerfile: 336B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 resolve docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3 0.0s done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 52.46MB 0.9s done
+#5 DONE 1.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033
+#4 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 2.8s done
+#4 DONE 3.1s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d
+#4 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 0.9s done
+#4 DONE 4.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56
+#4 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 2.4s done
+#4 DONE 6.4s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96
+#4 extracting sha256:d55abb2a91a4b88cbfd3695edc4d0eb74534aa13938e03eff8cc3386bbdeac96 7.0s done
+#4 DONE 13.4s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:3f92d4fc363bca6aadde11f5da40cbf4fc4acba95184d62b588a3dc488b7da52
+#4 extracting sha256:3f92d4fc363bca6aadde11f5da40cbf4fc4acba95184d62b588a3dc488b7da52 0.3s done
+#4 DONE 13.7s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:b1d2c582881bc6ce6f0db48ba96b358064fe3392ce0489b27d9750ce2cbb68e5
+#4 extracting sha256:b1d2c582881bc6ce6f0db48ba96b358064fe3392ce0489b27d9750ce2cbb68e5 1.4s done
+#4 DONE 15.1s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 extracting sha256:891e050de6c78bb4a52946588e10d855d340691e0fbabc06ecf20d890bd29b4d 0.0s done
+#4 DONE 15.2s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 0.8s
+
+#7 [3/6] COPY . .
+#7 DONE 0.4s
+
+#8 [4/6] RUN apt-get update && apt-get install -y build-essential curl
+#8 0.517 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.531 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.531 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.640 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 0.802 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 0.907 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#8 2.050 Fetched 9427 kB in 2s (6252 kB/s)
+#8 2.050 Reading package lists...
+#8 2.766 Reading package lists...
+#8 3.443 Building dependency tree...
+#8 3.625 Reading state information...
+#8 3.925 curl is already the newest version (7.88.1-10+deb12u15).
+#8 3.925 The following NEW packages will be installed:
+#8 3.928   build-essential
+#8 3.973 0 upgraded, 1 newly installed, 0 to remove and 2 not upgraded.
+#8 3.973 Need to get 7704 B of archives.
+#8 3.973 After this operation, 20.5 kB of additional disk space will be used.
+#8 3.973 Get:1 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#8 4.484 debconf: delaying package configuration, since apt-utils is not installed
+#8 4.530 Fetched 7704 B in 0s (315 kB/s)
+#8 4.569 Selecting previously unselected package build-essential.
+#8 4.569 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 23976 files and directories currently installed.)
+#8 4.658 Preparing to unpack .../build-essential_12.9_amd64.deb ...
+#8 4.665 Unpacking build-essential (12.9) ...
+#8 4.723 Setting up build-essential (12.9) ...
+#8 DONE 4.8s
+
+#9 [5/6] RUN pip install -r requirements.txt
+#9 3.701 Collecting fastapi==0.110.0 (from -r requirements.txt (line 1))
+#9 3.770   Downloading fastapi-0.110.0-py3-none-any.whl.metadata (25 kB)
+#9 3.829 Collecting uvicorn==0.29.0 (from -r requirements.txt (line 2))
+#9 3.833   Downloading uvicorn-0.29.0-py3-none-any.whl.metadata (6.3 kB)
+#9 4.019 Collecting pydantic==2.6.4 (from -r requirements.txt (line 3))
+#9 4.023   Downloading pydantic-2.6.4-py3-none-any.whl.metadata (85 kB)
+#9 4.160 Collecting scikit-learn==1.4.2 (from -r requirements.txt (line 4))
+#9 4.166   Downloading scikit_learn-1.4.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#9 4.339 Collecting scipy==1.13.0 (from -r requirements.txt (line 5))
+#9 4.353   Downloading scipy-1.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+#9 4.830 Collecting numpy==1.26.4 (from -r requirements.txt (line 6))
+#9 4.836   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+#9 4.917 Collecting joblib==1.4.0 (from -r requirements.txt (line 7))
+#9 4.925   Downloading joblib-1.4.0-py3-none-any.whl.metadata (5.4 kB)
+#9 4.969 Collecting prometheus-client==0.20.0 (from -r requirements.txt (line 8))
+#9 4.977   Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+#9 5.053 Collecting redis==5.0.3 (from -r requirements.txt (line 9))
+#9 5.058   Downloading redis-5.0.3-py3-none-any.whl.metadata (9.3 kB)
+#9 5.245 Collecting starlette<0.37.0,>=0.36.3 (from fastapi==0.110.0->-r requirements.txt (line 1))
+#9 5.250   Downloading starlette-0.36.3-py3-none-any.whl.metadata (5.9 kB)
+#9 5.300 Collecting typing-extensions>=4.8.0 (from fastapi==0.110.0->-r requirements.txt (line 1))
+#9 5.307   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 5.379 Collecting click>=7.0 (from uvicorn==0.29.0->-r requirements.txt (line 2))
+#9 5.388   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 5.433 Collecting h11>=0.8 (from uvicorn==0.29.0->-r requirements.txt (line 2))
+#9 5.441   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 5.485 Collecting annotated-types>=0.4.0 (from pydantic==2.6.4->-r requirements.txt (line 3))
+#9 5.491   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 6.540 Collecting pydantic-core==2.16.3 (from pydantic==2.6.4->-r requirements.txt (line 3))
+#9 6.553   Downloading pydantic_core-2.16.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.5 kB)
+#9 6.610 Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.4.2->-r requirements.txt (line 4))
+#9 6.616   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#9 6.687 Collecting anyio<5,>=3.4.0 (from starlette<0.37.0,>=0.36.3->fastapi==0.110.0->-r requirements.txt (line 1))
+#9 6.691   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 6.741 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.37.0,>=0.36.3->fastapi==0.110.0->-r requirements.txt (line 1))
+#9 6.747   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#9 6.772 Downloading fastapi-0.110.0-py3-none-any.whl (92 kB)
+#9 6.788 Downloading uvicorn-0.29.0-py3-none-any.whl (60 kB)
+#9 6.806 Downloading pydantic-2.6.4-py3-none-any.whl (394 kB)
+#9 6.824 Downloading scikit_learn-1.4.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+#9 6.906    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 155.1 MB/s eta 0:00:00
+#9 6.915 Downloading scipy-1.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.2 MB)
+#9 7.173    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.2/38.2 MB 150.2 MB/s eta 0:00:00
+#9 7.180 Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+#9 7.279    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 184.2 MB/s eta 0:00:00
+#9 7.287 Downloading joblib-1.4.0-py3-none-any.whl (301 kB)
+#9 7.301 Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+#9 7.316 Downloading redis-5.0.3-py3-none-any.whl (251 kB)
+#9 7.360 Downloading pydantic_core-2.16.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+#9 7.385    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 88.9 MB/s eta 0:00:00
+#9 7.390 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 7.406 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 7.419 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 7.434 Downloading starlette-0.36.3-py3-none-any.whl (71 kB)
+#9 7.448 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#9 7.462 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 7.476 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 7.492 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 7.840 Installing collected packages: typing-extensions, threadpoolctl, redis, prometheus-client, numpy, joblib, idna, h11, click, annotated-types, uvicorn, scipy, pydantic-core, anyio, starlette, scikit-learn, pydantic, fastapi
+#9 20.41 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.110.0 h11-0.16.0 idna-3.22 joblib-1.4.0 numpy-1.26.4 prometheus-client-0.20.0 pydantic-2.6.4 pydantic-core-2.16.3 redis-5.0.3 scikit-learn-1.4.2 scipy-1.13.0 starlette-0.36.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 uvicorn-0.29.0
+#9 20.41 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 20.58
+#9 20.58 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 20.58 [notice] To update, run: pip install --upgrade pip
+#9 DONE 21.4s
+
+#10 [6/6] RUN python app/train.py --out /app/model.joblib
+#10 1.709 model written to /app/model.joblib meta={'algorithm': 'IsolationForest', 'sklearn': '1.4.2', 'samples': 5000, 'trained_at': '2026-12-24T13:56:22+00:00', 'signed_by': 'none'}
+#10 DONE 1.9s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 25.2s done
+#11 exporting manifest sha256:6003b5156db6d6f272310d475c8fca0e006597aed46069746226506928b78ffd 0.0s done
+#11 exporting config sha256:f33f3ac51161f71e480f7a7b9e7d365f02a52be4be80254e09b7d0f21e629132 0.0s done
+#11 exporting attestation manifest sha256:3ea62421ae7efb7dcbcae0a97555c0e6cb53e68a8846a66d9c27dc72913471c0 0.0s done
+#11 exporting manifest list sha256:6bf139267241b3d701d23b5dd175d7ee194589ccbb8bb0f80eff64e86062adbc 0.0s done
+#11 naming to docker.io/library/anomaly-api:naive
+#11 naming to docker.io/library/anomaly-api:naive done
+#11 unpacking to docker.io/library/anomaly-api:naive
+#11 unpacking to docker.io/library/anomaly-api:naive 5.9s done
+#11 DONE 31.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 9)
+
+REBUILD LOG:
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.naive
+#1 transferring dockerfile: 336B done
+#1 WARN: JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 9)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3
+#4 resolve docker.io/library/python:3.12-bookworm@sha256:1881c05f01b230414fa4b1fc23f0ac4890a34d1ebdfddbf8e06324dc0bf02ff3 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.97kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] COPY . .
+#7 DONE 0.2s
+
+#8 [4/6] RUN apt-get update && apt-get install -y build-essential curl
+#8 0.378 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.391 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.391 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.489 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 0.608 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 0.678 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#8 1.831 Fetched 9427 kB in 1s (6429 kB/s)
+#8 1.831 Reading package lists...
+#8 2.563 Reading package lists...
+#8 3.255 Building dependency tree...
+#8 3.436 Reading state information...
+#8 3.707 curl is already the newest version (7.88.1-10+deb12u15).
+#8 3.707 The following NEW packages will be installed:
+#8 3.710   build-essential
+#8 3.735 0 upgraded, 1 newly installed, 0 to remove and 2 not upgraded.
+#8 3.735 Need to get 7704 B of archives.
+#8 3.735 After this operation, 20.5 kB of additional disk space will be used.
+#8 3.735 Get:1 http://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+#8 4.013 debconf: delaying package configuration, since apt-utils is not installed
+#8 4.059 Fetched 7704 B in 0s (532 kB/s)
+#8 4.101 Selecting previously unselected package build-essential.
+#8 4.101 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 23976 files and directories currently installed.)
+#8 4.341 Preparing to unpack .../build-essential_12.9_amd64.deb ...
+#8 4.347 Unpacking build-essential (12.9) ...
+#8 4.405 Setting up build-essential (12.9) ...
+#8 DONE 4.5s
+
+#9 [5/6] RUN pip install -r requirements.txt
+#9 3.432 Collecting fastapi==0.110.0 (from -r requirements.txt (line 1))
+#9 3.539   Downloading fastapi-0.110.0-py3-none-any.whl.metadata (25 kB)
+#9 3.644 Collecting uvicorn==0.29.0 (from -r requirements.txt (line 2))
+#9 3.650   Downloading uvicorn-0.29.0-py3-none-any.whl.metadata (6.3 kB)
+#9 3.914 Collecting pydantic==2.6.4 (from -r requirements.txt (line 3))
+#9 3.924   Downloading pydantic-2.6.4-py3-none-any.whl.metadata (85 kB)
+#9 4.142 Collecting scikit-learn==1.4.2 (from -r requirements.txt (line 4))
+#9 4.148   Downloading scikit_learn-1.4.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#9 4.328 Collecting scipy==1.13.0 (from -r requirements.txt (line 5))
+#9 4.335   Downloading scipy-1.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+#9 4.606 Collecting numpy==1.26.4 (from -r requirements.txt (line 6))
+#9 4.611   Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+#9 4.665 Collecting joblib==1.4.0 (from -r requirements.txt (line 7))
+#9 4.669   Downloading joblib-1.4.0-py3-none-any.whl.metadata (5.4 kB)
+#9 4.702 Collecting prometheus-client==0.20.0 (from -r requirements.txt (line 8))
+#9 4.708   Downloading prometheus_client-0.20.0-py3-none-any.whl.metadata (1.8 kB)
+#9 4.760 Collecting redis==5.0.3 (from -r requirements.txt (line 9))
+#9 4.768   Downloading redis-5.0.3-py3-none-any.whl.metadata (9.3 kB)
+#9 4.866 Collecting starlette<0.37.0,>=0.36.3 (from fastapi==0.110.0->-r requirements.txt (line 1))
+#9 4.871   Downloading starlette-0.36.3-py3-none-any.whl.metadata (5.9 kB)
+#9 4.908 Collecting typing-extensions>=4.8.0 (from fastapi==0.110.0->-r requirements.txt (line 1))
+#9 4.913   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 4.950 Collecting click>=7.0 (from uvicorn==0.29.0->-r requirements.txt (line 2))
+#9 4.955   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 4.983 Collecting h11>=0.8 (from uvicorn==0.29.0->-r requirements.txt (line 2))
+#9 4.987   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 5.015 Collecting annotated-types>=0.4.0 (from pydantic==2.6.4->-r requirements.txt (line 3))
+#9 5.020   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 5.876 Collecting pydantic-core==2.16.3 (from pydantic==2.6.4->-r requirements.txt (line 3))
+#9 5.881   Downloading pydantic_core-2.16.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.5 kB)
+#9 5.932 Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.4.2->-r requirements.txt (line 4))
+#9 5.936   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#9 6.003 Collecting anyio<5,>=3.4.0 (from starlette<0.37.0,>=0.36.3->fastapi==0.110.0->-r requirements.txt (line 1))
+#9 6.008   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 6.044 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.37.0,>=0.36.3->fastapi==0.110.0->-r requirements.txt (line 1))
+#9 6.048   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#9 6.070 Downloading fastapi-0.110.0-py3-none-any.whl (92 kB)
+#9 6.083 Downloading uvicorn-0.29.0-py3-none-any.whl (60 kB)
+#9 6.097 Downloading pydantic-2.6.4-py3-none-any.whl (394 kB)
+#9 6.116 Downloading scikit_learn-1.4.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.2 MB)
+#9 6.203    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 150.0 MB/s eta 0:00:00
+#9 6.213 Downloading scipy-1.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.2 MB)
+#9 6.449    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.2/38.2 MB 163.6 MB/s eta 0:00:00
+#9 6.455 Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+#9 6.558    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 179.8 MB/s eta 0:00:00
+#9 6.562 Downloading joblib-1.4.0-py3-none-any.whl (301 kB)
+#9 6.575 Downloading prometheus_client-0.20.0-py3-none-any.whl (54 kB)
+#9 6.588 Downloading redis-5.0.3-py3-none-any.whl (251 kB)
+#9 6.606 Downloading pydantic_core-2.16.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+#9 6.628    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 113.3 MB/s eta 0:00:00
+#9 6.633 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 6.646 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 6.660 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 6.675 Downloading starlette-0.36.3-py3-none-any.whl (71 kB)
+#9 6.689 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#9 6.702 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 6.715 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 6.731 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 7.084 Installing collected packages: typing-extensions, threadpoolctl, redis, prometheus-client, numpy, joblib, idna, h11, click, annotated-types, uvicorn, scipy, pydantic-core, anyio, starlette, scikit-learn, pydantic, fastapi
+#9 19.78 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.110.0 h11-0.16.0 idna-3.22 joblib-1.4.0 numpy-1.26.4 prometheus-client-0.20.0 pydantic-2.6.4 pydantic-core-2.16.3 redis-5.0.3 scikit-learn-1.4.2 scipy-1.13.0 starlette-0.36.3 threadpoolctl-3.8.0 typing-extensions-4.16.0 uvicorn-0.29.0
+#9 19.78 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 19.95
+#9 19.95 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#9 19.95 [notice] To update, run: pip install --upgrade pip
+#9 DONE 20.6s
+
+#10 [6/6] RUN python app/train.py --out /app/model.joblib
+#10 1.762 model written to /app/model.joblib meta={'algorithm': 'IsolationForest', 'sklearn': '1.4.2', 'samples': 5000, 'trained_at': '2026-12-24T13:57:56+00:00', 'signed_by': 'none'}
+#10 DONE 2.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 27.1s done
+#11 exporting manifest sha256:7ba10b19a71d14b9d540a0e0030ab3bf8457ce70cb2ed2d8f546eef765a78e5c
+#11 exporting manifest sha256:7ba10b19a71d14b9d540a0e0030ab3bf8457ce70cb2ed2d8f546eef765a78e5c 0.0s done
+#11 exporting config sha256:39f18e1e6d22ae5db0ee8ed1c58e7199a62a19a02ef12707eb65b45bba0512a1 0.0s done
+#11 exporting attestation manifest sha256:4195831b5b376f5563d9047464a16b1288e5f727f8584483818343fc413d3113 0.0s done
+#11 exporting manifest list sha256:2489b6977d0498c074c0d76b89ce899e338ff99ee3be6870a7fd744a9fd31aa9 0.0s done
+#11 naming to docker.io/library/anomaly-api:naive
+#11 naming to docker.io/library/anomaly-api:naive done
+#11 unpacking to docker.io/library/anomaly-api:naive
+#11 unpacking to docker.io/library/anomaly-api:naive 5.7s done
+#11 DONE 33.0s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - JSONArgsRecommended: JSON arguments recommended for CMD to prevent unintended behavior related to OS signals (line 9)
+
+CONTAINER USER:

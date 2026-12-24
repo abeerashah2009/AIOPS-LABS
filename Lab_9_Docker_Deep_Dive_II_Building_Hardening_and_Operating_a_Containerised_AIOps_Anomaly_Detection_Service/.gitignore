@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets and credentials
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+*token*
+*password*
+
+# Generated data and runtime files
+data/raw/
+*.log
+*.pid
+.cache/
+.pytest_cache/
+
+# Build and scan caches
+.trivy-cache/
+build/
+dist/
+
+# Docker and temporary artifacts
+*.tar
+*.tmp
+.DS_Store

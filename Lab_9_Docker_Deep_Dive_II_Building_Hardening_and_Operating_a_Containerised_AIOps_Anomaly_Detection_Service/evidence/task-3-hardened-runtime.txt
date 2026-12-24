@@ -1,0 +1,24 @@
+LAB 9 - TASK 3: HARDENED RUNTIME
+2026-12-24T14:04:52+00:00
+
+INITIAL FAILURE: exit=3, oom=false
+Cause: Read-only filesystem at /data/predictions.jsonl
+
+FIX: Named volume api-data mounted at /data
+Restart policy: unless-stopped
+
+SECURITY CONFIGURATION:
+ro=true mem=536870912 cpus=1000000000 pids=128 capdrop=[ALL] secopt=[no-new-privileges:true] restart=unless-stopped
+CapEff:	0000000000000000
+NoNewPrivs:	1
+
+PID LIMIT: stopped at 123 children with Resource temporarily unavailable
+
+RECOVERY: container restarted after PID test
+FINAL HEALTH:
+healthy
+
+API:
+{"status":"ok"}
+AUDIT:
+{"ts": 1798120986.6483052, "features": [97.0, 92.0, 850.0], "label": "anomaly", "score": -0.1209, "cached": false}

@@ -1,0 +1,21 @@
+LAB 9 - TASK 4: NETWORK DESIGN
+2026-12-24T14:05:32+00:00
+
+NETWORKS:
+internal=true members=anomaly-api redis
+members=anomaly-api
+
+REDIS:
+PONG
+
+API NETWORKS:
+backend=172.19.0.3 frontend=172.18.0.2
+
+CACHE STATUS:
+ok
+
+CACHE COUNTER:
+2
+
+API HEALTH:
+healthy

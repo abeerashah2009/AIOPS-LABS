@@ -1,0 +1,16 @@
+LAB 9 - TASK 6: DOCKER COMPOSE FULL STACK
+2026-12-24T14:09:23+00:00
+Compose configuration valid
+NAME                      IMAGE                     COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+anomalyops-api-1          anomaly-api:1.0           "uvicorn app.main:ap…"   api          About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+anomalyops-prometheus-1   prom/prometheus:v2.51.2   "/bin/prometheus --c…"   prometheus   About a minute ago   Up 58 seconds (healthy)       127.0.0.1:9090->9090/tcp
+anomalyops-redis-1        redis:7.2-alpine          "docker-entrypoint.s…"   redis        About a minute ago   Up About a minute (healthy)   6379/tcp
+REDIS DATA:
+INC-1042 disk pressure on node-3
+PROMETHEUS TARGETS:
+anomaly-api up
+prometheus up
+API SECURITY:
+ro=true capdrop=[ALL] mem=536870912 cpus=1000000000 pids=128 log={"Config":{"max-file":"3","max-size":"1m"},"Type":"json-file"}
+BACKEND:
+internal=true

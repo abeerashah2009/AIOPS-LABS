@@ -1,0 +1,58 @@
+LAB 9 - TASK 8: OPERATIONAL TROUBLESHOOTING AND AIOPS
+2026-12-24T14:15:06+00:00
+LOG ROTATION:
+{"Type":"json-file","Config":{"max-file":"3","max-size":"1m"}}
+CRASH LOOP:
+
+crashy removed
+OOM TEST:
+
+oomtest removed
+RESOURCE SNAPSHOT:
+NAME                      CPU %     MEM USAGE / LIMIT     MEM %     PIDS
+anomalyops-api-1          0.16%     97.32MiB / 512MiB     19.01%    4
+anomalyops-prometheus-1   4.08%     35.61MiB / 3.742GiB   0.93%     8
+anomalyops-redis-1        0.17%     4.562MiB / 3.742GiB   0.12%     6
+MONITOR SCRIPT:
+#!/usr/bin/env bash
+set -euo pipefail
+SAMPLES="${1:-5}"
+API_URL="http://127.0.0.1:8000"
+COMPOSE="$HOME/AIOPS-LABS/Lab_9_Docker_Deep_Dive_II_Building_Hardening_and_Operating_a_Containerised_AIOps_Anomaly_Detection_Service/compose.yaml"
+CID=$(docker compose -f "$COMPOSE" ps -q api)
+anomalies=0
+
+for i in $(seq 1 "$SAMPLES"); do
+  read -r CPU MEM < <(docker stats --no-stream --format '{{.CPUPerc}} {{.MemPerc}}' "$CID" | tr -d '%')
+  LAT=$(curl -s -o /dev/null -w '%{time_total}' "$API_URL/healthz" | awk '{printf "%.2f", $1*1000}')
+  RES=$(curl -s -X POST "$API_URL/predict" -H 'Content-Type: application/json' \
+    -d "{\"cpu\":$CPU,\"mem\":$MEM,\"latency_ms\":$LAT}")
+  LABEL=$(echo "$RES" | jq -r .label)
+  echo "$(date +%T) cpu=${CPU}% mem=${MEM}% latency=${LAT}ms -> $(echo "$RES" | jq -c '{label,score}')"
+  if [ "$LABEL" = "anomaly" ]; then anomalies=$((anomalies+1)); fi
+  sleep 2
+done
+
+if [ "$anomalies" -gt 0 ]; then exit 2; fi
+exit 0
+PROMETHEUS ANOMALY COUNTER:
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": []
+  }
+}
+FINAL SERVICES:
+NAME                      IMAGE                     COMMAND                  SERVICE      CREATED         STATUS                    PORTS
+anomalyops-api-1          anomaly-api:1.0           "uvicorn app.main:ap…"   api          6 minutes ago   Up 29 seconds (healthy)   127.0.0.1:8000->8000/tcp
+anomalyops-prometheus-1   prom/prometheus:v2.51.2   "/bin/prometheus --c…"   prometheus   6 minutes ago   Up 6 minutes (healthy)    127.0.0.1:9090->9090/tcp
+anomalyops-redis-1        redis:7.2-alpine          "docker-entrypoint.s…"   redis        6 minutes ago   Up 6 minutes (healthy)    6379/tcp
+
+RECORDED TEST RESULTS:
+Crash loop: status=exited exit=3 restarts=3; four startup failures; FileNotFoundError confirmed.
+OOM test: exit=137, OOMKilled=false. SIGKILL observed; confirmed OOM was not established.
+Baseline monitor: 3 normal predictions; exit=0.
+Injected CPU incident: 3 anomaly predictions; exit=2.
+Recovery monitor: 2 normal predictions; exit=0.
+Final API health: healthy.
