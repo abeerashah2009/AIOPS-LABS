@@ -1,0 +1,267 @@
+{
+  "frameworks": {
+    "CIS": "CIS Benchmarks Ubuntu 24.04, Docker, Kubernetes and AWS",
+    "NIST": "NIST SP 800-53 Rev. 5",
+    "CCM": "CSA Cloud Controls Matrix v4"
+  },
+  "themes": [
+    {
+      "id": "secrets-management",
+      "name": "Secrets and credential management",
+      "patterns": [
+        "secret",
+        "password",
+        "credential",
+        "token",
+        "key rotation",
+        "serviceaccount",
+        "automount"
+      ],
+      "cis": [
+        "Kubernetes 5.4.1, 5.1.6",
+        "AWS 1.x (credentials)"
+      ],
+      "nist": [
+        "IA-5",
+        "SC-12"
+      ],
+      "ccm": [
+        "IAM-14",
+        "CEK-12"
+      ]
+    },
+    {
+      "id": "privileged-access",
+      "name": "Least privilege and privileged access",
+      "patterns": [
+        "\\broot\\b",
+        "privileg",
+        "capabilit",
+        "sudo",
+        "admin",
+        "wildcard",
+        "\"\\*\"",
+        "rbac",
+        "escalat",
+        "runasnonroot",
+        "non-root",
+        "least privilege",
+        "iam_policy",
+        "iam polic"
+      ],
+      "cis": [
+        "Ubuntu 5.2.x (SSH root login)",
+        "Docker 5.4/5.5",
+        "Kubernetes 5.1.x, 5.2.x",
+        "AWS 1.16"
+      ],
+      "nist": [
+        "AC-2",
+        "AC-6",
+        "AC-6(9)"
+      ],
+      "ccm": [
+        "IAM-05",
+        "IAM-09",
+        "IAM-16"
+      ]
+    },
+    {
+      "id": "encryption",
+      "name": "Encryption at rest and in transit",
+      "patterns": [
+        "encrypt",
+        "kms",
+        "\\bsse\\b",
+        "cmk",
+        "at rest",
+        "in transit",
+        "https",
+        "tls",
+        "ssl",
+        "cert"
+      ],
+      "cis": [
+        "AWS 2.1.1, 2.2.1, 2.3.1",
+        "Kubernetes 1.2.x TLS flags"
+      ],
+      "nist": [
+        "SC-8",
+        "SC-12",
+        "SC-28"
+      ],
+      "ccm": [
+        "CEK-03",
+        "DSP-17"
+      ]
+    },
+    {
+      "id": "network-exposure",
+      "name": "Network segmentation and exposure",
+      "patterns": [
+        "0\\.0\\.0\\.0",
+        "/0",
+        "ingress",
+        "egress",
+        "security group",
+        "public",
+        "host ?network",
+        "hostport",
+        "host port",
+        "network",
+        "\\bicc\\b",
+        "redirect",
+        "bridge",
+        "firewall",
+        "ufw",
+        "userland",
+        "bind-address",
+        "insecure port"
+      ],
+      "cis": [
+        "AWS 5.2",
+        "Docker 2.2",
+        "Kubernetes 5.3.x",
+        "Ubuntu 3.x"
+      ],
+      "nist": [
+        "SC-7",
+        "AC-4"
+      ],
+      "ccm": [
+        "IVS-03"
+      ]
+    },
+    {
+      "id": "logging-monitoring",
+      "name": "Logging, audit and monitoring",
+      "patterns": [
+        "\\blog",
+        "audit",
+        "trail",
+        "monitor",
+        "journald",
+        "rsyslog",
+        "insights",
+        "systemd-journal-upload"
+      ],
+      "cis": [
+        "AWS 3.x",
+        "Kubernetes 1.2.16-1.2.19",
+        "Ubuntu 4.x",
+        "Docker 2.x logging"
+      ],
+      "nist": [
+        "AU-2",
+        "AU-6",
+        "AU-12"
+      ],
+      "ccm": [
+        "LOG-03",
+        "LOG-08"
+      ]
+    },
+    {
+      "id": "resilience",
+      "name": "Backup and resilience",
+      "patterns": [
+        "backup",
+        "versioning",
+        "multi.?az",
+        "deletion",
+        "replicat",
+        "live.?restore",
+        "restart",
+        "snapshot",
+        "retention",
+        "lifecycle"
+      ],
+      "cis": [
+        "Docker 2.x live-restore",
+        "AWS 2.1.x versioning"
+      ],
+      "nist": [
+        "CP-9",
+        "CP-10"
+      ],
+      "ccm": [
+        "BCR-08"
+      ]
+    },
+    {
+      "id": "vulnerability-mgmt",
+      "name": "Vulnerability and patch management",
+      "patterns": [
+        "cve-",
+        "vulnerab",
+        "version",
+        "update",
+        "upgrade",
+        "patch",
+        "latest",
+        "outdated",
+        "image"
+      ],
+      "cis": [
+        "Docker 4.x",
+        "Ubuntu 1.9 (updates)"
+      ],
+      "nist": [
+        "RA-5",
+        "SI-2"
+      ],
+      "ccm": [
+        "TVM-07",
+        "TVM-03"
+      ]
+    },
+    {
+      "id": "secure-configuration",
+      "name": "Secure baseline configuration",
+      "patterns": [
+        "ssh",
+        "sysctl",
+        "profiling",
+        "anonymous",
+        "kubelet",
+        "daemon",
+        "health",
+        "read.?only",
+        "seccomp",
+        "apparmor",
+        "banner",
+        "permission",
+        "owner",
+        "mount",
+        "partition",
+        "kernel",
+        "service",
+        "package",
+        "cron",
+        "limit",
+        "tag",
+        "process namespace",
+        "streaming-connection-idle-timeout",
+        "aufs storage driver",
+        "user namespace support",
+        "file_at_allow_exists",
+        "USB storage"
+      ],
+      "cis": [
+        "Ubuntu 1.x-6.x",
+        "Docker 2.x/3.x/5.x",
+        "Kubernetes 1.x/4.x"
+      ],
+      "nist": [
+        "CM-6",
+        "CM-7",
+        "CM-8"
+      ],
+      "ccm": [
+        "IVS-04",
+        "CCC-06",
+        "CCC-07"
+      ]
+    }
+  ]
+}

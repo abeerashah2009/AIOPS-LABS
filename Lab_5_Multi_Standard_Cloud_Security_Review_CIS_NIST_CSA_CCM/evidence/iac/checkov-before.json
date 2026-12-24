@@ -1,0 +1,1847 @@
+{
+    "check_type": "terraform",
+    "results": {
+        "failed_checks": [
+            {
+                "check_id": "CKV_AWS_382",
+                "bc_check_id": "BC_AWS_IAM_93",
+                "check_name": "Ensure no security groups allow egress from 0.0.0.0:0 to port -1",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "egress/[0]/from_port",
+                        "egress/[0]/to_port",
+                        "egress/[0]/cidr_blocks",
+                        "egress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    34,
+                    58
+                ],
+                "resource": "aws_security_group.web",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedEgressAny",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/bc-aws-382",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_23",
+                "bc_check_id": "BC_AWS_NETWORKING_31",
+                "check_name": "Ensure every security group and rule has a description",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "description",
+                        "egress/[0]",
+                        "ingress/[0]"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    34,
+                    58
+                ],
+                "resource": "aws_security_group.web",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupRuleDescription",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-31",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_24",
+                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ingress/[0]/from_port",
+                        "ingress/[0]/to_port",
+                        "ingress/[0]/cidr_blocks",
+                        "ingress/[0]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    34,
+                    58
+                ],
+                "resource": "aws_security_group.web",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress22",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_260",
+                "bc_check_id": "BC_AWS_NETWORKING_67",
+                "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "ingress/[1]/from_port",
+                        "ingress/[1]/to_port",
+                        "ingress/[1]/cidr_blocks",
+                        "ingress/[1]/ipv6_cidr_blocks"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    34,
+                    58
+                ],
+                "resource": "aws_security_group.web",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.SecurityGroupUnrestrictedIngress80",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-aws-security-groups-do-not-allow-ingress-from-00000-to-port-80",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_16",
+                "bc_check_id": "BC_AWS_GENERAL_4",
+                "check_name": "Ensure all data stored in the RDS is securely encrypted at rest",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "storage_encrypted"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSEncryption",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-4",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_157",
+                "bc_check_id": "BC_AWS_GENERAL_73",
+                "check_name": "Ensure that RDS instances have Multi-AZ enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "multi_az"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSMultiAZEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-73",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_17",
+                "bc_check_id": "BC_AWS_PUBLIC_2",
+                "check_name": "Ensure all data stored in RDS is not publicly accessible",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "publicly_accessible"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSPubliclyAccessible",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/public-policies/public-2",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_353",
+                "bc_check_id": "BC_AWS_LOGGING_47",
+                "check_name": "Ensure that RDS instances have performance insights enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "performance_insights_enabled"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSInstancePerformanceInsights",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-353",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_118",
+                "bc_check_id": "BC_AWS_LOGGING_28",
+                "check_name": "Ensure that enhanced monitoring is enabled for Amazon RDS instances",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "monitoring_interval"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSEnhancedMonitorEnabled",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/ensure-that-enhanced-monitoring-is-enabled-for-amazon-rds-instances",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_293",
+                "bc_check_id": "BC_AWS_GENERAL_208",
+                "check_name": "Ensure that AWS database instances have deletion protection enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "deletion_protection"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSInstanceDeletionProtection",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-293",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_133",
+                "bc_check_id": "BC_AWS_GENERAL_46",
+                "check_name": "Ensure that RDS instances has backup policy",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "backup_retention_period"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceBackupRetentionPeriod",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-rds-instances-have-backup-policy",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_226",
+                "bc_check_id": "BC_AWS_GENERAL_121",
+                "check_name": "Ensure DB instance gets all minor upgrades automatically",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "auto_minor_version_upgrade"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceMinorUpgrade",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-aws-db-instance-gets-all-minor-upgrades-automatically",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_161",
+                "bc_check_id": "BC_AWS_IAM_65",
+                "check_name": "Ensure RDS database has IAM authentication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "iam_database_authentication_enabled"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.RDSIAMAuthentication",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-rds-database-has-iam-authentication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_129",
+                "bc_check_id": "BC_AWS_IAM_60",
+                "check_name": "Ensure that respective logs of Amazon Relational Database Service (Amazon RDS) are enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "enabled_cloudwatch_logs_exports/[0]"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.DBInstanceLogging",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/ensure-that-respective-logs-of-amazon-relational-database-service-amazon-rds-are-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_189",
+                "bc_check_id": "BC_AWS_GENERAL_109",
+                "check_name": "Ensure EBS Volume is encrypted by KMS using a customer managed Key (CMK)",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "kms_key_id"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    76,
+                    80
+                ],
+                "resource": "aws_ebs_volume.data",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EBSVolumeEncryptedWithCMK",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-109",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_3",
+                "bc_check_id": "BC_AWS_GENERAL_3",
+                "check_name": "Ensure all data stored in the EBS is securely encrypted",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "encrypted"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    76,
+                    80
+                ],
+                "resource": "aws_ebs_volume.data",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.EBSEncryption",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/general-3-encrypt-ebs-volume",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_289",
+                "bc_check_id": "BC_AWS_IAM_84",
+                "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-289",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_288",
+                "bc_check_id": "BC_AWS_IAM_83",
+                "check_name": "Ensure IAM policies does not allow data exfiltration",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-288",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_287",
+                "bc_check_id": "BC_AWS_IAM_82",
+                "check_name": "Ensure IAM policies does not allow credentials exposure",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-287",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_286",
+                "bc_check_id": "BC_AWS_IAM_81",
+                "check_name": "Ensure IAM policies does not allow privilege escalation",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-286",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_290",
+                "bc_check_id": "BC_AWS_IAM_85",
+                "check_name": "Ensure IAM policies does not allow write access without constraints",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-290",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_62",
+                "bc_check_id": "BC_AWS_IAM_47",
+                "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-iam-45",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_63",
+                "bc_check_id": "BC_AWS_IAM_48",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy",
+                        "inline_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/iam-48",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_355",
+                "bc_check_id": "BC_AWS_IAM_88",
+                "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+                "check_result": {
+                    "result": "FAILED",
+                    "evaluated_keys": [
+                        "policy/Statement/[0]/Action"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-355",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_30",
+                "bc_check_id": "BC_AWS_LOGGING_32",
+                "check_name": "Ensure Postgres RDS as aws_db_instance has Query Logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_db_instance": {
+                            "payments": {
+                                "__end_line__": 74,
+                                "__start_line__": 60,
+                                "allocated_storage": [
+                                    20
+                                ],
+                                "backup_retention_period": [
+                                    0
+                                ],
+                                "engine": [
+                                    "postgres"
+                                ],
+                                "identifier": [
+                                    "payments-db"
+                                ],
+                                "instance_class": [
+                                    "db.t3.micro"
+                                ],
+                                "password": [
+                                    "REDACTED-LAB-SECRET"
+                                ],
+                                "publicly_accessible": [
+                                    true
+                                ],
+                                "skip_final_snapshot": [
+                                    true
+                                ],
+                                "storage_encrypted": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "owner": "payments-team"
+                                    }
+                                ],
+                                "username": [
+                                    "dbadmin"
+                                ],
+                                "__address__": "aws_db_instance.payments",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "parameter/*/name",
+                        "engine",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-postgres-rds-has-query-logging-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV2_AWS_5",
+                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "check_name": "Ensure that Security Groups are attached to another resource",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_security_group": {
+                            "web": {
+                                "__end_line__": 58,
+                                "__start_line__": 34,
+                                "description": [
+                                    "payments web"
+                                ],
+                                "egress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            0
+                                        ],
+                                        "protocol": [
+                                            "-1"
+                                        ],
+                                        "to_port": [
+                                            0
+                                        ]
+                                    }
+                                ],
+                                "ingress": [
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            22
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            22
+                                        ]
+                                    },
+                                    {
+                                        "cidr_blocks": [
+                                            [
+                                                "0.0.0.0/0"
+                                            ]
+                                        ],
+                                        "from_port": [
+                                            80
+                                        ],
+                                        "protocol": [
+                                            "tcp"
+                                        ],
+                                        "to_port": [
+                                            80
+                                        ]
+                                    }
+                                ],
+                                "name": [
+                                    "payments-web-sg"
+                                ],
+                                "__address__": "aws_security_group.web",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "networking",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    34,
+                    58
+                ],
+                "resource": "aws_security_group.web",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": "BC_AWS_LOGGING_36",
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": "BC_AWS_NETWORKING_52",
+                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "block_public_acls",
+                        "block_public_policy",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_21",
+                "bc_check_id": "BC_AWS_S3_16",
+                "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "versioning/enabled",
+                        "versioning_configuration/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_60",
+                "bc_check_id": "BC_AWS_GENERAL_195",
+                "check_name": "Ensure RDS instance with copy tags to snapshots is enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_db_instance": {
+                            "payments": {
+                                "__end_line__": 74,
+                                "__start_line__": 60,
+                                "allocated_storage": [
+                                    20
+                                ],
+                                "backup_retention_period": [
+                                    0
+                                ],
+                                "engine": [
+                                    "postgres"
+                                ],
+                                "identifier": [
+                                    "payments-db"
+                                ],
+                                "instance_class": [
+                                    "db.t3.micro"
+                                ],
+                                "password": [
+                                    "REDACTED-LAB-SECRET"
+                                ],
+                                "publicly_accessible": [
+                                    true
+                                ],
+                                "skip_final_snapshot": [
+                                    true
+                                ],
+                                "storage_encrypted": [
+                                    false
+                                ],
+                                "tags": [
+                                    {
+                                        "owner": "payments-team"
+                                    }
+                                ],
+                                "username": [
+                                    "dbadmin"
+                                ],
+                                "__address__": "aws_db_instance.payments",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "copy_tags_to_snapshot",
+                        "engine"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    60,
+                    74
+                ],
+                "resource": "aws_db_instance.payments",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": {
+                    "owner": "payments-team"
+                },
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-2-60",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "breadcrumbs": {
+                    "password": [
+                        {
+                            "type": "variable",
+                            "name": "db_password",
+                            "path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                            "module_connection": false
+                        }
+                    ]
+                }
+            },
+            {
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": "BC_AWS_GENERAL_56",
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
+                        "resource_type",
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": "BC_AWS_GENERAL_72",
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "replication_configuration/rules/*/status",
+                        "rule/*/status",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": "BC_AWS_LOGGING_35",
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_20",
+                "bc_check_id": "BC_AWS_S3_1",
+                "check_name": "S3 Bucket has an ACL defined which allows public READ access.",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "acl",
+                        "access_control_policy/grant/*/grantee/uri",
+                        "resource_type",
+                        "access_control_policy/grant",
+                        "access_control_policy"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-1-acl-read-permissions-everyone",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV_AWS_18",
+                "bc_check_id": "BC_AWS_S3_13",
+                "check_name": "Ensure the S3 bucket has access logging enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "logs": {
+                                "__end_line__": 27,
+                                "__start_line__": 25,
+                                "bucket": [
+                                    "acme-payments-logs-lab"
+                                ],
+                                "__address__": "aws_s3_bucket.logs",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type",
+                        "logging"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    25,
+                    27
+                ],
+                "resource": "aws_s3_bucket.logs",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_40",
+                "bc_check_id": "BC_AWS_IAM_73",
+                "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_iam_policy": {
+                            "app": {
+                                "__end_line__": 92,
+                                "__start_line__": 82,
+                                "name": [
+                                    "payments-app"
+                                ],
+                                "policy": [
+                                    {
+                                        "Version": "2012-10-17",
+                                        "Statement": [
+                                            {
+                                                "Effect": "Allow",
+                                                "Action": "*",
+                                                "Resource": "*"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "__address__": "aws_iam_policy.app",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "statement[?(@/effect == Allow)]/actions[*]",
+                        "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+                        "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf",
+                "repo_file_path": "/iac/terraform/main.tf",
+                "file_line_range": [
+                    82,
+                    92
+                ],
+                "resource": "aws_iam_policy.app",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": null,
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-iam-policies/bc-aws-2-40",
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/ubuntu/AIOPS-LABS/Lab_5_Multi_Standard_Cloud_Security_Review_CIS_NIST_CSA_CCM/iac/terraform/main.tf"
+            }
+        ]
+    },
+    "summary": {
+        "passed": 13,
+        "failed": 36,
+        "skipped": 0,
+        "parsing_errors": 0,
+        "resource_count": 6,
+        "checkov_version": "3.2.533"
+    }
+}

@@ -1,0 +1,52 @@
+{
+  "generated": "2026-12-24T07:35:56.732932+00:00",
+  "total_findings": 553,
+  "evidence_sources": 9,
+  "themes": {
+    "secrets-management": {
+      "pass": 14,
+      "fail": 39,
+      "status": "Partial"
+    },
+    "privileged-access": {
+      "pass": 28,
+      "fail": 20,
+      "status": "Partial"
+    },
+    "encryption": {
+      "pass": 16,
+      "fail": 4,
+      "status": "Partial"
+    },
+    "network-exposure": {
+      "pass": 20,
+      "fail": 9,
+      "status": "Partial"
+    },
+    "logging-monitoring": {
+      "pass": 17,
+      "fail": 45,
+      "status": "Partial"
+    },
+    "resilience": {
+      "pass": 12,
+      "fail": 3,
+      "status": "Partial"
+    },
+    "vulnerability-mgmt": {
+      "pass": 2,
+      "fail": 6,
+      "status": "Partial"
+    },
+    "secure-configuration": {
+      "pass": 129,
+      "fail": 111,
+      "status": "Partial"
+    },
+    "unmapped": {
+      "pass": 41,
+      "fail": 37,
+      "status": "Partial"
+    }
+  }
+}

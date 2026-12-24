@@ -1,0 +1,9 @@
+Docker: 29.9.0
+Version: 0.50.1
+Keeping Infrastructure as Code Secure v1.7.13
+Kind: kind v0.33.0 go1.26.7 linux/amd64
+Kubectl:   gitVersion: v1.35.8
+Terraform: Terraform v1.7.5
+Conftest: Conftest: 0.50.0
+Kubescape: Your current version is: v3.0.8
+Checkov: 3.2.533

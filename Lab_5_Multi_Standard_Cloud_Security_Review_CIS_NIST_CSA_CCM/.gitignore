@@ -1,0 +1,33 @@
+# Terraform runtime and state
+.tfdata/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.binary
+
+# Downloaded tools and reference packages
+tools/
+*.zip
+
+# Credentials and private material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+credentials
+secrets/
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files and backups
+*.bak
+*.tmp
+*.swp

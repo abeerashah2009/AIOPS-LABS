@@ -1,0 +1,31 @@
+Task 3: Kubernetes Baseline
+
+Cluster:
+- Kind cluster: cloudsec
+- Kubernetes version: v1.35.8
+- Node: cloudsec-control-plane
+- Status: Ready
+
+kube-bench:
+- PASS: 37
+- FAIL: 34
+- WARN: 60
+- JSON report: evidence/k8s/kube-bench.json
+- Limitation: Host execution could not detect the Kubernetes version and assumed v1.18. Results are preliminary and require a version-correct benchmark.
+
+Kubescape NSA:
+- Live cluster compliance: 66.007324%
+- Legacy manifest compliance: 45%
+
+Security observations:
+- Legacy workload uses privileged mode, root user, privilege escalation, hostPath access and a hardcoded password.
+- The default ServiceAccount receives cluster-admin through a ClusterRoleBinding.
+- These are workload/customer security risks.
+
+Shared responsibility:
+- For managed EKS/AKS, control-plane infrastructure and provider-managed components are generally the provider's responsibility.
+- Customers remain responsible for workload security, RBAC, access policies and applicable worker/node configuration.
+
+Environment limitation:
+- Docker Hub proxy connectivity prevented the legacy nginx workload and kube-bench Job from pulling images.
+- kube-bench was therefore executed on the host as a fallback.
