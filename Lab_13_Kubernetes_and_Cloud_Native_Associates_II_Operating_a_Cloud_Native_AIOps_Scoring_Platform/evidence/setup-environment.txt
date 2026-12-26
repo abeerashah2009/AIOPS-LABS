@@ -1,0 +1,11 @@
+Sat Dec 26 08:40:29 UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.1Gi       189Mi        40Mi       1.8Gi       1.7Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   12G   17G  40% /
+2
+Docker version 29.9.0, build f415da8
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.36.2
+Kustomize Version: v5.8.1

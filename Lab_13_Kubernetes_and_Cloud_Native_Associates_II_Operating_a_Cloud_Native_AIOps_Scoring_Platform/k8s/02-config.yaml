@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scorer-config
+  namespace: aiops
+data:
+  MODEL_NAME: "zscore"
+  ANOMALY_THRESHOLD: "3.0"
+  STARTUP_DELAY: "5"
+  REDIS_HOST: ""

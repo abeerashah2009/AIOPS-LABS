@@ -1,0 +1,58 @@
+=== NODES ===
+NAME                    STATUS   ROLES           AGE   VERSION
+aiops13-control-plane   Ready    control-plane   97m   v1.35.8
+aiops13-worker          Ready    <none>          97m   v1.35.8
+aiops13-worker2         Ready    <none>          97m   v1.35.8
+=== SCORER ===
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/scorer   3/3     3            3           63m
+
+NAME                          READY   STATUS      RESTARTS   AGE
+pod/model-retrain-lkskh       0/1     Completed   0          52m
+pod/model-retrain-vqg28       0/1     Completed   0          52m
+pod/model-retrain-w64lb       0/1     Completed   0          52m
+pod/redis-0                   1/1     Running     0          38m
+pod/scorer-67c95859cc-hm7rw   1/1     Running     0          17m
+pod/scorer-67c95859cc-q6mkg   1/1     Running     0          18m
+pod/scorer-67c95859cc-wdhwm   1/1     Running     0          18m
+
+NAME             TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/redis    ClusterIP   None          <none>        6379/TCP   44m
+service/scorer   ClusterIP   10.96.37.82   <none>        80/TCP     63m
+
+NAME                                         REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          9m3s
+=== REDIS ===
+NAME                     READY   AGE
+statefulset.apps/redis   1/1     44m
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-redis-0   Bound    pvc-96a22299-1171-477a-a9b7-f577d5e85402   256Mi      RWO            standard       <unset>                 44m
+26
+=== NETWORK POLICIES ===
+NAME                           POD-SELECTOR   AGE
+allow-redis-from-scorer        app=redis      22m
+allow-scorer-from-ingress      app=scorer     22m
+allow-scorer-from-monitoring   app=scorer     3m22s
+allow-scorer-from-probes       app=scorer     22m
+default-deny-ingress           <none>         22m
+=== PROMETHEUS ===
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/prometheus   1/1     1            1           3m52s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/prometheus-854d788645-9b4pk   1/1     Running   0          3m51s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/prometheus   ClusterIP   10.96.25.117   <none>        9090/TCP   3m52s
+=== PROMETHEUS TARGETS ===
+up scorer-67c95859cc-hm7rw aiops13-worker
+up scorer-67c95859cc-q6mkg aiops13-worker2
+up scorer-67c95859cc-wdhwm aiops13-worker
+=== ALERT RULES ===
+ScorerTargetDown ok
+ScorerHighAnomalyRate ok
+=== ANOMALY COUNTER ===
+scorer-67c95859cc-wdhwm 21
+scorer-67c95859cc-hm7rw 0
+scorer-67c95859cc-q6mkg 0
