@@ -1,0 +1,15 @@
+Kubernetes Administrator II - Lab 12
+2026-12-26T07:19:50+00:00
+Ubuntu 24.04.5 LTS
+x86_64
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),105(lxd),984(docker)
+Docker Client 29.9.0 / Server 29.9.0
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.35.8
+Kustomize Version: v5.7.1
+etcdctl version: 3.6.17
+etcdutl version: 3.6.17
+fs.inotify.max_user_watches = 524288
+fs.inotify.max_user_instances = 512
+Docker hello-world:
+Hello from Docker!

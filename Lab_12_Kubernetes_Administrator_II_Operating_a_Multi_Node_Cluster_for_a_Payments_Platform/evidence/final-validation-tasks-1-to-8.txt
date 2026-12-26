@@ -1,0 +1,84 @@
+FINAL VALIDATION: LAB 12
+2026-12-26T08:22:22+00:00
+=== NODES ===
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   60m   v1.35.8
+ops-worker          Ready    <none>          60m   v1.35.8
+ops-worker2         Ready    <none>          60m   v1.35.8
+=== RBAC ===
+yes
+=== PAYMENTS WORKLOADS AND STORAGE ===
+NAME                           REQUEST                                                                                                                  LIMIT                                            AGE
+resourcequota/payments-quota   persistentvolumeclaims: 2/5, pods: 9/15, requests.cpu: 900m/2, requests.memory: 576Mi/2Gi, requests.storage: 400Mi/5Gi   limits.cpu: 1800m/4, limits.memory: 1152Mi/4Gi   45m
+
+NAME                           CREATED AT
+limitrange/payments-defaults   2026-12-26T07:36:38Z
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        3/3     3            3           45m
+deployment.apps/cache      1/1     1            1           45m
+deployment.apps/frontend   1/1     1            1           33m
+deployment.apps/intruder   1/1     1            1           33m
+deployment.apps/probe      1/1     1            1           33m
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/api-66b4989d8d-2vmqd        1/1     Running   0          23m
+pod/api-66b4989d8d-5zzh9        1/1     Running   0          23m
+pod/api-66b4989d8d-ksgtn        1/1     Running   0          23m
+pod/cache-65584b5454-plg8v      1/1     Running   0          42m
+pod/frontend-6f578c9dc6-d8vl8   1/1     Running   0          23m
+pod/intruder-7684c5bf67-f4tql   1/1     Running   0          23m
+pod/ledger-0                    1/1     Running   0          23m
+pod/ledger-1                    1/1     Running   0          23m
+pod/probe-fb9cc6685-2vcq2       1/1     Running   0          23m
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-ledger-0   Bound    pvc-eb7d899c-c4de-4c07-a867-04a6d5ca29ac   200Mi      RWO            retain-local   <unset>                 40m
+persistentvolumeclaim/data-ledger-1   Bound    pvc-1b617b94-3981-4b02-a41a-17739412928f   200Mi      RWO            retain-local   <unset>                 36m
+NAME           PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+retain-local   rancher.io/local-path   Retain          WaitForFirstConsumer   false                  40m
+cache-65584b5454-plg8v      1/1     Running   0          42m   10.244.2.3    ops-worker2   <none>           <none>
+4
+=== NETWORK POLICIES AND PDB ===
+NAME                           POD-SELECTOR        AGE
+allow-cache-client-egress      cache-access=true   32m
+allow-cache-ingress            app=cache           32m
+allow-dns-egress               <none>              32m
+allow-frontend-egress-to-api   role=frontend       32m
+allow-frontend-to-api          app=api             32m
+default-deny-all               <none>              32m
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+api-pdb   2               N/A               1                     30m
+=== ETCD RESTORE VERIFICATION ===
+2024.10-r1
+PASS: post-backup ConfigMap absent
+=== TASK 8 ===
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           13m
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+ops-control-plane   124m         6%       712Mi           18%
+ops-worker          44m          2%       250Mi           6%
+ops-worker2         22m          1%       161Mi           4%
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/crashy    1/1     1            1           6m48s
+deployment.apps/reports   1/1     1            1           6m48s
+deployment.apps/worker    1/1     1            1           6m48s
+
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/reports   ClusterIP   10.96.143.26   <none>        80/TCP    6m48s
+
+NAME                ENDPOINTS        AGE
+endpoints/reports   10.244.1.43:80   6m48s
+running in mode prod
+NAME          SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+etcd-backup   */5 * * * *   <none>     False     0        2m24s           3m30s
+NAME                 STATUS     COMPLETIONS   DURATION   AGE
+etcd-backup-manual   Complete   1/1           4s         3m30s
++----------+----------+------------+------------+---------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
++----------+----------+------------+------------+---------+
+| 131055c2 |     7671 |        932 |     4.8 MB |   3.6.0 |
++----------+----------+------------+------------+---------+
+=== VALIDATION RESULT ===
+PASS: final checks completed

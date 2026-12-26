@@ -1,0 +1,194 @@
+TASK 5 - SERVICES, DNS AND ZERO-TRUST NETWORK POLICIES
+=== SERVICES AND ENDPOINTS ===
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/api      ClusterIP   10.96.97.95    <none>        80/TCP     118s
+service/cache    ClusterIP   10.96.11.105   <none>        6379/TCP   118s
+service/ledger   ClusterIP   None           <none>        8080/TCP   8m45s
+
+NAME               ENDPOINTS                                   AGE
+endpoints/api      10.244.1.3:80,10.244.1.4:80,10.244.1.5:80   118s
+endpoints/cache    10.244.2.3:6379                             118s
+endpoints/ledger   10.244.1.21:8080,10.244.1.22:8080           8m45s
+=== NETWORK POLICIES ===
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cache-client-egress","namespace":"payments"},"spec":{"egress":[{"ports":[{"port":6379,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"cache"}}}]}],"podSelector":{"matchLabels":{"cache-access":"true"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: allow-cache-client-egress
+    namespace: payments
+    resourceVersion: "3891"
+    uid: a5723ce6-3333-4192-a62a-98b17cc5f3be
+  spec:
+    egress:
+    - ports:
+      - port: 6379
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: cache
+    podSelector:
+      matchLabels:
+        cache-access: "true"
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-cache-ingress","namespace":"payments"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"cache-access":"true"}}}],"ports":[{"port":6379,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"cache"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: allow-cache-ingress
+    namespace: payments
+    resourceVersion: "3890"
+    uid: c8f996ca-0d29-4973-983f-42cb4fc481af
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            cache-access: "true"
+      ports:
+      - port: 6379
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: cache
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns-egress","namespace":"payments"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: allow-dns-egress
+    namespace: payments
+    resourceVersion: "3887"
+    uid: 3de5d565-0665-4104-bc1d-841afb168611
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-frontend-egress-to-api","namespace":"payments"},"spec":{"egress":[{"ports":[{"port":80,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api"}}}]}],"podSelector":{"matchLabels":{"role":"frontend"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: allow-frontend-egress-to-api
+    namespace: payments
+    resourceVersion: "3889"
+    uid: cd3646ea-e5c8-4a4e-bedc-cb5da5f5c4cd
+  spec:
+    egress:
+    - ports:
+      - port: 80
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api
+    podSelector:
+      matchLabels:
+        role: frontend
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-frontend-to-api","namespace":"payments"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"role":"frontend"}}}],"ports":[{"port":80,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: allow-frontend-to-api
+    namespace: payments
+    resourceVersion: "3888"
+    uid: 5648f2c1-6964-4fa2-b2af-f64325ccd33a
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            role: frontend
+      ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"payments"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-26T07:49:30Z"
+    generation: 1
+    name: default-deny-all
+    namespace: payments
+    resourceVersion: "3886"
+    uid: c0ed097e-679e-44f1-8ce7-63e5ea1f42f6
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""
+=== PODS ===
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+api-6b958678d-fnjwc         1/1     Running   0          14m     10.244.1.5    ops-worker    <none>           <none>
+api-6b958678d-k4gjc         1/1     Running   0          14m     10.244.1.4    ops-worker    <none>           <none>
+api-6b958678d-pls29         1/1     Running   0          14m     10.244.1.3    ops-worker    <none>           <none>
+cache-65584b5454-plg8v      1/1     Running   0          10m     10.244.2.3    ops-worker2   <none>           <none>
+frontend-5d85b98cf6-ssmlk   1/1     Running   0          119s    10.244.1.27   ops-worker    <none>           <none>
+intruder-666ff4887f-krcww   1/1     Running   0          119s    10.244.1.25   ops-worker    <none>           <none>
+ledger-0                    1/1     Running   0          3m51s   10.244.1.22   ops-worker    <none>           <none>
+ledger-1                    1/1     Running   0          5m1s    10.244.1.21   ops-worker    <none>           <none>
+probe-7f75847cbf-h2jqh      1/1     Running   0          118s    10.244.1.26   ops-worker    <none>           <none>
+=== DNS ===
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.payments.svc.cluster.local
+Address: 10.96.97.95
+
+
+=== FRONTEND TO API: ALLOWED ===
+<title>Welcome to nginx!</title>
+=== INTRUDER TO API: BLOCKED ===
+PASS
+=== PROBE TO CACHE: ALLOWED ===
++PONG
+=== FRONTEND TO CACHE: BLOCKED ===
+PASS

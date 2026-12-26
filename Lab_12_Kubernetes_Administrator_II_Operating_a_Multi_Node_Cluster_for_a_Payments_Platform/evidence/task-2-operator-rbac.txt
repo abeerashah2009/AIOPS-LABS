@@ -1,0 +1,25 @@
+TASK 2 - FINAL EVIDENCE
+NAME   AGE   SIGNERNAME                            REQUESTOR          REQUESTEDDURATION   CONDITION
+dana   50s   kubernetes.io/kube-apiserver-client   kubernetes-admin   24h                 Approved,Issued
+NAME                                        CREATED AT
+role.rbac.authorization.k8s.io/deployer     2026-12-26T07:35:16Z
+role.rbac.authorization.k8s.io/pod-reader   2026-12-26T07:35:17Z
+
+NAME                                                      ROLE              AGE
+rolebinding.rbac.authorization.k8s.io/ci-bot-pod-reader   Role/pod-reader   48s
+rolebinding.rbac.authorization.k8s.io/deployer-dana       Role/deployer     49s
+NAME          CREATED AT
+node-viewer   2026-12-26T07:35:16Z
+NAME                   ROLE                      AGE
+ops-team-node-viewer   ClusterRole/node-viewer   49s
+NAME     AGE
+ci-bot   49s
+Dana permissions:
+yes
+no
+Warning: resource 'nodes' is not namespace scoped
+
+yes
+CI permissions:
+yes
+no

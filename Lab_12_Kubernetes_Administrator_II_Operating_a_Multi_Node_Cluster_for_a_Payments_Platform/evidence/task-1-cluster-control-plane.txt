@@ -1,0 +1,107 @@
+===== TASK 1: CLUSTER BUILD =====
+No kind clusters found.
+Creating cluster "ops" ...
+ • Ensuring node image (kindest/node:v1.35.8) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.35.8) 🖼️
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+Set kubectl context to "kind-ops"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-ops
+
+Thanks for using kind! 😊
+node/ops-control-plane condition met
+node/ops-worker condition met
+node/ops-worker2 condition met
+===== CONTEXTS AND NODES =====
+CURRENT   NAME       CLUSTER    AUTHINFO   NAMESPACE
+*         kind-ops   kind-ops   kind-ops
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+ops-control-plane   Ready    control-plane   37s   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+ops-worker          Ready    <none>          20s   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+ops-worker2         Ready    <none>          20s   v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+===== SYSTEM PODS =====
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+coredns-7d764666f9-7xv7p                    1/1     Running   0          28s   10.244.0.4   ops-control-plane   <none>           <none>
+coredns-7d764666f9-rszcq                    1/1     Running   0          28s   10.244.0.3   ops-control-plane   <none>           <none>
+etcd-ops-control-plane                      1/1     Running   0          34s   172.18.0.4   ops-control-plane   <none>           <none>
+kindnet-6ztth                               1/1     Running   0          20s   172.18.0.2   ops-worker          <none>           <none>
+kindnet-9x28k                               1/1     Running   0          28s   172.18.0.4   ops-control-plane   <none>           <none>
+kindnet-tjkvx                               1/1     Running   0          20s   172.18.0.3   ops-worker2         <none>           <none>
+kube-apiserver-ops-control-plane            1/1     Running   0          33s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-controller-manager-ops-control-plane   1/1     Running   0          33s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-proxy-7z28j                            1/1     Running   0          20s   172.18.0.3   ops-worker2         <none>           <none>
+kube-proxy-h7cvh                            1/1     Running   0          28s   172.18.0.4   ops-control-plane   <none>           <none>
+kube-proxy-hjs6j                            1/1     Running   0          20s   172.18.0.2   ops-worker          <none>           <none>
+kube-scheduler-ops-control-plane            1/1     Running   0          34s   172.18.0.4   ops-control-plane   <none>           <none>
+===== CONTROL PLANE INSPECTION =====
+ops-worker2	kindest/node:v1.35.8
+ops-worker	kindest/node:v1.35.8
+ops-control-plane	kindest/node:v1.35.8
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
+CONTAINER           IMAGE               CREATED             STATE               NAME                      ATTEMPT             POD ID              POD                                         NAMESPACE
+588d14745de92       aa5e3ebc0dfed       4 seconds ago       Running             coredns                   0                   50957ee362121       coredns-7d764666f9-rszcq                    kube-system
+c8ff25e0868b8       aa5e3ebc0dfed       4 seconds ago       Running             coredns                   0                   46dcd71a2abb2       coredns-7d764666f9-7xv7p                    kube-system
+fb153b7d85557       c82008e2cd018       5 seconds ago       Running             local-path-provisioner    0                   8b805267702a7       local-path-provisioner-67b778fdf6-cmwls     local-path-storage
+ee710fd09623a       4626fe10df5b9       22 seconds ago      Running             kindnet-cni               0                   0acfed4123fef       kindnet-9x28k                               kube-system
+6980ef114ad21       c1fd6f8be9bc3       24 seconds ago      Running             kube-proxy                0                   6526277699033       kube-proxy-h7cvh                            kube-system
+3003d9cc94c18       0a108f7189562       42 seconds ago      Running             etcd                      0                   c86bb90cb618a       etcd-ops-control-plane                      kube-system
+6526ed657692a       64f8e75ca2b9f       43 seconds ago      Running             kube-controller-manager   0                   fdb5432bb8698       kube-controller-manager-ops-control-plane   kube-system
+0cd7b5db8e844       09e313e26e711       43 seconds ago      Running             kube-apiserver            0                   ae48f8abf6a76       kube-apiserver-ops-control-plane            kube-system
+db0d4b3b733dc       d3ec673037938       43 seconds ago      Running             kube-scheduler            0                   dd3359465d07e       kube-scheduler-ops-control-plane            kube-system
+active
+[+]shutdown ok
+readyz check passed
+===== CERTIFICATE EXPIRY =====
+[check-expiration] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[check-expiration] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Dec 26, 2027 07:21 UTC   364d            ca                      no
+apiserver                  Dec 26, 2027 07:21 UTC   364d            ca                      no
+apiserver-etcd-client      Dec 26, 2027 07:21 UTC   364d            etcd-ca                 no
+apiserver-kubelet-client   Dec 26, 2027 07:21 UTC   364d            ca                      no
+controller-manager.conf    Dec 26, 2027 07:21 UTC   364d            ca                      no
+etcd-healthcheck-client    Dec 26, 2027 07:21 UTC   364d            etcd-ca                 no
+etcd-peer                  Dec 26, 2027 07:21 UTC   364d            etcd-ca                 no
+etcd-server                Dec 26, 2027 07:21 UTC   364d            etcd-ca                 no
+===== WORKER STATIC POD =====
+staticPodPath: /etc/kubernetes/manifests
+error: timed out waiting for the condition on pods/static-web-ops-worker
+
+=== Static Pod Final Test ===
+Image: nginx:1.27-alpine
+Import method: ctr --platform linux/amd64
+Static pod reached Ready state; deletion triggered kubelet recreation.
+Manifest removed; mirror pod deleted.
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+ops-control-plane   Ready    control-plane   12m   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+ops-worker          Ready    <none>          12m   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+ops-worker2         Ready    <none>          12m   v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+coredns-7d764666f9-7xv7p                    1/1     Running   0          12m   10.244.0.4   ops-control-plane   <none>           <none>
+coredns-7d764666f9-rszcq                    1/1     Running   0          12m   10.244.0.3   ops-control-plane   <none>           <none>
+etcd-ops-control-plane                      1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>
+kindnet-6ztth                               1/1     Running   0          12m   172.18.0.2   ops-worker          <none>           <none>
+kindnet-9x28k                               1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>
+kindnet-tjkvx                               1/1     Running   0          12m   172.18.0.3   ops-worker2         <none>           <none>
+kube-apiserver-ops-control-plane            1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>
+kube-controller-manager-ops-control-plane   1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>
+kube-proxy-7z28j                            1/1     Running   0          12m   172.18.0.3   ops-worker2         <none>           <none>
+kube-proxy-h7cvh                            1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>
+kube-proxy-hjs6j                            1/1     Running   0          12m   172.18.0.2   ops-worker          <none>           <none>
+kube-scheduler-ops-control-plane            1/1     Running   0          12m   172.18.0.4   ops-control-plane   <none>           <none>

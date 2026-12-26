@@ -1,0 +1,62 @@
+TASK 8: METRICS, BREAK-FIX AND AUTOMATED ETCD BACKUP
+2026-12-26T08:21:04+00:00
+=== METRICS SERVER ===
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           11m
+NAME                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+ops-control-plane   125m         6%       718Mi           18%
+ops-worker          47m          2%       250Mi           6%
+ops-worker2         22m          1%       161Mi           4%
+=== NODE HEALTH ===
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   59m   v1.35.8
+ops-worker          Ready    <none>          59m   v1.35.8
+ops-worker2         Ready    <none>          59m   v1.35.8
+=== DEBUG DEPLOYMENTS AND ENDPOINT ===
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/crashy    1/1     1            1           5m29s
+deployment.apps/reports   1/1     1            1           5m29s
+deployment.apps/worker    1/1     1            1           5m29s
+
+NAME              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/reports   ClusterIP   10.96.143.26   <none>        80/TCP    5m29s
+
+NAME                ENDPOINTS        AGE
+endpoints/reports   10.244.1.43:80   5m29s
+
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/crashy-6786c7c766-79dvv    1/1     Running   0          2m35s
+pod/reports-85c6875dd7-bdqtr   1/1     Running   0          5m21s
+pod/worker-7d9df4bd79-fdkvh    1/1     Running   0          5m21s
+=== CRASHY LOG ===
+running in mode prod
+=== KUBELET CONFIG ===
+RESTORED
+=== PAYMENTS CACHE PLACEMENT ===
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+cache-65584b5454-plg8v   1/1     Running   0          41m   10.244.2.3   ops-worker2   <none>           <none>
+=== AUTOMATED BACKUP CRONJOB ===
+NAME          SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+etcd-backup   */5 * * * *   <none>     False     0        65s             2m11s
+NAME                 STATUS     COMPLETIONS   DURATION   AGE
+etcd-backup-manual   Complete   1/1           4s         2m11s
+total 4.7M
+-rw------- 1 root root 4.7M Dec 26 08:20 etcd-latest.db
++----------+----------+------------+------------+---------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
++----------+----------+------------+------------+---------+
+| 131055c2 |     7671 |        932 |     4.8 MB |   3.6.0 |
++----------+----------+------------+------------+---------+
+=== RESTORED TASK 7 CONFIGMAP ===
+apiVersion: v1
+data:
+  version: 2024.10-r1
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-26T08:00:21Z"
+  name: release-info
+  namespace: payments
+  resourceVersion: "5482"
+  uid: d2384c06-ff96-4568-9239-04efb7677760
+Error from server (NotFound): configmaps "post-backup" not found

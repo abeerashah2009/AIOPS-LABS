@@ -1,0 +1,44 @@
+TASK 7: ETCD BACKUP AND DISASTER RECOVERY
+2026-12-26T08:08:49+00:00
+
+=== SNAPSHOT FILE ===
+-rw------- 1 ubuntu ubuntu 3.4M Dec 26 08:00 /home/ubuntu/k8s-admin2/backup/etcd-snap.db
+e6b91a53101ced1608ed1904431d1250bcd63dc1ff7f9cce9e8c34aac72ebfe0  /home/ubuntu/k8s-admin2/backup/etcd-snap.db
+
+=== SNAPSHOT STATUS ===
++----------+----------+------------+------------+---------+
+|   HASH   | REVISION | TOTAL KEYS | TOTAL SIZE | VERSION |
++----------+----------+------------+------------+---------+
+| 98b3542e |     5482 |        767 |     3.5 MB |   3.6.0 |
++----------+----------+------------+------------+---------+
+
+=== RESTORED DATA ===
+apiVersion: v1
+data:
+  version: 2024.10-r1
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-26T08:00:21Z"
+  name: release-info
+  namespace: payments
+  resourceVersion: "5482"
+  uid: d2384c06-ff96-4568-9239-04efb7677760
+Error from server (NotFound): configmaps "post-backup" not found
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    3/3     3            3           32m
+
+=== ETCD AND CONTROL PLANE ===
+NAME                                        READY   STATUS    RESTARTS   AGE
+etcd-ops-control-plane                      1/1     Running   0          69s
+kube-apiserver-ops-control-plane            1/1     Running   0          47m
+kube-controller-manager-ops-control-plane   1/1     Running   0          47m
+kube-scheduler-ops-control-plane            1/1     Running   0          47m
+ok
+=== ETCD DATA PATH ===
+      path: /var/lib/etcd-restore
+
+=== NODE STATUS ===
+NAME                STATUS   ROLES           AGE   VERSION
+ops-control-plane   Ready    control-plane   47m   v1.35.8
+ops-worker          Ready    <none>          47m   v1.35.8
+ops-worker2         Ready    <none>          47m   v1.35.8

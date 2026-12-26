@@ -1,0 +1,64 @@
+=== TASK 3: RESOURCE GOVERNANCE ===
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used   Hard
+--------                ----   ----
+limits.cpu              800m   4
+limits.memory           512Mi  4Gi
+persistentvolumeclaims  0      5
+pods                    4      15
+requests.cpu            400m   2
+requests.memory         256Mi  2Gi
+requests.storage        0      5Gi
+=== QUOTA EXCEEDED TEST ===
+deployment.apps/api scaled
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    14/20   14           14          3m52s
+12s         Warning   FailedCreate   replicaset/api-6b958678d   Error creating: pods "api-6b958678d-kb7wl" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+12s         Warning   FailedCreate   replicaset/api-6b958678d   Error creating: pods "api-6b958678d-8sjww" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+12s         Warning   FailedCreate   replicaset/api-6b958678d   Error creating: pods "api-6b958678d-v8hgs" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+12s         Warning   FailedCreate   replicaset/api-6b958678d   Error creating: pods "api-6b958678d-pfm98" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+7s          Warning   FailedCreate   replicaset/api-6b958678d   (combined from similar events): Error creating: pods "api-6b958678d-t7v7x" is forbidden: exceeded quota: payments-quota, requested: pods=1, used: pods=15, limited: pods=15
+Name:                   payments-quota
+Namespace:              payments
+Resource                Used    Hard
+--------                ----    ----
+limits.cpu              3       4
+limits.memory           1920Mi  4Gi
+persistentvolumeclaims  0       5
+pods                    15      15
+requests.cpu            1500m   2
+requests.memory         960Mi   2Gi
+requests.storage        0       5Gi
+=== SCALE BACK TO 3 ===
+deployment.apps/api scaled
+deployment "api" successfully rolled out
+=== FINAL VERIFICATION ===
+NAME                           CREATED AT
+limitrange/payments-defaults   2026-12-26T07:36:38Z
+
+NAME                           REQUEST                                                                                                                LIMIT                                        AGE
+resourcequota/payments-quota   persistentvolumeclaims: 0/5, pods: 15/15, requests.cpu: 1500m/2, requests.memory: 960Mi/2Gi, requests.storage: 0/5Gi   limits.cpu: 3/4, limits.memory: 1920Mi/4Gi   3m53s
+NAME                STATUS   ROLES           AGE   VERSION   TIER
+ops-control-plane   Ready    control-plane   19m   v1.35.8
+ops-worker          Ready    <none>          18m   v1.35.8   general
+ops-worker2         Ready    <none>          18m   v1.35.8   data
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+cache-65584b5454-plg8v   1/1     Running   0          37s   10.244.2.3   ops-worker2   <none>           <none>
+NAME                  READY   STATUS        RESTARTS   AGE
+api-6b958678d-2smdt   1/1     Terminating   0          15s
+api-6b958678d-cw5jq   1/1     Terminating   0          15s
+api-6b958678d-dlf55   1/1     Terminating   0          15s
+api-6b958678d-fnjwc   1/1     Running       0          3m54s
+api-6b958678d-j252g   1/1     Terminating   0          15s
+api-6b958678d-jcltq   1/1     Terminating   0          15s
+api-6b958678d-k4gjc   1/1     Running       0          3m54s
+api-6b958678d-mvvv7   1/1     Terminating   0          15s
+api-6b958678d-pls29   1/1     Running       0          3m54s
+api-6b958678d-rb9qg   1/1     Terminating   0          15s
+api-6b958678d-rcxns   1/1     Terminating   0          15s
+api-6b958678d-s8gcm   1/1     Terminating   0          15s
+api-6b958678d-sfjxv   1/1     Terminating   0          15s
+api-6b958678d-zkxx8   1/1     Terminating   0          15s
+{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}
+=== TASK 3 EVIDENCE COMPLETE ===

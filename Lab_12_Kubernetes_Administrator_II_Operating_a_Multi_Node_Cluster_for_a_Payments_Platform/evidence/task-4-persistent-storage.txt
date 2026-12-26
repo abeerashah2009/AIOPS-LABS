@@ -1,0 +1,26 @@
+TASK 4 - PERSISTENT STORAGE
+=== STORAGE CLASS ===
+NAME           PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+retain-local   rancher.io/local-path   Retain          WaitForFirstConsumer   false                  6m16s
+=== STATEFULSET ===
+NAME     READY   AGE
+ledger   2/2     6m16s
+NAME           READY   STATUS    RESTARTS   AGE     IP            NODE         NOMINATED NODE   READINESS GATES
+pod/ledger-0   1/1     Running   0          81s     10.244.1.22   ops-worker   <none>           <none>
+pod/ledger-1   1/1     Running   0          2m31s   10.244.1.21   ops-worker   <none>           <none>
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/data-ledger-0   Bound    pvc-eb7d899c-c4de-4c07-a867-04a6d5ca29ac   200Mi      RWO            retain-local   <unset>                 6m16s   Filesystem
+persistentvolumeclaim/data-ledger-1   Bound    pvc-1b617b94-3981-4b02-a41a-17739412928f   200Mi      RWO            retain-local   <unset>                 2m31s   Filesystem
+=== PERSISTENCE PROOF ===
+2026-12-26T07:45:43Z started on ledger-0
+txn-0001 amount=42.00 EUR
+2026-12-26T07:46:55Z started on ledger-0
+=== FINAL PVCs ===
+NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-ledger-0   Bound    pvc-eb7d899c-c4de-4c07-a867-04a6d5ca29ac   200Mi      RWO            retain-local   <unset>                 6m16s
+data-ledger-1   Bound    pvc-1b617b94-3981-4b02-a41a-17739412928f   200Mi      RWO            retain-local   <unset>                 2m31s
+=== RELEASED PV COUNT ===
+0
+=== SCRATCH PV ===
+Error from server (NotFound): persistentvolumes "pvc-183a0d98-978d-4ba8-bfd9-a4e816aa33da" not found
