@@ -1,0 +1,75 @@
+TASK 8: AUTOSCALING, CONFIG ROLLOUT AND HELM ROLLBACK
+2026-12-26T17:27:07+00:00
+
+=== HPA ===
+NAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/50%   2         4         4          4m41s
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  Normal   SuccessfulRescale             4m26s              horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal   SuccessfulRescale             2m26s              horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Warning  FailedGetResourceMetric       41s (x2 over 71s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+
+=== CONFIG CHANGE AND ROLLBACK ===
+REVISION	UPDATED                	STATUS   	CHART    	APP VERSION	DESCRIPTION
+1      	Sat Dec 26 16:57:10 2026	superseded	shop-0.1.0	1.0       	Release "shop" failed: server-side apply failed for object shop/shop networking.k8s.io/v1, Kind=Ingress: Internal error occurred: failed calling webhook "validate.nginx.ingress.kubernetes.io": failed to call webhook: Post "https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1/ingresses?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+2      	Sat Dec 26 16:59:43 2026	superseded	shop-0.1.0	1.0       	Upgrade complete
+3      	Sat Dec 26 17:05:07 2026	failed   	shop-0.1.0	1.0       	Upgrade "shop" failed: resource Deployment/shop/api not ready. status: InProgress, message: Updated: 1/2
+       	                       	         	         	          	context deadline exceeded
+4      	Sat Dec 26 17:08:19 2026	superseded	shop-0.1.0	1.0       	Rollback to 2
+5      	Sat Dec 26 17:08:26 2026	failed   	shop-0.1.0	1.0       	Upgrade "shop" failed: resource Deployment/shop/api not ready. status: InProgress, message: Updated: 1/2
+       	                       	         	         	          	context deadline exceeded
+6      	Sat Dec 26 17:10:27 2026	superseded	shop-0.1.0	1.0       	Upgrade complete
+7      	Sat Dec 26 17:22:25 2026	superseded	shop-0.1.0	1.0       	Upgrade complete
+8      	Sat Dec 26 17:25:29 2026	superseded	shop-0.1.0	1.0       	Upgrade complete
+9      	Sat Dec 26 17:26:04 2026	deployed 	shop-0.1.0	1.0       	Rollback to 7
+apiVersion: v1
+data:
+  GREETING: Hello from release 1.1
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: shop
+    meta.helm.sh/release-namespace: shop
+  creationTimestamp: "2026-12-26T16:57:10Z"
+  labels:
+    app.kubernetes.io/instance: shop
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: shop
+    helm.sh/chart: shop-0.1.0
+  name: api-config
+  namespace: shop
+  resourceVersion: "9978"
+  uid: 779b2b02-7a08-4238-8296-cf61d2196260
+
+=== API DEPLOYMENT ===
+deployment "api" successfully rolled out
+NAME                   READY   STATUS    RESTARTS   AGE
+api-78ffd8b694-48nz8   1/1     Running   0          63s
+api-78ffd8b694-lfh88   1/1     Running   0          63s
+api-78ffd8b694-m9t2v   1/1     Running   0          56s
+api-78ffd8b694-mcrsg   1/1     Running   0          54s
+
+=== INGRESS RESPONSE AFTER ROLLBACK ===
+HTTP/1.1 200 OK
+Date: Sat, 26 Dec 2026 17:27:08 GMT
+Content-Type: application/json
+Content-Length: 88
+Connection: keep-alive
+
+{"greeting":"Hello from release 1.1","hostname":"api-78ffd8b694-mcrsg","version":"1.0"}
+
+=== RESOURCE USAGE ===
+NAME                        CPU(cores)   MEMORY(bytes)
+api-78ffd8b694-48nz8        2m           62Mi
+api-78ffd8b694-lfh88        1m           62Mi
+api-78ffd8b694-m9t2v        1m           62Mi
+api-78ffd8b694-mcrsg        1m           64Mi
+frontend-66846bc74d-2nng7   1m           3Mi
+frontend-66846bc74d-8hshw   1m           2Mi
+redis-5b85f58b6f-glwxj      5m           3Mi
+
+=== STERN NOTE ===
+stern unavailable (command exited 127); Helm rollout and greeting verified independently.

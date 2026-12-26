@@ -1,0 +1,22 @@
+2026-12-26T17:04:10+00:00
+=== INGRESS ===
+NAME   CLASS   HOSTS        ADDRESS          PORTS   AGE
+shop   nginx   shop.local   172.18.255.200   80      4m27s
+=== FINAL PODS ===
+NAME                       READY   STATUS    RESTARTS   AGE
+api-74447bb9b4-2w5w2       1/1     Running   0          7m
+api-74447bb9b4-xd6ft       1/1     Running   0          7m
+frontend-fc5d7755b-58bx6   1/1     Running   0          7m
+frontend-fc5d7755b-8l4d6   1/1     Running   0          7m
+redis-5b85f58b6f-glwxj     1/1     Running   0          47s
+=== API ENDPOINTS ===
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME   ENDPOINTS                                 AGE
+api    192.168.140.13:8080,192.168.188.70:8080   7m
+=== READINESS FAILURE EVENTS ===
+6m55s       Warning   Unhealthy           pod/frontend-fc5d7755b-58bx6    Readiness probe failed: Get "http://192.168.188.69:80/healthz": dial tcp 192.168.188.69:80: connect: connection refused
+49s         Warning   Unhealthy           pod/api-74447bb9b4-2w5w2        Readiness probe failed: HTTP probe failed with statuscode: 503
+44s         Warning   Unhealthy           pod/api-74447bb9b4-xd6ft        Readiness probe failed: HTTP probe failed with statuscode: 503
+=== RECOVERY HTTP ===
+200
+=== RESTART COUNTS ===

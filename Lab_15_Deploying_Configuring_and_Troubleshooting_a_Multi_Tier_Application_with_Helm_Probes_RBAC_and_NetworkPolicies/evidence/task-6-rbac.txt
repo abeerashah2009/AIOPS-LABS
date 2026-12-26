@@ -1,0 +1,40 @@
+TASK 6: RBAC Least Privilege
+2026-12-26T17:13:08+00:00
+Resources                                       Non-Resource URLs                      Resource Names   Verbs
+selfsubjectreviews.authentication.k8s.io        []                                     []               [create]
+selfsubjectaccessreviews.authorization.k8s.io   []                                     []               [create]
+selfsubjectrulesreviews.authorization.k8s.io    []                                     []               [create]
+deployments.apps                                []                                     []               [get list watch patch update]
+configmaps                                      []                                     []               [get list watch]
+pods                                            []                                     []               [get list watch]
+services                                        []                                     []               [get list watch]
+replicasets.apps                                []                                     []               [get list watch]
+                                                [/.well-known/openid-configuration/]   []               [get]
+                                                [/.well-known/openid-configuration]    []               [get]
+                                                [/api/*]                               []               [get]
+                                                [/api]                                 []               [get]
+                                                [/apis/*]                              []               [get]
+                                                [/apis]                                []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/healthz]                             []               [get]
+                                                [/livez]                               []               [get]
+                                                [/livez]                               []               [get]
+                                                [/openapi/*]                           []               [get]
+                                                [/openapi]                             []               [get]
+                                                [/openid/v1/jwks/]                     []               [get]
+                                                [/openid/v1/jwks]                      []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/readyz]                              []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version/]                            []               [get]
+                                                [/version]                             []               [get]
+                                                [/version]                             []               [get]
+pods/log                                        []                                     []               [get]
+NAME                                         CREATED AT
+role.rbac.authorization.k8s.io/ci-deployer   2026-12-26T17:12:45Z
+
+NAME                                                 ROLE               AGE
+rolebinding.rbac.authorization.k8s.io/ci-deployer    Role/ci-deployer   24s
+rolebinding.rbac.authorization.k8s.io/shop-viewers   ClusterRole/view   24s
+NAME          AGE
+ci-deployer   24s

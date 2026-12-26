@@ -1,0 +1,83 @@
+TASK 5: Troubleshoot a Failed Helm Upgrade
+2026-12-26T17:11:25+00:00
+
+REVISION	UPDATED                	STATUS   	CHART    	APP VERSION	DESCRIPTION
+1      	Sat Dec 26 16:57:10 2026	superseded	shop-0.1.0	1.0       	Release "shop" failed: server-side apply failed for object shop/shop networking.k8s.io/v1, Kind=Ingress: Internal error occurred: failed calling webhook "validate.nginx.ingress.kubernetes.io": failed to call webhook: Post "https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1/ingresses?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+2      	Sat Dec 26 16:59:43 2026	superseded	shop-0.1.0	1.0       	Upgrade complete
+3      	Sat Dec 26 17:05:07 2026	failed   	shop-0.1.0	1.0       	Upgrade "shop" failed: resource Deployment/shop/api not ready. status: InProgress, message: Updated: 1/2
+       	                       	         	         	          	context deadline exceeded
+4      	Sat Dec 26 17:08:19 2026	superseded	shop-0.1.0	1.0       	Rollback to 2
+5      	Sat Dec 26 17:08:26 2026	failed   	shop-0.1.0	1.0       	Upgrade "shop" failed: resource Deployment/shop/api not ready. status: InProgress, message: Updated: 1/2
+       	                       	         	         	          	context deadline exceeded
+6      	Sat Dec 26 17:10:27 2026	deployed 	shop-0.1.0	1.0       	Upgrade complete
+
+NAME: shop
+LAST DEPLOYED: Sat Dec 26 17:10:27 2026
+NAMESPACE: shop
+STATUS: deployed
+REVISION: 6
+DESCRIPTION: Upgrade complete
+RESOURCES:
+==> v1/Ingress
+NAME   CLASS   HOSTS        ADDRESS          PORTS   AGE
+shop   nginx   shop.local   172.18.255.200   80      11m
+
+==> v1/ServiceAccount
+NAME       AGE
+shop-api   14m
+
+==> v1/ConfigMap
+NAME         DATA   AGE
+api-config   3      14m
+frontend-config   2     14m
+
+==> v1/Service
+NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+api    ClusterIP   10.96.85.201   <none>        8080/TCP   14m
+frontend   ClusterIP   10.96.63.220   <none>   80/TCP   14m
+
+==> v1/Deployment
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           14m
+frontend   2/2   2     2     14m
+
+==> v1/Pod(related)
+NAME                   READY   STATUS    RESTARTS   AGE
+api-78ffd8b694-jlnvd   1/1     Running   0          51s
+api-78ffd8b694-mmldv   1/1     Running   0          57s
+frontend-fc5d7755b-58bx6   1/1   Running   0     14m
+frontend-fc5d7755b-8l4d6   1/1   Running   0     14m
+
+
+TEST SUITE: None
+
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           14m
+
+NAME                   READY   STATUS    RESTARTS   AGE   IP               NODE           NOMINATED NODE   READINESS GATES
+api-78ffd8b694-jlnvd   1/1     Running   0          51s   192.168.188.71   shop-worker2   <none>           <none>
+api-78ffd8b694-mmldv   1/1     Running   0          57s   192.168.140.18   shop-worker    <none>           <none>
+
+apiVersion: v1
+data:
+  GREETING: Hello from release 1.1
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: shop
+    meta.helm.sh/release-namespace: shop
+  creationTimestamp: "2026-12-26T16:57:10Z"
+  labels:
+    app.kubernetes.io/instance: shop
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: shop
+    helm.sh/chart: shop-0.1.0
+  name: api-config
+  namespace: shop
+  resourceVersion: "7737"
+  uid: 779b2b02-7a08-4238-8296-cf61d2196260
+
+{"greeting":"Hello from release 1.1","hostname":"api-78ffd8b694-jlnvd","version":"1.0"}

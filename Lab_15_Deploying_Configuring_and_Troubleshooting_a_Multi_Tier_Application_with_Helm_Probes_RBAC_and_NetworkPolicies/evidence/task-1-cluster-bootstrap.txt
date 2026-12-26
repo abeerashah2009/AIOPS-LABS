@@ -1,0 +1,41 @@
+2026-12-26T16:47:23+00:00
+NAME                 STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+shop-control-plane   Ready    control-plane   31m   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+shop-worker          Ready    <none>          31m   v1.35.8   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+shop-worker2         Ready    <none>          31m   v1.35.8   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+NAME                 CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+shop-control-plane   178m         8%       877Mi           22%
+shop-worker          117m         5%       399Mi           10%
+shop-worker2         117m         5%       406Mi           10%
+NAME                                         READY   STATUS    RESTARTS   AGE   IP               NODE                 NOMINATED NODE   READINESS GATES
+calico-kube-controllers-7746f9797c-7p7ws     1/1     Running   0          29m   192.168.188.67   shop-worker2         <none>           <none>
+calico-node-2h99f                            1/1     Running   0          21m   172.18.0.4       shop-worker2         <none>           <none>
+calico-node-nvlwz                            1/1     Running   0          21m   172.18.0.2       shop-control-plane   <none>           <none>
+calico-node-vkjxb                            1/1     Running   0          21m   172.18.0.3       shop-worker          <none>           <none>
+coredns-7d764666f9-pc7fs                     1/1     Running   0          31m   192.168.188.68   shop-worker2         <none>           <none>
+coredns-7d764666f9-q7mfp                     1/1     Running   0          31m   192.168.188.66   shop-worker2         <none>           <none>
+etcd-shop-control-plane                      1/1     Running   0          31m   172.18.0.2       shop-control-plane   <none>           <none>
+kube-apiserver-shop-control-plane            1/1     Running   0          31m   172.18.0.2       shop-control-plane   <none>           <none>
+kube-controller-manager-shop-control-plane   1/1     Running   0          31m   172.18.0.2       shop-control-plane   <none>           <none>
+kube-proxy-hjxpk                             1/1     Running   0          31m   172.18.0.4       shop-worker2         <none>           <none>
+kube-proxy-lnqsg                             1/1     Running   0          31m   172.18.0.2       shop-control-plane   <none>           <none>
+kube-proxy-wnd2f                             1/1     Running   0          31m   172.18.0.3       shop-worker          <none>           <none>
+kube-scheduler-shop-control-plane            1/1     Running   0          31m   172.18.0.2       shop-control-plane   <none>           <none>
+metrics-server-86cbf6856d-7n5cm              1/1     Running   0          15m   192.168.140.4    shop-worker          <none>           <none>
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/controller-8548584c5f-mdwst   1/1     Running   0          13m
+pod/speaker-g48d2                 1/1     Running   0          13m
+pod/speaker-k6gtf                 1/1     Running   0          13m
+pod/speaker-kq2w8                 1/1     Running   0          13m
+
+NAME                                 AUTO ASSIGN   AVOID BUGGY IPS   ADDRESSES
+ipaddresspool.metallb.io/kind-pool   true          false             ["172.18.255.200-172.18.255.250"]
+
+NAME                                 IPADDRESSPOOLS   IPADDRESSPOOL SELECTORS   INTERFACES
+l2advertisement.metallb.io/kind-l2   ["kind-pool"]
+NAME                                            READY   STATUS    RESTARTS   AGE   IP               NODE          NOMINATED NODE   READINESS GATES
+pod/ingress-nginx-controller-777f484d57-dp5dk   1/1     Running   0          54s   192.168.140.11   shop-worker   <none>           <none>
+
+NAME                                         TYPE           CLUSTER-IP     EXTERNAL-IP      PORT(S)                      AGE     SELECTOR
+service/ingress-nginx-controller             LoadBalancer   10.96.249.33   172.18.255.200   80:31157/TCP,443:30308/TCP   5m12s   app.kubernetes.io/component=controller,app.kubernetes.io/instance=ingress-nginx,app.kubernetes.io/name=ingress-nginx
+service/ingress-nginx-controller-admission   ClusterIP      10.96.8.219    <none>           443/TCP                      5m12s   app.kubernetes.io/component=controller,app.kubernetes.io/instance=ingress-nginx,app.kubernetes.io/name=ingress-nginx

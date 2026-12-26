@@ -1,0 +1,113 @@
+2026-12-26T17:01:02+00:00
+NAME: shop
+LAST DEPLOYED: Sat Dec 26 16:59:43 2026
+NAMESPACE: shop
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+RESOURCES:
+==> v1/ServiceAccount
+NAME       AGE
+shop-api   3m52s
+
+==> v1/ConfigMap
+NAME         DATA   AGE
+api-config   3      3m52s
+frontend-config   2     3m52s
+
+==> v1/Service
+NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+api    ClusterIP   10.96.85.201   <none>        8080/TCP   3m52s
+frontend   ClusterIP   10.96.63.220   <none>   80/TCP   3m52s
+
+==> v1/Deployment
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           3m52s
+frontend   2/2   2     2     3m52s
+
+==> v1/Pod(related)
+NAME                   READY   STATUS    RESTARTS   AGE
+api-74447bb9b4-2w5w2   1/1     Running   0          3m52s
+api-74447bb9b4-xd6ft   1/1     Running   0          3m52s
+frontend-fc5d7755b-58bx6   1/1   Running   0     3m52s
+frontend-fc5d7755b-8l4d6   1/1   Running   0     3m52s
+
+==> v1/Ingress
+NAME   CLASS   HOSTS        ADDRESS          PORTS   AGE
+shop   nginx   shop.local   172.18.255.200   80      79s
+
+
+TEST SUITE: None
+USER-SUPPLIED VALUES:
+null
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        2/2     2            2           3m53s
+deployment.apps/frontend   2/2     2            2           3m53s
+deployment.apps/redis      1/1     1            1           9m13s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/api        ClusterIP   10.96.85.201   <none>        8080/TCP   3m53s
+service/frontend   ClusterIP   10.96.63.220   <none>        80/TCP     3m53s
+service/redis      ClusterIP   10.96.5.16     <none>        6379/TCP   9m13s
+
+NAME                             CLASS   HOSTS        ADDRESS          PORTS   AGE
+ingress.networking.k8s.io/shop   nginx   shop.local   172.18.255.200   80      80s
+NAME                       READY   STATUS    RESTARTS   AGE     IP               NODE           NOMINATED NODE   READINESS GATES
+api-74447bb9b4-2w5w2       1/1     Running   0          3m53s   192.168.188.70   shop-worker2   <none>           <none>
+api-74447bb9b4-xd6ft       1/1     Running   0          3m53s   192.168.140.13   shop-worker    <none>           <none>
+frontend-fc5d7755b-58bx6   1/1     Running   0          3m53s   192.168.188.69   shop-worker2   <none>           <none>
+frontend-fc5d7755b-8l4d6   1/1     Running   0          3m53s   192.168.140.14   shop-worker    <none>           <none>
+redis-5b85f58b6f-gmnm2     1/1     Running   0          9m13s   192.168.140.12   shop-worker    <none>           <none>
+{
+  "image": "shop-api:1.0",
+  "startupProbe": {
+    "failureThreshold": 30,
+    "httpGet": {
+      "path": "/healthz",
+      "port": "http",
+      "scheme": "HTTP"
+    },
+    "periodSeconds": 2,
+    "successThreshold": 1,
+    "timeoutSeconds": 1
+  },
+  "livenessProbe": {
+    "failureThreshold": 3,
+    "httpGet": {
+      "path": "/healthz",
+      "port": "http",
+      "scheme": "HTTP"
+    },
+    "periodSeconds": 10,
+    "successThreshold": 1,
+    "timeoutSeconds": 2
+  },
+  "readinessProbe": {
+    "failureThreshold": 2,
+    "httpGet": {
+      "path": "/readyz",
+      "port": "http",
+      "scheme": "HTTP"
+    },
+    "periodSeconds": 5,
+    "successThreshold": 1,
+    "timeoutSeconds": 2
+  },
+  "securityContext": {
+    "allowPrivilegeEscalation": false,
+    "readOnlyRootFilesystem": true
+  },
+  "resources": {
+    "limits": {
+      "cpu": "500m",
+      "memory": "256Mi"
+    },
+    "requests": {
+      "cpu": "50m",
+      "memory": "96Mi"
+    }
+  }
+}
+10001
+touch: cannot touch '/should-fail': Read-only file system
+{"greeting":"Hello from the shop API","hostname":"api-74447bb9b4-2w5w2","version":"1.0"}

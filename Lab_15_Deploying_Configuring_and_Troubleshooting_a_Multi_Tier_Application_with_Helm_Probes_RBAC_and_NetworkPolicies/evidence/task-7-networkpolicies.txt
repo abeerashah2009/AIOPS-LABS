@@ -1,0 +1,32 @@
+TASK 7: NetworkPolicies - Zero Trust
+2026-12-26T17:20:37+00:00
+=== NETWORK POLICIES ===
+NAME               POD-SELECTOR                      AGE
+allow-dns-egress   <none>                            3m8s
+api-policy         app.kubernetes.io/name=api        2m34s
+default-deny-all   <none>                            3m8s
+frontend-policy    app.kubernetes.io/name=frontend   2m34s
+redis-policy       app.kubernetes.io/name=redis      2m34s
+=== POD STATUS ===
+NAME                        READY   STATUS    RESTARTS   AGE
+api-78ffd8b694-jlnvd        1/1     Running   0          10m
+api-78ffd8b694-mmldv        1/1     Running   0          10m
+frontend-66846bc74d-2nng7   1/1     Running   0          7m35s
+frontend-66846bc74d-8hshw   1/1     Running   0          7m37s
+redis-5b85f58b6f-glwxj      1/1     Running   0          17m
+=== ENDPOINTS ===
+NAME       ENDPOINTS                                 AGE
+frontend   192.168.140.19:80,192.168.188.72:80       23m
+api        192.168.140.18:8080,192.168.188.71:8080   23m
+redis      192.168.140.15:6379                       28m
+=== INGRESS ===
+HTTP 200
+=== API RESPONSE ===
+{"greeting":"Hello from release 1.1","hostname":"api-78ffd8b694-jlnvd","version":"1.0"}
+
+=== POLICY FILES ===
+-rw-rw-r-- 1 ubuntu ubuntu 167 Dec 26 17:17 /home/ubuntu/k8s-lab/netpol/00-default-deny.yaml
+-rw-rw-r-- 1 ubuntu ubuntu 464 Dec 26 17:17 /home/ubuntu/k8s-lab/netpol/01-allow-dns.yaml
+-rw-rw-r-- 1 ubuntu ubuntu 577 Dec 26 17:18 /home/ubuntu/k8s-lab/netpol/10-frontend.yaml
+-rw-rw-r-- 1 ubuntu ubuntu 555 Dec 26 17:18 /home/ubuntu/k8s-lab/netpol/20-api.yaml
+-rw-rw-r-- 1 ubuntu ubuntu 374 Dec 26 17:18 /home/ubuntu/k8s-lab/netpol/30-redis.yaml
