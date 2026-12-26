@@ -1,0 +1,36 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-shop-image-signatures
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 30
+  rules:
+  - name: verify-signed-shop-images
+    match:
+      any:
+      - resources:
+          kinds:
+          - Pod
+          namespaces:
+          - shop
+    verifyImages:
+    - imageReferences:
+      - "kind-registry:5000/*"
+      mutateDigest: true
+      verifyDigest: true
+      required: true
+      attestors:
+      - count: 1
+        entries:
+        - keys:
+            publicKeys: |-
+                  -----BEGIN PUBLIC KEY-----
+                  MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWvUoUNxshhU4mAc6r+RoZafAo0Aj
+                  SrzDlLtgEQzgI9BGQKKWS8hhfGe+vN+pvSDx0fIWnMb9a/GfvdjZpRNQFg==
+                  -----END PUBLIC KEY-----
+            rekor:
+              ignoreTlog: true
+            ctlog:
+              ignoreSCT: true

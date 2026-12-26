@@ -1,0 +1,33 @@
+TASK 1: BASELINE SECURITY AUDIT WITH KUBE-BENCH AND KUBESEC
+
+Baseline kube-bench:
+PASS: 56
+FAIL: 12
+WARN: 17
+INFO: 0
+
+Remediation:
+Control 1.2.15 - API server profiling
+Added --profiling=false to kube-apiserver static pod manifest.
+API server recovered and /readyz returned successfully.
+
+After remediation:
+FAIL: 11
+Control 1.2.15: PASS
+
+Kubesec:
+Insecure manifest score: -39
+Critical findings: Privileged, HostNetwork
+
+Hardened manifest score: 12
+Critical findings: 0
+Target score: 7 or higher - PASSED
+
+Evidence:
+kube-bench-before.json
+kube-bench-after.json
+profiling-remediation.txt
+kubesec-bad.json
+kubesec-good.json
+manifests/bad-pod.yaml
+manifests/good-pod.yaml

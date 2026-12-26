@@ -1,0 +1,19 @@
+=== A1 ===
+Error from server (Forbidden): error when creating "/tmp/a1-privileged.yaml": pods "a1-privileged" is forbidden: violates PodSecurity "restricted:v1.35": privileged (container "test" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "test" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "test" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "test" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "test" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+=== A2 ===
+Error from server: error when creating "/tmp/a2-unsigned.yaml": admission webhook "mutate.kyverno.svc-fail" denied the request:
+
+resource Pod/shop/a2-unsigned was blocked due to the following policies
+
+verify-shop-image-signatures:
+  verify-signed-shop-images: 'failed to verify image kind-registry:5000/shop/web:unsigned: .attestors[0].entries[0].keys: no signatures found'
+=== A3 ===
+Error from server (Forbidden): error when creating "/tmp/a3-public.yaml": admission webhook "validation.gatekeeper.sh" denied the request: [allowed-repos-shop] container <c> uses image <docker.io/curlimages/curl:8.8.0>; allowed registries are ["kind-registry:5000/"]
+pod/intruder created
+pod/intruder condition met
+HTTP_CODE=000 CURL_RC=28
+command terminated with exit code 28
+pod "intruder" deleted from shop namespace
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+FALCO_SHELL_TEST
+{"hostname":"lab-worker","output":"19:22:20.587600810: Notice SHOP shell spawned (command=sh -c id; echo FALCO_SHELL_TEST parent=containerd-shim pod=web-78757fb95-dj556 ns=shop) container_id=57375f119ed2 container_name=web container_image_repository=kind-registry:5000/shop/web container_image_tag=1.0 k8s_pod_name=web-78757fb95-dj556 k8s_ns_name=shop","output_fields":{"container.id":"57375f119ed2","container.image.repository":"kind-registry:5000/shop/web","container.image.tag":"1.0","container.name":"web","evt.time":1798312940587600810,"k8s.ns.name":"shop","k8s.pod.name":"web-78757fb95-dj556","proc.cmdline":"sh -c id; echo FALCO_SHELL_TEST","proc.pname":"containerd-shim"},"priority":"Notice","rule":"Shell spawned in shop pod","source":"syscall","tags":["mitre_execution","shell","shop"],"time":"2026-12-26T19:22:20.587600810Z"}

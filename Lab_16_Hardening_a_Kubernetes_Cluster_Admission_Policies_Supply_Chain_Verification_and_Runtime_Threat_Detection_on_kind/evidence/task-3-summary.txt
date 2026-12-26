@@ -1,0 +1,18 @@
+TASK 3: NAMESPACE ISOLATION AND CALICO NETWORK POLICIES
+2026-12-26T18:27:45+00:00
+NAME   STATUS   AGE   LABELS
+shop   Active   76s   kubernetes.io/metadata.name=shop,pod-security.kubernetes.io/enforce-version=v1.35,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/client   1/1     1            1           68s
+deployment.apps/web      1/1     1            1           68s
+
+NAME          TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/web   ClusterIP   10.96.39.230   <none>        8080/TCP   68s
+
+NAME                                                      POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/allow-client-egress-web   app=client     51s
+networkpolicy.networking.k8s.io/allow-client-to-web       app=web        51s
+networkpolicy.networking.k8s.io/allow-dns-egress          <none>         51s
+networkpolicy.networking.k8s.io/default-deny-all          <none>         51s
+Calico policy chain count:
+8

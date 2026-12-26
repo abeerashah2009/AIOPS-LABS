@@ -1,0 +1,29 @@
+TASK 6: FALCO RUNTIME THREAT DETECTION
+2026-12-26T19:16:28+00:00
+
+=== FALCO DAEMONSET ===
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          5m33s
+
+=== FALCO PODS ===
+NAME          READY   STATUS    RESTARTS   AGE     IP                NODE                NOMINATED NODE   READINESS GATES
+falco-lf9ng   2/2     Running   0          2m20s   192.168.120.146   lab-worker          <none>           <none>
+falco-lpbmg   2/2     Running   0          2m20s   192.168.180.137   lab-control-plane   <none>           <none>
+
+=== FALCO HELM RELEASE ===
+NAME: falco
+LAST DEPLOYED: Sat Dec 26 19:10:54 2026
+NAMESPACE: falco
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+NOTES:
+Falco agents are spinning up on each node in your cluster. After a few
+seconds, they are going to start monitoring your containers looking for
+security issues.
+
+TIP:
+You can easily forward Falco events to Slack, Kafka, AWS Lambda and more with falcosidekick.
+Full list of outputs: https://github.com/falcosecurity/charts/tree/master/charts/falcosidekick.
+You can enable its deployment with `--set falcosidekick.enabled=true` or in your values.yaml.
+See: https://github.com/falcosecurity/charts/blob/master/charts/falcosidekick/values.yaml for configuration values.

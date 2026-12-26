@@ -1,0 +1,14 @@
+# Signing keys and secrets
+cosign.key
+.env
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Generated runtime files
+*.log

@@ -1,0 +1,11 @@
+TASK 2: SUPPLY-CHAIN SECURITY
+2026-12-26T18:25:33+00:00
+Legacy CRITICAL gate: 1 (expected failure)
+Hardened HIGH/CRITICAL gate: 0
+SBOM packages: 69
+Signed web digest:
+localhost:5001/shop/web@sha256:6a71e275fad4a48d79acbde8aa09cd357ec0a52fdf2764aedac2dcb76709c7fb
+Signed curl digest:
+localhost:5001/tools/curl@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+Unsigned image: verification rejected (expected)
+SBOM predicate: https://spdx.dev/Document

@@ -1,0 +1,2 @@
+localhost:5001/shop/web@sha256:6a71e275fad4a48d79acbde8aa09cd357ec0a52fdf2764aedac2dcb76709c7fb
+localhost:5001/tools/curl@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd

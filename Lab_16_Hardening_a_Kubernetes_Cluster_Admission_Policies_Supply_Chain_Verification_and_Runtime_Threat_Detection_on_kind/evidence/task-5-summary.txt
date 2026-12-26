@@ -1,0 +1,24 @@
+TASK 5: OPA GATEKEEPER ADMISSION POLICIES
+2026-12-26T18:55:44+00:00
+=== GATEKEEPER PODS ===
+NAME                                             READY   STATUS                  RESTARTS   AGE
+gatekeeper-audit-75c469b76c-mgq96                1/1     Running                 0          2m33s
+gatekeeper-controller-manager-7f4d9ffbd7-5trc6   1/1     Running                 0          2m33s
+gatekeeper-update-namespace-label-zqscj          0/1     Init:ImagePullBackOff   0          2m11s
+=== CONSTRAINT TEMPLATES ===
+NAME                AGE
+k8sallowedrepos     114s
+k8srequiredlabels   107s
+=== CONSTRAINTS ===
+NAME                 ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+allowed-repos-shop   deny                 0
+NAME                          ENFORCEMENT-ACTION   TOTAL-VIOLATIONS
+deployments-must-have-owner   deny                 0
+=== ADMISSION TESTS ===
+Error from server (Forbidden): error when creating "STDIN": admission webhook "validation.gatekeeper.sh" denied the request: [allowed-repos-shop] container <c> uses image <docker.io/curlimages/curl:8.8.0>; allowed registries are ["kind-registry:5000/"]
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "web" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "web" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "web" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "web" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+error: failed to create deployment: admission webhook "validation.gatekeeper.sh" denied the request: [deployments-must-have-owner] missing required labels: {"app.kubernetes.io/name", "owner"}
+=== AUDIT ===
+AllowedRepo violations: 0
+RequiredLabel violations: 0
+Audit note: K8sNativeValidation engine missing; webhook admission enforcement verified.

@@ -1,0 +1,14 @@
+TASK 7: INTEGRATED ATTACK SIMULATION
+2026-12-26T19:24:11+00:00
+
+A1 BLOCKED_BY_PSA
+A2 BLOCKED_BY_KYVERNO
+A3 BLOCKED_BY_GATEKEEPER
+A4 BLOCKED_BY_NETWORKPOLICY
+A5 FALCO_DETECTED
+
+SBOM packages: 69
+Gatekeeper constraints: 2
+Kyverno policy report pass: 30
+Kyverno policy report fail: 4
+Falco SHOP alerts (last 30m): 1

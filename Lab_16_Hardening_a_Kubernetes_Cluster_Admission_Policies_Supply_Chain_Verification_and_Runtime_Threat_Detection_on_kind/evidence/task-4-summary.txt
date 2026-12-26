@@ -1,0 +1,19 @@
+TASK 4: KYVERNO ADMISSION POLICIES
+2026-12-26T18:45:11+00:00
+
+=== KYVERNO PODS ===
+NAME                                             READY   STATUS    RESTARTS   AGE
+kyverno-admission-controller-5d86fc45d-fsc8b     1/1     Running   0          10m
+kyverno-background-controller-7d4d4864dd-4mvlx   1/1     Running   0          10m
+kyverno-reports-controller-57b946cdb5-mf6fg      1/1     Running   0          10m
+
+=== CLUSTER POLICIES ===
+NAME                           ADMISSION   BACKGROUND   READY   AGE     MESSAGE
+shop-pod-hardening             true        true         True    8m25s   Ready
+verify-shop-image-signatures   true        false        True    6m43s   Ready
+
+=== SIGNED IMAGE ADMISSION ===
+PASS: signed-test created (server dry run)
+
+=== UNSIGNED IMAGE ADMISSION ===
+PASS: unsigned-test denied - no signatures found
