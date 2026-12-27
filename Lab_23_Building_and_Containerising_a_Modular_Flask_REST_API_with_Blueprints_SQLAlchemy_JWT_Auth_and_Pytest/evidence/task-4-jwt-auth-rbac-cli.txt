@@ -1,0 +1,26 @@
+Task 4: JWT Authentication, Role-Based Access and Custom CLI
+Date: 2026-12-27
+
+Implemented:
+- Admin role decorator using JWT custom role claim.
+- User registration, login and authenticated profile endpoint.
+- JWT identity uses string user ID.
+- User role included in JWT custom claims.
+- All item CRUD endpoints require JWT.
+- DELETE restricted to admins.
+- flask create-admin command creates or promotes admin users.
+- Production configuration checks required secrets.
+- ProxyFix configured for one trusted Nginx proxy hop.
+
+Verification:
+- Python syntax and Flask routes: PASS
+- create-admin command: PASS
+- User registration: PASS
+- Missing token rejected: PASS
+- Authenticated /me: PASS
+- User DELETE: 403
+- Admin DELETE: 204
+- Invalid token: 422
+- Invalid login: 401
+
+Result: PASS

@@ -1,0 +1,24 @@
+Task 2: SQLAlchemy Models and Alembic Migrations
+Date: 2026-12-27
+
+Models:
+- User: username, password_hash, role, created_at
+- Item: name, quantity, price, created_at, updated_at
+- Password hashing and verification methods implemented.
+
+Migration:
+- Alembic initial migration generated successfully.
+- Revision: 99a20c398ca7
+- Tables detected: users, items
+- Unique username index generated.
+- flask db upgrade: PASS
+- flask db current: 99a20c398ca7 (head)
+
+SQLite verification:
+- Tables: alembic_version, items, users
+- Test item inserted: seagate-4tb-hdd
+- Quantity: 12
+- Price: 89.5
+- SELECT verification: PASS
+
+Result: PASS

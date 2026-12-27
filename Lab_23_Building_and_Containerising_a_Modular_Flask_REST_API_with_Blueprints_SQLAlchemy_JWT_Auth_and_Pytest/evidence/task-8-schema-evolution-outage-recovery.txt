@@ -1,0 +1,19 @@
+Task 8: Live Schema Evolution and Outage Recovery
+
+1. Pre-migration API behaviour: Unknown location field returned validation error.
+2. Item model: Added nullable location VARCHAR(64).
+3. Marshmallow schema: Added optional location field with maximum length 64.
+4. Regression tests: Location roundtrip passed; 65-character value rejected with HTTP 422.
+5. Pytest suite: 16 tests passed.
+6. SQLite migration: Upgrade, downgrade and re-upgrade passed.
+7. Migration revision: 5448af3d0dfd.
+8. PostgreSQL backup: Created before rollout at /tmp/inventory-pre-location.sql.
+9. Docker image: Built inventory-api:1.1.
+10. Live PostgreSQL migration: Added items.location VARCHAR(64).
+11. Live API: Created wd-8tb-hdd with location rack-A3.
+12. Existing inventory: Previous records remained available.
+13. Outage drill: API outage produced an Nginx upstream failure; Nginx health endpoint remained available.
+14. Recovery: API and database returned healthy.
+15. DNS resilience: Nginx configured with Docker DNS resolver 127.0.0.11 and 10-second validity.
+16. Final health: API/database and Nginx health endpoints passed.
+Result: Task 8 completed.

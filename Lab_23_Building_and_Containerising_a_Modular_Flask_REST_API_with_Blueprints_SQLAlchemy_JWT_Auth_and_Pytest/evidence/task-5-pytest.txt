@@ -1,0 +1,7 @@
+Task 5 - Pytest Test Suite
+Date: 2026-12-27T13:31:53+00:00
+Tests: 15 passed
+Coverage areas: health, registration, duplicate users, validation, login, JWT /me, item CRUD, pagination, admin-only deletion.
+Regression: removing admin_required caused user-delete test to fail (HTTP 204 instead of expected 403).
+Restored admin_required: user-delete test passed.
+Result: PASS

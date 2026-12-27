@@ -1,0 +1,11 @@
+Task 6 - Gunicorn and Docker Image
+Date: 2026-12-27T13:35:29+00:00
+Local Gunicorn: 2 workers, health endpoint PASS
+Production fail-safe: missing settings rejected
+Docker image: inventory-api:1.0
+Image size: 238MB
+Entrypoint: applies Alembic migrations then exec Gunicorn
+Container health: {"database":"ok","status":"ok"}
+Runtime identity: uid=10001(appuser), non-root
+Graceful shutdown: 0.811 seconds; SIGTERM handled by Gunicorn PID 1
+Result: PASS

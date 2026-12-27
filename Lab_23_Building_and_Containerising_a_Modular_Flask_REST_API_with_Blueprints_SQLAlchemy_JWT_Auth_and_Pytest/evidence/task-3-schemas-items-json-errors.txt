@@ -1,0 +1,26 @@
+Task 3: Marshmallow Schemas, Items Blueprint and JSON Error Handling
+Date: 2026-12-27
+
+Implemented:
+- ItemSchema, UserSchema and LoginSchema.
+- Items Blueprint with list, create, retrieve, update (PATCH) and delete routes.
+- Pagination with page, per_page and max_per_page.
+- PATCH uses partial schema validation and checks duplicate names.
+- JSON handlers for Marshmallow ValidationError and HTTPException.
+
+API verification:
+- GET /health: PASS
+- POST item: PASS (201)
+- Invalid item payload: PASS (422 JSON)
+- Duplicate item: PASS (409)
+- Missing item: PASS (404 JSON)
+- Unsupported PUT method: PASS (405 JSON)
+- Pagination: PASS (page 2, per_page 1, total 2)
+- PATCH quantity update: PASS (quantity 3)
+- PATCH duplicate name: PASS (409)
+- PATCH negative quantity: PASS (422)
+- Python compileall: PASS
+- Flask routes registration: PASS
+- Development server stopped.
+
+Result: PASS
