@@ -1,0 +1,38 @@
+Task 5: Kyverno Policies and Calico Network Segmentation
+
+1. Kyverno controllers:
+   All four Kyverno controllers reached Running/Ready.
+
+2. NetworkPolicy RBAC:
+   Background and admission ClusterRoles created.
+
+3. GeneratingPolicy:
+   generate-default-deny READY=true.
+   Namespace shop labeled security.aiops/tier=restricted.
+   default-deny-all NetworkPolicy generated successfully.
+
+4. Synchronization:
+   Deleted default-deny-all manually.
+   Kyverno recreated the NetworkPolicy automatically.
+
+5. ValidatingPolicy:
+   require-limits READY=true.
+   Deployment without CPU and memory limits rejected by admission webhook.
+
+6. Calico:
+   calico-node, calico-kube-controllers and calico-typha Running/Ready.
+   calico and ippools TigerStatuses Available.
+
+7. Network tests:
+   client-allowed and client-denied pods Running.
+   DNS lookup from client-allowed timed out:
+   "no servers could be reached".
+   HTTPS request timed out (curl exit 28).
+
+8. Final policy verification:
+   generate-default-deny=true
+   require-limits=true
+   NetworkPolicy types: Ingress, Egress
+
+Note:
+DNS timeout is consistent with default-deny egress, but does not independently prove all network paths are blocked.

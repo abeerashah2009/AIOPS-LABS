@@ -1,0 +1,9 @@
+Falco DaemonSet:
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         1       1            1           <none>          2m32s
+
+Secret-read alerts:
+3
+
+Shell alerts:
+0

@@ -1,0 +1,38 @@
+=== LAB 21 TOOLCHAIN VERIFICATION ===
+Sun Dec 27 09:38:36 UTC 2026
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+k3d version v5.9.0
+k3s version v1.35.5-k3s1 (default)
+v3.15.4+gfa9efb0
+Terraform v1.7.5
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://www.terraform.io/downloads.html
+aws-cli/2.44.8 Python/3.14.10 Linux/7.0.0-1014-aws exe/x86_64.ubuntu.24
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+v1.28.6
+Command 'trivy' not found, but can be installed with:
+sudo snap install trivy
+3.2.533
+scikit-learn: 1.5.1 pandas: 2.2.2 numpy: 1.26.4
+=== SYSTEM RESOURCES ===
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       343Mi        14Mi       2.3Gi       2.3Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  38% /
+Trivy:
+Version: 0.77.0
+Toolchain setup complete

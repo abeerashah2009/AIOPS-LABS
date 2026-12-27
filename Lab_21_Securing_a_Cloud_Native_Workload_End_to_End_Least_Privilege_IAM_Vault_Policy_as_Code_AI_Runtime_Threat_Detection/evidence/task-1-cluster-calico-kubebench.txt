@@ -1,0 +1,77 @@
+=== Task 1: Local Kubernetes Cluster and Calico ===
+
+=== Kubernetes nodes ===
+NAME                     STATUS   ROLES           AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION   CONTAINER-RUNTIME
+k3d-aiops-sec-server-0   Ready    control-plane   3m55s   v1.35.8+k3s1   172.18.0.2    <none>        K3s v1.35.8+k3s1   7.0.0-1014-aws   containerd://2.2.7-k3s1
+
+=== Tigera status ===
+NAME      AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+calico    True        False         False      93s     All objects available
+ippools   True        False         False      2m18s   All objects available
+tiers                               True               Waiting for Tigera API server to be ready
+
+=== Calico pods ===
+NAME                                       READY   STATUS    RESTARTS   AGE     IP              NODE                     NOMINATED NODE   READINESS GATES
+calico-kube-controllers-7955966748-vn2j9   1/1     Running   0          2m24s   10.42.200.131   k3d-aiops-sec-server-0   <none>           <none>
+calico-node-nvf6v                          1/1     Running   0          2m12s   172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+calico-typha-677cff6464-ddbj5              1/1     Running   0          2m24s   172.18.0.2      k3d-aiops-sec-server-0   <none>           <none>
+csi-node-driver-mg4ds                      2/2     Running   0          2m24s   10.42.200.129   k3d-aiops-sec-server-0   <none>           <none>
+
+=== kube-bench baseline summary ===
+== Summary node ==
+15 checks PASS
+1 checks FAIL
+2 checks WARN
+5 checks INFO
+== Summary policies ==
+0 checks PASS
+0 checks FAIL
+35 checks WARN
+0 checks INFO
+== Summary total ==
+15 checks PASS
+1 checks FAIL
+37 checks WARN
+5 checks INFO
+
+=== CIS 5.x findings ===
+[WARN] 5.1.1 Ensure that the cluster-admin role is only used where required (Manual)
+[WARN] 5.1.2 Minimize access to secrets (Manual)
+[WARN] 5.1.3 Minimize wildcard use in Roles and ClusterRoles (Manual)
+[WARN] 5.1.4 Minimize access to create pods (Manual)
+[WARN] 5.1.5 Ensure that default service accounts are not actively used. (Manual)
+[WARN] 5.1.6 Ensure that Service Account Tokens are only mounted where necessary (Manual)
+[WARN] 5.1.7 Avoid use of system:masters group (Manual)
+[WARN] 5.1.8 Limit use of the Bind, Impersonate and Escalate permissions in the Kubernetes cluster (Manual)
+[WARN] 5.1.9 Minimize access to create persistent volumes (Manual)
+[WARN] 5.1.10 Minimize access to the proxy sub-resource of nodes (Manual)
+[WARN] 5.1.11 Minimize access to the approval sub-resource of certificatesigningrequests objects (Manual)
+[WARN] 5.1.12 Minimize access to webhook configuration objects (Manual)
+[WARN] 5.1.13 Minimize access to the service account token creation (Manual)
+[WARN] 5.2.1 Ensure that the cluster has at least one active policy control mechanism in place (Manual)
+[WARN] 5.2.2 Minimize the admission of privileged containers (Manual)
+[WARN] 5.2.3 Minimize the admission of containers wishing to share the host process ID namespace (Automated)
+[WARN] 5.2.4 Minimize the admission of containers wishing to share the host IPC namespace (Automated)
+[WARN] 5.2.5 Minimize the admission of containers wishing to share the host network namespace (Automated)
+[WARN] 5.2.6 Minimize the admission of containers with allowPrivilegeEscalation (Automated)
+[WARN] 5.2.7 Minimize the admission of root containers (Automated)
+[WARN] 5.2.8 Minimize the admission of containers with the NET_RAW capability (Automated)
+[WARN] 5.2.9 Minimize the admission of containers with added capabilities (Automated)
+[WARN] 5.2.10 Minimize the admission of containers with capabilities assigned (Manual)
+[WARN] 5.2.11 Minimize the admission of Windows HostProcess containers (Manual)
+[WARN] 5.2.12 Minimize the admission of HostPath volumes (Manual)
+[WARN] 5.2.13 Minimize the admission of containers which use HostPorts (Manual)
+[WARN] 5.3.1 Ensure that the CNI in use supports NetworkPolicies (Manual)
+[WARN] 5.3.2 Ensure that all Namespaces have NetworkPolicies defined (Manual)
+[WARN] 5.4.1 Prefer using Secrets as files over Secrets as environment variables (Manual)
+[WARN] 5.4.2 Consider external secret storage (Manual)
+[WARN] 5.5.1 Configure Image Provenance using ImagePolicyWebhook admission controller (Manual)
+[WARN] 5.7.1 Create administrative boundaries between resources using namespaces (Manual)
+[WARN] 5.7.2 Ensure that the seccomp profile is set to docker/default in your Pod definitions (Manual)
+[WARN] 5.7.3 Apply SecurityContext to your Pods and Containers (Manual)
+[WARN] 5.7.4 The default namespace should not be used (Manual)
+
+=== Node findings ===
+[FAIL] 4.2.9 Ensure that the --tls-cert-file and --tls-private-key-file arguments are set as appropriate (Automated)
+[WARN] 4.2.12 Ensure that the Kubelet only makes use of Strong Cryptographic Ciphers (Manual)
+[WARN] 4.2.13 Ensure that a limit is set on pod PIDs (Manual)

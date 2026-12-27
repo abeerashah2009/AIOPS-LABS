@@ -1,0 +1,34 @@
+TASK 6: VAULT, CERT-MANAGER TLS AND NETWORK POLICIES
+Sun Dec 27 10:28:29 UTC 2026
+
+=== SHOP DEPLOYMENT ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+shop-api   1/1     1            1           111s
+NAME                        READY   STATUS    RESTARTS   AGE    IP              NODE                     NOMINATED NODE   READINESS GATES
+client-allowed              1/1     Running   0          14m    10.42.200.142   k3d-aiops-sec-server-0   <none>           <none>
+client-denied               1/1     Running   0          14m    10.42.200.143   k3d-aiops-sec-server-0   <none>           <none>
+shop-api-56584b48bf-pktxx   2/2     Running   0          108s   10.42.200.150   k3d-aiops-sec-server-0   <none>           <none>
+
+=== VAULT SECRET TMPFS MOUNT ===
+tmpfs on /vault/secrets type tmpfs (rw,relatime,size=262144k,inode64,noswap)
+DB_USER
+DB_PASS
+
+=== ALLOWED CLIENT TEST ===
+{"service": "shop-api", "db_secret_loaded": true, "db_user": "shop_app"}command terminated with exit code 56
+
+=== DENIED CLIENT TEST ===
+command terminated with exit code 28
+Expected blocked connection; curl exit 28 indicates timeout.
+
+=== TLS CERTIFICATE ===
+NAME           READY   SECRET         AGE
+shop-api-tls   True    shop-api-tls   8m26s
+k8s/pki/tls.crt: OK
+
+=== NETWORK POLICIES ===
+NAME                  POD-SELECTOR      AGE
+allow-dns-egress      <none>            7m37s
+clients-to-shop-api   access=shop-api   7m37s
+default-deny-all      <none>            15m
+shop-api-flows        app=shop-api      7m37s

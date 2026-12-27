@@ -1,0 +1,29 @@
+TASK 3: SUPPLY-CHAIN SECURITY
+Sun Dec 27 10:01:24 UTC 2026
+
+Baseline image: shop/api:0.9.0
+Baseline scan: 32 HIGH/CRITICAL (30 HIGH, 2 CRITICAL)
+
+Hardened image: shop/api:1.0.0
+Configured user: 10001:10001
+
+Insecure manifest scan:
+Failures: 3 (HIGH: 3, CRITICAL: 0)
+
+Secure manifest scan:
+
+Report Summary
+
+┌─────────────────┬────────────┬───────────────────┐
+│     Target      │    Type    │ Misconfigurations │
+├─────────────────┼────────────┼───────────────────┤
+│ deployment.yaml │ kubernetes │         0         │
+└─────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+Kubernetes client dry-run:
+deployment.apps/shop-api created (dry run)
+service/shop-api created (dry run)
