@@ -1,0 +1,12 @@
+Test horizon: 2024-03-11 00:00:00 -> 2024-03-14 23:00:00 (96 hours)
+Seasonal naive : MAE=  29.06  MAPE= 4.68%
+Gradient boost : MAE=   4.13  MAPE= 0.81%
+P95 coverage   : 86.5% of actual hours below the P95 forecast
+
+Per-day error and capacity plan:
+            naive_mae  gbm_mae  peak_p95  replicas
+date
+2024-03-11      103.7      3.3     801.7         4
+2024-03-12        3.0      5.1     801.7         4
+2024-03-13        4.5      4.5     801.6         4
+2024-03-14        5.1      3.6     801.3         4

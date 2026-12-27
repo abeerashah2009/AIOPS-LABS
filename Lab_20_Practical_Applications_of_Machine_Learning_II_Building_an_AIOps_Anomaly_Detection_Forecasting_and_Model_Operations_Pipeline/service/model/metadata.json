@@ -1,0 +1,30 @@
+{
+  "model_name": "infra-anomaly-detector",
+  "version": "3",
+  "alias": "champion",
+  "threshold": 0.48221017971861574,
+  "candidate": "iforest_n100_s1024",
+  "run_id": "784de6bb09e0416298c84d080fb97cce",
+  "feature_cols": [
+    "requests",
+    "requests_z30",
+    "requests_diff1",
+    "cpu_pct",
+    "cpu_pct_z30",
+    "cpu_pct_diff1",
+    "mem_pct",
+    "mem_pct_z30",
+    "mem_pct_diff1",
+    "latency_ms",
+    "latency_ms_z30",
+    "latency_ms_diff1",
+    "error_rate_pct",
+    "error_rate_pct_z30",
+    "error_rate_pct_diff1",
+    "hour_sin",
+    "hour_cos",
+    "cpu_per_req",
+    "lat_per_req"
+  ],
+  "window": 30
+}
