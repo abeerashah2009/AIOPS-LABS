@@ -1,0 +1,23 @@
+TASK 2: LEAKAGE-FREE ROLLING FEATURE TRANSFORMER
+
+Implementation:
+- File: src/metricsad/features.py
+- Transformer: RollingFeatures
+- Default rolling window: 12
+- Per-host rolling calculations use shift(1).
+- Features per metric: raw, rolling mean, rolling std, z-score, difference.
+- Time encoding: hour_sin, hour_cos.
+- Total features: 27.
+
+Feature inspection:
+- Output shape: 24192 x 27
+- NaN count: 0
+- First five columns: cpu, cpu_roll_mean, cpu_roll_std, cpu_zscore, cpu_diff
+- Anomaly median absolute z-scores higher for all four inspected metrics.
+
+Verification (3000 rows):
+- Output shape: PASS
+- Finite values: PASS
+- Raw CPU preservation: PASS
+- Shuffled input order preservation: PASS
+- Overall: TASK 2 PASS

@@ -1,0 +1,36 @@
+TASK 3: BASELINE PIPELINES AND TIME-AWARE EVALUATION
+
+Training:
+- IsolationForest: unsupervised; labels not used.
+- RandomForest: supervised; labels used.
+- Split: chronological train days 1-8, validation days 9-10.
+- Random shuffling: not used.
+
+IsolationForest validation:
+- Precision: 0.597
+- Recall: 0.731
+- F1: 0.657
+- ROC-AUC: 0.967
+- Average precision: 0.699
+- Alerts: 191
+- Positive rows: 156
+
+RandomForest validation:
+- Precision: 0.993
+- Recall: 0.917
+- F1: 0.953
+- ROC-AUC: 1.000
+- Average precision: 0.994
+- Alerts: 144
+- Positive rows: 156
+
+Top RandomForest features:
+- latency: 0.248
+- disk_io: 0.111
+- mem: 0.107
+- cpu: 0.098
+
+Verification:
+- RandomForest average precision threshold: PASS
+- IsolationForest ROC-AUC threshold: PASS
+- Overall: TASK 3 PASS
