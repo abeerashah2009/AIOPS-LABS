@@ -1,0 +1,11 @@
+=== LAB 18 ENVIRONMENT ===
+Sun Dec 27 06:46:54 UTC 2026
+Python 3.12.3
+No broken requirements found.
+MLflow: 2.12.2
+Docker version 29.9.0, build f415da8
+kind v0.33.0 go1.26.7 linux/amd64
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+NAME                         STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+incident-lab-control-plane   Ready    control-plane   40s   v1.35.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://2.2.0

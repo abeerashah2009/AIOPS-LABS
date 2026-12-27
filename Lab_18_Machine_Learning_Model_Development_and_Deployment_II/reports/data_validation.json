@@ -1,0 +1,74 @@
+{
+  "task": "Task 1 - Versioned and Validated Training Data",
+  "schema": [
+    "cpu_util",
+    "mem_util",
+    "io_wait",
+    "p95_latency_ms",
+    "req_per_sec",
+    "error_rate",
+    "gc_pause_ms",
+    "incident"
+  ],
+  "datasets": [
+    {
+      "version": "v1",
+      "file": "telemetry_v1.csv",
+      "rows": 20000,
+      "columns": 8,
+      "missing_values": 0,
+      "incident_rate": 0.1268,
+      "sha256": "b7a4c6bcf2beedbbba83f2c8e7acd94a78a615cf188a4fb60888bf331a11100b",
+      "status": "PASS"
+    },
+    {
+      "version": "v1_live",
+      "file": "telemetry_v1_live.csv",
+      "rows": 2000,
+      "columns": 8,
+      "missing_values": 0,
+      "incident_rate": 0.14,
+      "sha256": "52523b422134ff9173d87be3151698bab7a09301013d437ac772087fcee2f54f",
+      "status": "PASS"
+    },
+    {
+      "version": "v2",
+      "file": "telemetry_v2.csv",
+      "rows": 8000,
+      "columns": 8,
+      "missing_values": 0,
+      "incident_rate": 0.3405,
+      "sha256": "d0d1fc341905c8d474ec11452d8ca34e959a601f1cb684d9a4e677ff760b4fa3",
+      "status": "PASS"
+    },
+    {
+      "version": "v2_live",
+      "file": "telemetry_v2_live.csv",
+      "rows": 2000,
+      "columns": 8,
+      "missing_values": 0,
+      "incident_rate": 0.354,
+      "sha256": "bde4d7356645d4ab8761f9d00366282bcc4f9af4f53ff019a9e708062779a153",
+      "status": "PASS"
+    }
+  ],
+  "stratified_splits": {
+    "v1": {
+      "train_rows": 12000,
+      "validation_rows": 4000,
+      "test_rows": 4000,
+      "train_incident_rate": 0.1268,
+      "validation_incident_rate": 0.1268,
+      "test_incident_rate": 0.1268
+    },
+    "v2": {
+      "train_rows": 4800,
+      "validation_rows": 1600,
+      "test_rows": 1600,
+      "train_incident_rate": 0.3404,
+      "validation_incident_rate": 0.3406,
+      "test_incident_rate": 0.3406
+    }
+  },
+  "overall_status": "PASS"
+}

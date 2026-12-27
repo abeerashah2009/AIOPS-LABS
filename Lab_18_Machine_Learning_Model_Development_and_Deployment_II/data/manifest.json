@@ -1,0 +1,34 @@
+{
+  "v1": {
+    "file": "telemetry_v1.csv",
+    "rows": 20000,
+    "seed": 7,
+    "drifted": false,
+    "incident_rate": 0.1268,
+    "sha256": "b7a4c6bcf2beedbbba83f2c8e7acd94a78a615cf188a4fb60888bf331a11100b"
+  },
+  "v1_live": {
+    "file": "telemetry_v1_live.csv",
+    "rows": 2000,
+    "seed": 99,
+    "drifted": false,
+    "incident_rate": 0.14,
+    "sha256": "52523b422134ff9173d87be3151698bab7a09301013d437ac772087fcee2f54f"
+  },
+  "v2": {
+    "file": "telemetry_v2.csv",
+    "rows": 8000,
+    "seed": 11,
+    "drifted": true,
+    "incident_rate": 0.3405,
+    "sha256": "d0d1fc341905c8d474ec11452d8ca34e959a601f1cb684d9a4e677ff760b4fa3"
+  },
+  "v2_live": {
+    "file": "telemetry_v2_live.csv",
+    "rows": 2000,
+    "seed": 123,
+    "drifted": true,
+    "incident_rate": 0.354,
+    "sha256": "bde4d7356645d4ab8761f9d00366282bcc4f9af4f53ff019a9e708062779a153"
+  }
+}

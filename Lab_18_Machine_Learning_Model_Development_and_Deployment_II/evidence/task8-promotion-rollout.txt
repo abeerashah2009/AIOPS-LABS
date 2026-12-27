@@ -1,0 +1,19 @@
+Task 8 - Retraining, Promotion Gate, Deployment and Rollback
+
+- Combined v1+v2 training: 6 runs completed.
+- Best run: v1+v2-hist_gb-5; validation PR-AUC 0.6394.
+- Registered model version 2 as challenger.
+- Promotion gate: PASS.
+  - v2 PR-AUC gain: +0.1245 (minimum +0.0100).
+  - v1 PR-AUC regression: +0.0271 (maximum +0.0500).
+- Registry aliases: champion=2, previous=1.
+- Exported model v2, data version v1+v2.
+- Serving tests: 9 passed.
+- Built and deployed incident-api:1.1.0 to kind.
+- Both pods verified serving model version 2.
+- Rollback drill restored model version 1 and readiness passed.
+- Registry previous alias verified as version 1.
+- Rolled forward to image 1.1.0 / model version 2.
+- Post-roll-forward traffic: 2000 rows, 20 requests, 0 errors.
+- Predicted incident rate: 0.504.
+- Delayed actual incident rate: 0.354.

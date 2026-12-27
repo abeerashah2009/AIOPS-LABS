@@ -1,0 +1,39 @@
+TASK 7: PRODUCTION MONITORING AND DRIFT DETECTION
+
+Traffic replay:
+Baseline: 2000 rows, 20 requests, 0 errors
+Baseline predicted incident rate: 0.175
+Baseline actual incident rate: 0.140
+
+Migrated traffic: 2000 rows, 20 requests, 0 errors
+Migrated predicted incident rate: 0.528
+Migrated actual incident rate: 0.354
+
+PSI self-test:
+Identical samples: 0.0000
+One standard deviation shift: 0.9239
+Self-test: PASS
+
+Baseline drift:
+reports/drift_baseline.json
+drift_detected=false
+
+Current drift:
+reports/drift_report.json
+drift_detected=true
+Significant features:
+cpu_util, io_wait, p95_latency_ms, req_per_sec
+
+Champion evaluation:
+Model version: 1
+Threshold: 0.6582
+ROC AUC: v1=0.8294, v2=0.7839
+PR AUC: v1=0.5251, v2=0.6703
+F1: v1=0.4893, v2=0.6204
+Predicted rate: v1=0.1665, v2=0.4975
+Actual rate: v1=0.1268, v2=0.3406
+
+Conclusion:
+Post-migration traffic has significant feature drift.
+The champion model shows reduced ROC AUC on v2.
+Retraining on post-migration data is justified.

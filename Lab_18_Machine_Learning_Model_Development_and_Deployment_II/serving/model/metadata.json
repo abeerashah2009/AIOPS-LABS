@@ -1,0 +1,21 @@
+{
+  "model_name": "incident-predictor",
+  "model_version": "2",
+  "alias": "champion",
+  "run_id": "a0b99e8b08ef42539997437afb29b813",
+  "run_name": "v1+v2-hist_gb-5",
+  "data_version": "v1+v2",
+  "threshold": 0.28598372586487597,
+  "val_pr_auc": 0.6394285437448319,
+  "features": [
+    "cpu_util",
+    "mem_util",
+    "io_wait",
+    "p95_latency_ms",
+    "req_per_sec",
+    "error_rate",
+    "gc_pause_ms"
+  ],
+  "sklearn_version": "1.4.2",
+  "exported_at": "2026-12-27T07:17:37+00:00"
+}
