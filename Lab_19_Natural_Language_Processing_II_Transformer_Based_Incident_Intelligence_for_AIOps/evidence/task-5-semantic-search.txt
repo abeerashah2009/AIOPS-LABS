@@ -1,0 +1,34 @@
+Task 5 - Semantic Search and Duplicate Detection
+Completed: 2026-12-27T08:04:16+00:00
+Retrieval metrics:
+{
+  "tfidf": {
+    "recall@1": 0.5,
+    "recall@3": 0.583
+  },
+  "minilm": {
+    "recall@1": 1.0,
+    "recall@3": 1.0
+  }
+}
+
+Default threshold 0.60:
+DUPLICATE  0.67  KB-001  postgres is out of connection slots and new sessions are refused
+DUPLICATE  0.63  KB-002  the /var/log partition filled up again on web-03
+DUPLICATE  0.62  KB-003  certificate on the public endpoint expired this morning
+NEW        0.22  KB-011  printer on floor 3 has run out of toner
+NEW        0.06  KB-011  quarterly budget spreadsheet needs review
+
+Threshold 0.75:
+RELATED    0.67  KB-001  postgres is out of connection slots and new sessions are refused
+RELATED    0.63  KB-002  the /var/log partition filled up again on web-03
+RELATED    0.62  KB-003  certificate on the public endpoint expired this morning
+NEW        0.22  KB-011  printer on floor 3 has run out of toner
+NEW        0.06  KB-011  quarterly budget spreadsheet needs review
+
+Threshold 0.45:
+DUPLICATE  0.67  KB-001  postgres is out of connection slots and new sessions are refused
+DUPLICATE  0.63  KB-002  the /var/log partition filled up again on web-03
+DUPLICATE  0.62  KB-003  certificate on the public endpoint expired this morning
+NEW        0.22  KB-011  printer on floor 3 has run out of toner
+NEW        0.06  KB-011  quarterly budget spreadsheet needs review

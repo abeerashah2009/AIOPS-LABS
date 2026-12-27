@@ -1,0 +1,5 @@
+cd ~/AIOPS-LABS/Lab_19_Natural_Language_Processing_II_Transformer_Based_Incident_Intelligence_for_AIOps
+source .venv/bin/activate
+export TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=2
+export HF_HUB_DOWNLOAD_TIMEOUT=60

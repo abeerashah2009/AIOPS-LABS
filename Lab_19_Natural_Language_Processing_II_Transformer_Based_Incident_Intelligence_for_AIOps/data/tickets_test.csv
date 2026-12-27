@@ -1,0 +1,226 @@
+id,text,label
+INC101275,"[P3] Load balancer health checks failing for lb-18, EHOSTUNREACH from 10.238.4.18",network
+INC101276,"Monitoring alert - Malware signature found on stor-40, quarantine triggered with SEC-4011",security
+INC101277,payments-api returning HTTP-500 to users after deploy on web-26.prod.local,application
+INC101278,"Customer reports: payments-api cannot acquire a connection from the pool, orders reports MYSQL-1205 Happening intermittently.",database
+INC101279,"urgent: deadlock detected on customers database on cache-16.prod.local, error ora-01555 raised by inventory-svc",database
+INC101280,inventory-svc timing out while talking to db-37 (10.243.9.31) Happening intermittently.,network
+INC101281,"Monitoring alert - Expired TLS certificate on checkout-web detected by scanner, IDS-2019",security
+INC101282,Feature flag change broke checkout flow in billing-batch on cache-13,application
+INC101283,"Customer reports: Deadlock detected on orders database on auth-11, error PG-40P01 raised by checkout-web",database
+INC101284,"[P3] inventory-svc pods restarting in a loop on k8s-node-09.dc1.internal, exit code HTTP-500 Raised by on-call.",application
+INC101285,[P3] Feature flag change broke checkout flow in inventory-svc on mq-27.prod.local Started after last deploy.,application
+INC101286,"Customer reports: DNS lookups from stor-14 timing out, upstream resolver 10.250.1.32 not answering Please investigate.",network
+INC101287,"Customer reports: BGP session flapping on edge router app-14.prod.local, peer 10.27.135.194 Raised by on-call.",network
+INC101288,[p3] database sessions on auth-16.dc1.internal rejected new connections with ora-00060 started after last deploy.,database
+INC101289,[p2] feature flag change broke checkout flow in checkout-web on stor-15.dc1.internal started after last deploy.,application
+INC101290,"User jsmith attempted privilege escalation on k8s-node-16, SEC-4011 Started after last deploy.",security
+INC101291,"Slow queries on orders at app-18.dc1.internal (10.127.38.114), average latency 1365 ms Started after last deploy.",database
+INC101292,"Customer reports: search-api timing out for users, OOM-137 seen on stor-40",application
+INC101293,"Monitoring alert - I/O wait above 43 percent on stor-17, storage latency spiking Started after last deploy.",storage
+INC101294,"[p2] expired tls certificate on notification-svc detected by scanner, auth-401 raised by on-call.",security
+INC101295,"[P1] auth-service timing out for users, NPE-001 seen on edge-19.prod.local Happening intermittently.",application
+INC101296,"User jsmith attempted privilege escalation on k8s-node-21, SEC-4011 Happening intermittently.",security
+INC101297,"URGENT: DNS lookups from mq-26 timing out, upstream resolver 10.56.66.138 not answering Please investigate.",network
+INC101298,Customer reports: Suspicious outbound traffic from db-08.prod.local to 10.255.215.67 flagged IDS-2019,security
+INC101299,"WAF blocked SQL injection attempt against auth-service from 10.82.8.163, rule WAF-942100",security
+INC101300,"Customer reports: Backup to 10.58.111.8 failed because /mnt/backups has no space left, EIO",storage
+INC101301,"[P2] BGP session flapping on edge router edge-18, peer 10.99.57.204 Please investigate.",network
+INC101302,"Load balancer health checks failing for k8s-node-09.prod.local, NET-0042 from 10.199.213.214 Raised by on-call.",network
+INC101303,"[P2] Response time of orders-worker above 1125 ms, error rate rising with OOM-137 Happening intermittently.",application
+INC101304,[P3] Suspicious outbound traffic from edge-32 to 10.113.99.32 flagged IDS-2019,security
+INC101305,disk usage on lb-15 reached 51 percent on /srv/nfs/shared please investigate.,storage
+INC101306,"User svc_backup attempted privilege escalation on auth-32.dc1.internal, AUTH-401 Please investigate.",security
+INC101307,"RAID array degraded on lb-25.prod.local, one disk reporting NFS-STALE Started after last deploy.",storage
+INC101308,"[p1] bgp session flapping on edge router cache-35.dc1.internal, peer 10.243.80.130 please investigate.",network
+INC101309,Memory usage of billing-batch on edge-10.dc1.internal keeps growing until it is killed with OOM-137 Started after last deploy.,application
+INC101310,"I/O wait above 38 percent on stor-15, storage latency spiking Happening intermittently.",storage
+INC101311,[P1] Disk usage on edge-14 reached 90 percent on /data Please investigate.,storage
+INC101312,"[P1] RAID array degraded on app-24.prod.local, one disk reporting NFS-STALE Started after last deploy.",storage
+INC101313,"[P1] RAID array degraded on mq-01.dc1.internal, one disk reporting NFS-STALE Please investigate.",storage
+INC101314,Memory usage of notification-svc on edge-26.prod.local keeps growing until it is killed with HTTP-500 Please investigate.,application
+INC101315,[P3] Feature flag change broke checkout flow in billing-batch on k8s-node-40,application
+INC101316,"[P3] Expired TLS certificate on checkout-web detected by scanner, WAF-942100 Raised by on-call.",security
+INC101317,"[P2] Unhandled exception in notification-svc, stack trace shows HTTP-503",application
+INC101318,"Multiple failed SSH logins on app-19.prod.local from 10.178.111.27, alert SEC-4011",security
+INC101319,"Monitoring alert - Transaction rollback storm in inventory, billing-batch logging ORA-00060 Happening intermittently.",database
+INC101320,"[P1] Response time of notification-svc above 892 ms, error rate rising with OOM-137 Started after last deploy.",application
+INC101321,"[P2] User jsmith attempted privilege escalation on app-03.prod.local, IDS-2019 Started after last deploy.",security
+INC101322,"URGENT: Expired TLS certificate on billing-batch detected by scanner, WAF-942100 Raised by on-call.",security
+INC101323,"Malware signature found on edge-40, quarantine triggered with AUTH-401",security
+INC101324,"Slow queries on sessions at lb-05 (10.162.37.116), average latency 735 ms Started after last deploy.",database
+INC101325,Feature flag change broke checkout flow in auth-service on stor-02 Please investigate.,application
+INC101326,"[P2] WAF blocked SQL injection attempt against billing-batch from 10.29.89.237, rule AUTH-401 Happening intermittently.",security
+INC101327,"[P3] Backup to 10.47.47.7 failed because /var/log has no space left, ENOSPC",storage
+INC101328,Replication lag on stor-17.prod.local is 508 seconds for customers,database
+INC101329,"[P3] High latency on link to 10.150.254.126, orders-worker reports EHOSTUNREACH",network
+INC101330,"I/O wait above 89 percent on cache-33, storage latency spiking Started after last deploy.",storage
+INC101331,"Monitoring alert - Load balancer health checks failing for k8s-node-11.prod.local, ETIMEDOUT from 10.103.234.71 Please investigate.",network
+INC101332,"customer reports: nfs mount /mnt/backups on app-18 is unresponsive, error xfs-117 please investigate.",storage
+INC101333,"[P2] billing-batch cannot acquire a connection from the pool, sessions reports PG-53300",database
+INC101334,"High latency on link to 10.93.48.101, payments-api reports ECONNRESET Raised by on-call.",network
+INC101335,Memory usage of billing-batch on cache-40.dc1.internal keeps growing until it is killed with HTTP-503,application
+INC101336,[P2] Feature flag change broke checkout flow in notification-svc on auth-09.prod.local Raised by on-call.,application
+INC101337,"[P3] NFS mount /var/log on db-07 is unresponsive, error XFS-117",storage
+INC101338,"Customer reports: RAID array degraded on stor-18.prod.local, one disk reporting NFS-STALE Raised by on-call.",storage
+INC101339,"[p3] user adeleon attempted privilege escalation on app-13.prod.local, auth-401",security
+INC101340,"High latency on link to 10.93.130.197, auth-service reports ECONNRESET",network
+INC101341,"bgp session flapping on edge router web-05, peer 10.247.220.11 please investigate.",network
+INC101342,"URGENT: Transaction rollback storm in customers, orders-worker logging ORA-01555 Happening intermittently.",database
+INC101343,"orders-worker write failed on edge-37.dc1.internal with eio, volume /srv/nfs/shared is read-only",storage
+INC101344,URGENT: inventory-svc timing out while talking to lb-37.prod.local (10.153.214.85) Raised by on-call.,network
+INC101345,[P3] billing-batch timing out while talking to web-21 (10.154.236.103),network
+INC101346,checkout-web timing out while talking to customers on cache-35 Raised by on-call.,database
+INC101347,"Monitoring alert - I/O wait above 60 percent on db-21, storage latency spiking",storage
+INC101348,Customer reports: search-api timing out while talking to ledger on stor-19 Raised by on-call.,database
+INC101349,auth-service returning OOM-137 to users after deploy on cache-39.dc1.internal Raised by on-call.,application
+INC101350,feature flag change broke checkout flow in inventory-svc on mq-27,application
+INC101351,Customer reports: Feature flag change broke checkout flow in search-api on app-20.prod.local,application
+INC101352,"NFS mount /var/lib/docker on auth-13.prod.local is unresponsive, error ENOSPC Raised by on-call.",storage
+INC101353,Customer reports: Replication lag on k8s-node-02.prod.local is 1840 seconds for orders Happening intermittently.,database
+INC101354,"[P3] Malware signature found on db-38.prod.local, quarantine triggered with AUTH-401 Raised by on-call.",security
+INC101355,"Customer reports: I/O wait above 72 percent on auth-01, storage latency spiking",storage
+INC101356,auth-service timing out while talking to customers on lb-11.prod.local,database
+INC101357,URGENT: checkout-web returning HTTP-503 to users after deploy on auth-36.dc1.internal Raised by on-call.,application
+INC101358,Suspicious outbound traffic from stor-13.prod.local to 10.42.95.64 flagged SEC-4011,security
+INC101359,"[P3] Transaction rollback storm in sessions, auth-service logging PG-53300 Please investigate.",database
+INC101360,"Customer reports: User mkhan attempted privilege escalation on auth-38, AUTH-401 Started after last deploy.",security
+INC101361,"[P1] High latency on link to 10.47.20.132, search-api reports NET-0042 Started after last deploy.",network
+INC101362,"Unhandled exception in auth-service, stack trace shows HTTP-500",application
+INC101363,"Customer reports: Transaction rollback storm in orders, billing-batch logging ORA-01555 Raised by on-call.",database
+INC101364,Monitoring alert - Replication lag on k8s-node-01.prod.local is 1277 seconds for customers Happening intermittently.,database
+INC101365,[P2] Packet loss of 66 percent between stor-28.prod.local and 10.106.41.159 Started after last deploy.,network
+INC101366,"i/o wait above 79 percent on db-20.prod.local, storage latency spiking raised by on-call.",storage
+INC101367,[P1] search-api timing out while talking to sessions on k8s-node-16 Please investigate.,database
+INC101368,"URGENT: inventory-svc cannot acquire a connection from the pool, sessions reports MYSQL-1205",database
+INC101369,"Expired TLS certificate on billing-batch detected by scanner, WAF-942100",security
+INC101370,"Monitoring alert - auth-service timing out for users, OOM-137 seen on lb-02",application
+INC101371,"RAID array degraded on auth-31, one disk reporting ENOSPC",storage
+INC101372,"Slow queries on ledger at web-09 (10.80.208.168), average latency 1362 ms",database
+INC101373,"[P2] NFS mount /var/log on app-02.prod.local is unresponsive, error XFS-117",storage
+INC101374,notification-svc on db-37 fails to reach 10.143.69.29 with NET-0042 Raised by on-call.,network
+INC101375,"[P1] Transaction rollback storm in inventory, payments-api logging ORA-00060",database
+INC101376,"[P1] Transaction rollback storm in orders, notification-svc logging PG-53300 Please investigate.",database
+INC101377,"Monitoring alert - Malware signature found on k8s-node-33.dc1.internal, quarantine triggered with AUTH-401 Please investigate.",security
+INC101378,"Customer reports: RAID array degraded on app-35, one disk reporting XFS-117",storage
+INC101379,"[P2] BGP session flapping on edge router auth-01, peer 10.141.61.102",network
+INC101380,URGENT: Suspicious outbound traffic from mq-29 to 10.245.9.168 flagged IDS-2019 Started after last deploy.,security
+INC101381,orders-worker returning HTTP-503 to users after deploy on db-25 Raised by on-call.,application
+INC101382,"[P2] payments-api write failed on app-28 with NFS-STALE, volume /data is read-only Started after last deploy.",storage
+INC101383,"Slow queries on sessions at stor-03 (10.170.66.164), average latency 1548 ms",database
+INC101384,"URGENT: Unhandled exception in billing-batch, stack trace shows HTTP-500 Happening intermittently.",application
+INC101385,"inventory-svc cannot acquire a connection from the pool, sessions reports ORA-00060",database
+INC101386,"[P3] RAID array degraded on lb-07, one disk reporting XFS-117 Started after last deploy.",storage
+INC101387,"Customer reports: inventory-svc timing out for users, OOM-137 seen on app-14 Please investigate.",application
+INC101388,"orders-worker write failed on cache-07 with EIO, volume /data is read-only Happening intermittently.",storage
+INC101389,[P1] orders-worker timing out while talking to inventory on auth-27.prod.local Raised by on-call.,database
+INC101390,"[p1] raid array degraded on lb-25.dc1.internal, one disk reporting eio started after last deploy.",storage
+INC101391,[p3] inventory-svc timing out while talking to customers on k8s-node-21 happening intermittently.,database
+INC101392,"[P2] NFS mount /var/lib/docker on cache-29 is unresponsive, error XFS-117 Happening intermittently.",storage
+INC101393,"[P2] High latency on link to 10.10.82.74, checkout-web reports NET-0042 Happening intermittently.",network
+INC101394,"[P3] Deadlock detected on customers database on mq-03.dc1.internal, error MYSQL-1205 raised by notification-svc Please investigate.",database
+INC101395,"[P2] Backup to 10.39.117.36 failed because /var/lib/docker has no space left, EIO Started after last deploy.",storage
+INC101396,"I/O wait above 38 percent on stor-22.dc1.internal, storage latency spiking",storage
+INC101397,"Backup to 10.220.242.55 failed because /mnt/backups has no space left, EIO",storage
+INC101398,Replication lag on k8s-node-24.prod.local is 781 seconds for ledger,database
+INC101399,"[P1] Unhandled exception in orders-worker, stack trace shows HTTP-503",application
+INC101400,"URGENT: Multiple failed SSH logins on lb-29 from 10.31.88.30, alert SEC-4011 Please investigate.",security
+INC101401,[P1] Feature flag change broke checkout flow in checkout-web on lb-08,application
+INC101402,"[P3] Slow queries on customers at app-27 (10.130.100.49), average latency 471 ms",database
+INC101403,monitoring alert - packet loss of 56 percent between web-17 and 10.43.199.80,network
+INC101404,"[p3] multiple failed ssh logins on lb-06 from 10.114.234.94, alert sec-4011 raised by on-call.",security
+INC101405,"Monitoring alert - Multiple failed SSH logins on stor-33.prod.local from 10.235.92.99, alert AUTH-401 Started after last deploy.",security
+INC101406,"URGENT: Malware signature found on stor-39, quarantine triggered with WAF-942100",security
+INC101407,"Monitoring alert - BGP session flapping on edge router lb-32.prod.local, peer 10.234.126.110",network
+INC101408,"Monitoring alert - DNS lookups from db-24 timing out, upstream resolver 10.36.6.239 not answering Raised by on-call.",network
+INC101409,"payments-api write failed on mq-03.dc1.internal with XFS-117, volume /var/lib/docker is read-only Started after last deploy.",storage
+INC101410,Disk usage on auth-28.dc1.internal reached 55 percent on /var/log Please investigate.,storage
+INC101411,"Backup to 10.108.77.102 failed because /mnt/backups has no space left, XFS-117 Raised by on-call.",storage
+INC101412,"BGP session flapping on edge router k8s-node-23.dc1.internal, peer 10.200.36.136 Please investigate.",network
+INC101413,"High latency on link to 10.83.70.114, notification-svc reports EHOSTUNREACH Please investigate.",network
+INC101414,Customer reports: Packet loss of 83 percent between cache-09.dc1.internal and 10.184.147.143 Happening intermittently.,network
+INC101415,"[P3] Response time of search-api above 1121 ms, error rate rising with HTTP-503",application
+INC101416,Disk usage on web-36.dc1.internal reached 68 percent on /data Please investigate.,storage
+INC101417,"Monitoring alert - WAF blocked SQL injection attempt against inventory-svc from 10.77.48.244, rule SEC-4011",security
+INC101418,"URGENT: I/O wait above 58 percent on web-05.prod.local, storage latency spiking Happening intermittently.",storage
+INC101419,"Customer reports: RAID array degraded on k8s-node-16.dc1.internal, one disk reporting ENOSPC Raised by on-call.",storage
+INC101420,"multiple failed ssh logins on app-38 from 10.61.14.68, alert waf-942100 happening intermittently.",security
+INC101421,"Monitoring alert - Response time of auth-service above 361 ms, error rate rising with NPE-001",application
+INC101422,"[p3] malware signature found on mq-09, quarantine triggered with waf-942100 started after last deploy.",security
+INC101423,"Monitoring alert - auth-service timing out for users, HTTP-500 seen on k8s-node-24 Happening intermittently.",application
+INC101424,"Malware signature found on mq-26.prod.local, quarantine triggered with IDS-2019 Happening intermittently.",security
+INC101425,[P3] Database inventory on web-09 rejected new connections with PG-53300,database
+INC101426,Memory usage of checkout-web on lb-16.dc1.internal keeps growing until it is killed with OOM-137 Started after last deploy.,application
+INC101427,Replication lag on app-07.dc1.internal is 844 seconds for ledger Started after last deploy.,database
+INC101428,[p1] replication lag on stor-06 is 1090 seconds for sessions raised by on-call.,database
+INC101429,"Monitoring alert - Unhandled exception in checkout-web, stack trace shows OOM-137 Happening intermittently.",application
+INC101430,[P3] Packet loss of 84 percent between db-22 and 10.241.181.156 Raised by on-call.,network
+INC101431,"[P3] notification-svc write failed on cache-07 with EIO, volume /var/log is read-only",storage
+INC101432,inventory-svc timing out while talking to lb-12.dc1.internal (10.247.222.77) Started after last deploy.,network
+INC101433,"[P1] Multiple failed SSH logins on lb-11 from 10.84.95.198, alert WAF-942100 Please investigate.",security
+INC101434,checkout-web on mq-28.prod.local fails to reach 10.186.64.134 with ETIMEDOUT Please investigate.,network
+INC101435,"[P2] Malware signature found on app-34.dc1.internal, quarantine triggered with IDS-2019 Raised by on-call.",security
+INC101436,"[P3] Response time of auth-service above 53 ms, error rate rising with NPE-001",application
+INC101437,"[p2] high latency on link to 10.63.106.248, auth-service reports econnreset",network
+INC101438,"URGENT: RAID array degraded on db-01, one disk reporting XFS-117 Happening intermittently.",storage
+INC101439,"customer reports: expired tls certificate on billing-batch detected by scanner, waf-942100 started after last deploy.",security
+INC101440,Replication lag on cache-26 is 995 seconds for customers Happening intermittently.,database
+INC101441,"Expired TLS certificate on payments-api detected by scanner, AUTH-401",security
+INC101442,"URGENT: User mkhan attempted privilege escalation on stor-20, AUTH-401 Please investigate.",security
+INC101443,[P2] notification-svc on cache-12.prod.local fails to reach 10.194.237.79 with EHOSTUNREACH,network
+INC101444,"[P3] DNS lookups from auth-11.dc1.internal timing out, upstream resolver 10.33.60.37 not answering Raised by on-call.",network
+INC101445,"[P1] RAID array degraded on db-27, one disk reporting NFS-STALE",storage
+INC101446,"WAF blocked SQL injection attempt against notification-svc from 10.13.236.56, rule SEC-4011",security
+INC101447,"Monitoring alert - NFS mount /srv/nfs/shared on mq-39 is unresponsive, error NFS-STALE",storage
+INC101448,"Response time of notification-svc above 264 ms, error rate rising with HTTP-500 Happening intermittently.",application
+INC101449,[P3] Disk usage on auth-10 reached 83 percent on /mnt/backups Please investigate.,storage
+INC101450,Feature flag change broke checkout flow in search-api on edge-40 Raised by on-call.,application
+INC101451,[P1] Replication lag on auth-31.dc1.internal is 1159 seconds for customers,database
+INC101452,"[P1] Slow queries on orders at k8s-node-20.prod.local (10.28.180.130), average latency 975 ms",database
+INC101453,"[P3] Backup to 10.180.106.242 failed because /var/lib/docker has no space left, NFS-STALE Started after last deploy.",storage
+INC101454,[P1] Memory usage of orders-worker on app-09.dc1.internal keeps growing until it is killed with OOM-137,application
+INC101455,"Malware signature found on cache-15.dc1.internal, quarantine triggered with WAF-942100 Happening intermittently.",security
+INC101456,"[P2] Slow queries on ledger at auth-17 (10.182.34.89), average latency 1610 ms Happening intermittently.",database
+INC101457,"[p3] notification-svc cannot acquire a connection from the pool, orders reports mysql-1205 happening intermittently.",database
+INC101458,Monitoring alert - Disk usage on edge-38.prod.local reached 99 percent on /mnt/backups Please investigate.,storage
+INC101459,URGENT: auth-service timing out while talking to mq-40.prod.local (10.171.138.69) Happening intermittently.,network
+INC101460,"URGENT: Malware signature found on lb-29, quarantine triggered with WAF-942100 Started after last deploy.",security
+INC101461,"[P3] Response time of checkout-web above 889 ms, error rate rising with NPE-001 Happening intermittently.",application
+INC101462,orders-worker timing out while talking to sessions on stor-18.dc1.internal,database
+INC101463,"BGP session flapping on edge router mq-07.dc1.internal, peer 10.129.181.66",network
+INC101464,"[P3] RAID array degraded on cache-37, one disk reporting XFS-117",storage
+INC101465,"[P1] User svc_backup attempted privilege escalation on app-28, WAF-942100 Raised by on-call.",security
+INC101466,"[p1] user adeleon attempted privilege escalation on mq-13, waf-942100 raised by on-call.",security
+INC101467,"Customer reports: notification-svc timing out for users, NPE-001 seen on lb-25 Happening intermittently.",application
+INC101468,"[P1] orders-worker timing out for users, HTTP-500 seen on web-33 Please investigate.",application
+INC101469,"URGENT: NFS mount /mnt/backups on cache-08 is unresponsive, error NFS-STALE",storage
+INC101470,URGENT: Feature flag change broke checkout flow in orders-worker on mq-01.prod.local,application
+INC101471,"Monitoring alert - DNS lookups from cache-28.prod.local timing out, upstream resolver 10.27.32.96 not answering Raised by on-call.",network
+INC101472,"WAF blocked SQL injection attempt against checkout-web from 10.66.233.187, rule AUTH-401",security
+INC101473,Monitoring alert - search-api on cache-16 fails to reach 10.212.54.197 with NET-0042 Started after last deploy.,network
+INC101474,"Backup to 10.126.104.27 failed because /var/lib/docker has no space left, ENOSPC Please investigate.",storage
+INC101475,[P3] inventory-svc timing out while talking to cache-20.prod.local (10.11.16.237),network
+INC101476,"Multiple failed SSH logins on stor-26.dc1.internal from 10.141.53.212, alert SEC-4011 Raised by on-call.",security
+INC101477,"Monitoring alert - Deadlock detected on sessions database on mq-32, error ORA-00060 raised by orders-worker Started after last deploy.",database
+INC101478,Monitoring alert - Database inventory on web-34.prod.local rejected new connections with MYSQL-1205,database
+INC101479,Monitoring alert - Disk usage on stor-18.dc1.internal reached 74 percent on /data Please investigate.,storage
+INC101480,"Slow queries on orders at edge-15.prod.local (10.211.180.133), average latency 538 ms Happening intermittently.",database
+INC101481,search-api timing out while talking to orders on mq-25 Raised by on-call.,database
+INC101482,Customer reports: Suspicious outbound traffic from auth-34 to 10.113.0.143 flagged SEC-4011 Please investigate.,security
+INC101483,notification-svc on web-14.prod.local fails to reach 10.80.149.182 with NET-0042,network
+INC101484,"payments-api cannot acquire a connection from the pool, ledger reports ORA-00060 Happening intermittently.",database
+INC101485,URGENT: Packet loss of 52 percent between auth-23.prod.local and 10.154.120.251,network
+INC101486,"checkout-web cannot acquire a connection from the pool, orders reports PG-40P01 Happening intermittently.",database
+INC101487,"User adeleon attempted privilege escalation on app-33.prod.local, SEC-4011",security
+INC101488,Customer reports: checkout-web timing out while talking to sessions on web-40.dc1.internal,database
+INC101489,"Malware signature found on lb-07, quarantine triggered with WAF-942100",security
+INC101490,notification-svc timing out while talking to auth-11.prod.local (10.186.223.52) Please investigate.,network
+INC101491,"URGENT: Transaction rollback storm in orders, inventory-svc logging ORA-00060 Raised by on-call.",database
+INC101492,"checkout-web cannot acquire a connection from the pool, customers reports PG-40P01 Raised by on-call.",database
+INC101493,"[p2] user svc_backup attempted privilege escalation on stor-03, auth-401",security
+INC101494,"URGENT: search-api pods restarting in a loop on k8s-node-08, exit code OOM-137",application
+INC101495,Suspicious outbound traffic from mq-26.prod.local to 10.130.75.243 flagged IDS-2019,security
+INC101496,"Deadlock detected on customers database on lb-35, error ORA-01555 raised by notification-svc",database
+INC101497,Monitoring alert - auth-service on k8s-node-27 fails to reach 10.188.39.194 with EHOSTUNREACH,network
+INC101498,Disk usage on edge-01.dc1.internal reached 48 percent on /srv/nfs/shared Raised by on-call.,storage
+INC101499,"Customer reports: Expired TLS certificate on payments-api detected by scanner, SEC-4011 Started after last deploy.",security

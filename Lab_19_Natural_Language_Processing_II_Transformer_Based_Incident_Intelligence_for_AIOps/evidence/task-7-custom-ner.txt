@@ -1,0 +1,5 @@
+Test F1: 1.0
+Precision: 1.0
+Recall: 1.0
+Pipeline: ['tok2vec', 'entity_ruler', 'ner']
+Probe entities: [('192.168.200.17', 'IP'), ('ECONNREFUSED', 'ERROR_CODE'), ('cache-west', 'SERVICE')]

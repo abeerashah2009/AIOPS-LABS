@@ -1,0 +1,17 @@
+Lab 19 - Environment Setup
+Date: 2026-12-27T07:45:14+00:00
+Host: ip-172-31-10-166
+OS: Ubuntu 24.04.5 LTS
+Python: Python 3.12.3
+PyTorch: 2.3.1+cpu
+CUDA: False
+Transformers: 4.40.2
+Sentence Transformers: 2.7.0
+spaCy: 3.7.4
+Scikit-learn: 1.4.2
+NumPy: 1.26.4
+FastAPI: 0.110.3
+Docker: Docker version 29.9.0, build f415da8
+Disk:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   11G   18G  37% /

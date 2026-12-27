@@ -1,0 +1,31 @@
+Task 6 - Unsupervised Incident Clustering
+Completed: 2026-12-27T08:06:52+00:00
+{
+  "raw": {
+    "best_k_by_silhouette": 8,
+    "silhouette_k5": 0.155,
+    "ari": 0.395,
+    "homogeneity": 0.53
+  },
+  "normalised": {
+    "best_k_by_silhouette": 8,
+    "silhouette_k5": 0.195,
+    "ari": 0.514,
+    "homogeneity": 0.597
+  }
+}
+
+Cluster label distributions:
+Cluster 0: 91 tickets
+{'storage': 91}
+Cluster 1: 107 tickets
+{'application': 48, 'database': 43, 'network': 12, 'storage': 2, 'security': 2}
+Cluster 2: 21 tickets
+{'network': 21}
+Cluster 3: 93 tickets
+{'security': 87, 'database': 3, 'application': 3}
+Cluster 4: 138 tickets
+{'network': 62, 'database': 48, 'application': 28}
+
+Normalisation test:
+disk usage on <host> reached <num> percent on /data

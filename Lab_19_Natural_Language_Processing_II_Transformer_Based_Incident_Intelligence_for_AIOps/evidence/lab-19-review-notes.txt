@@ -1,0 +1,20 @@
+LAB 19 - FINAL REVIEW NOTES
+
+Task 1: Generated and validated 1500 incident tickets.
+Task 2: BERT-Mini tokenization completed. Maximum length: 48.
+Task 3: TF-IDF baseline test F1: 0.9955.
+Task 4: BERT-Mini test F1: 1.000. OOD accuracy: 0.300.
+Task 5: MiniLM semantic search Recall@1: 1.000, Recall@3: 1.000.
+Task 6: Normalized clustering ARI: 0.514.
+Task 7: spaCy NER test F1: 1.000.
+Task 8: FastAPI service tested and Docker container healthy.
+
+API:
+GET /health
+POST /analyze
+
+Docker image: ticket-nlp:1.0
+Container: ticket-nlp
+Memory limit: 2 GB
+
+Final Status: Tasks 1-8 completed and evidence reviewed.

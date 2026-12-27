@@ -1,0 +1,32 @@
+Task 2 - Subword Tokenization and Sequence Budgeting
+Completed: 2026-12-27T07:54:51+00:00
+== Subword view of operational vocabulary ==
+ECONNREFUSED             ->  5 pieces: ['eco', '##nn', '##re', '##fus', '##ed']
+payments-api             ->  3 pieces: ['payments', '-', 'api']
+10.42.7.19               ->  7 pieces: ['10', '.', '42', '.', '7', '.', '19']
+k8s-node-07.prod.local   -> 12 pieces: ['k', '##8', '##s', '-', 'node', '-', '07', '.', 'pro', '##d', '.', 'local']
+PG-53300                 ->  5 pieces: ['pg', '-', '53', '##30', '##0']
+CrashLoopBackOff         ->  5 pieces: ['crash', '##lo', '##op', '##back', '##off']
+disk full                ->  2 pieces: ['disk', 'full']
+
+== Sequence length statistics (train) ==
+{
+  "model": "google/bert_uncased_L-4_H-256_A-4",
+  "min": 14,
+  "p50": 29,
+  "p95": 38,
+  "p99": 41,
+  "max": 47,
+  "tokens_per_word": 2.33,
+  "unk_tokens": 0,
+  "recommended_max_length": 48,
+  "truncated_fraction": 0.0
+}
+
+== Padding / truncation / attention mask demo (max_length=16) ==
+['[CLS]', 'disk', 'full', '[SEP]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]', '[PAD]']
+[1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+['[CLS]', '[', 'p', '##3', ']', 'load', 'balance', '##r', 'health', 'checks', 'failing', 'for', 'web', '-', '08', '[SEP]']
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+saved reports/token_stats.json

@@ -1,0 +1,35 @@
+Task 8 - Containerized Ticket NLP Service
+
+API:
+- FastAPI service created in service/app.py
+- GET /health: HTTP 200, status ok
+- Knowledge base: 12 incidents
+- Categories: application, database, network, security, storage
+- NER pipeline: tok2vec, entity_ruler, ner
+
+Local tests:
+- /analyze returned category, confidence, entities and similar incidents.
+- Empty text validation returned HTTP 422.
+
+Docker:
+- Image: ticket-nlp:1.0
+- Container: ticket-nlp
+- Runtime health: healthy
+- Runtime user: appuser
+- Memory limit: 2 GiB
+- Offline model loading enabled.
+
+Duplicate test:
+- Input: postgres is out of connection slots and new sessions are refused
+- Predicted category: database
+- Duplicate match: KB-001
+- Confidence: 0.394
+- Inference latency: 124.3 ms
+
+Performance:
+- 20-request average HTTP time: 0.059 seconds
+- Minimum: 0.047 seconds
+- Maximum: 0.078 seconds
+- Container memory: 459.8 MiB / 2 GiB
+
+Result: Task 8 API and Docker deployment verified successfully.

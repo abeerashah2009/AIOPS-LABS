@@ -1,0 +1,41 @@
+Task 1 - Incident Ticket Corpus
+Generated: 2026-12-27T07:49:13+00:00
+rows: 1500
+
+== label x split ==
+split        test  train  val   All
+label
+application    41    214   38   293
+database       48    204   46   298
+network        41    209   54   304
+security       48    214   41   303
+storage        47    209   46   302
+All           225   1050  225  1500
+
+== words per ticket ==
+count    1500.0
+mean       12.5
+std         2.2
+min         8.0
+25%        11.0
+50%        12.0
+75%        14.0
+max        21.0
+
+exact duplicate texts: 1
+entity mentions: {'ERROR_CODE': 1040, 'HOST': 1140, 'IP': 542, 'SERVICE': 733}
+bad spans: 0
+
+== sample ==
+[network] [P3] Load balancer health checks failing for web-08, ECONNRESET from 10.202.205.178
+    [('web-08', 'HOST'), ('ECONNRESET', 'ERROR_CODE'), ('10.202.205.178', 'IP')]
+[storage] [P3] auth-service write failed on mq-39.prod.local with XFS-117, volume /var/lib/docker is read-only Started after last deploy.
+    [('auth-service', 'SERVICE'), ('mq-39.prod.local', 'HOST'), ('XFS-117', 'ERROR_CODE')]
+[storage] Customer reports: NFS mount /data on cache-18 is unresponsive, error XFS-117
+    [('cache-18', 'HOST'), ('XFS-117', 'ERROR_CODE')]
+
+CSV line counts:
+  1051 data/tickets_train.csv
+   226 data/tickets_val.csv
+   226 data/tickets_test.csv
+  1503 total
