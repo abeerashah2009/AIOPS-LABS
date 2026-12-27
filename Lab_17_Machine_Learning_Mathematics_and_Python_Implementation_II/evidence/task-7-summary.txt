@@ -1,0 +1,28 @@
+TASK 7: ROOT-CAUSE CLASSIFIER — TANH MLP, BACKPROP AND ADAM
+2026-12-27T06:25:33+00:00
+gradient check:
+  W1: relative error 1.97e-10
+  b1: relative error 9.01e-11
+  W2: relative error 1.24e-10
+  b2: relative error 3.64e-11
+worst relative error: 1.97e-10 -> PASS
+training:
+  epoch    1  train loss=0.3353
+  epoch   40  train loss=0.0041
+  epoch   80  train loss=0.0035
+  epoch  120  train loss=0.0034
+  epoch  160  train loss=0.0033
+  epoch  200  train loss=0.0034
+
+test confusion matrix (rows = true, cols = predicted):
+                       normal  cpu_sat  memory_  network
+              normal     1051        0        0        0
+      cpu_saturation        1       57        0        0
+         memory_leak        0        0       46        0
+ network_degradation        0        0        0       45
+  F1 normal              : 1.000
+  F1 cpu_saturation      : 0.991
+  F1 memory_leak         : 1.000
+  F1 network_degradation : 1.000
+test accuracy = 0.9992   macro F1 = 0.9977   (sklearn macro F1 = 0.9977)
+Task 7 verification: PASS

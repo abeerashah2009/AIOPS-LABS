@@ -1,0 +1,40 @@
+Task 8: Batch Scoring Pipeline, Input Validation and Regression Tests
+
+1. Generated unseen batch:
+   - File: data/new_batch.csv
+   - Rows: 500
+   - Actual incidents: 65
+   - Random seed: 7
+
+2. Batch scoring:
+   - Alerts: 64
+   - Classifier alerts: 59
+   - Anomaly detector alerts: 64
+   - Both detectors: 59
+   - Precision: 1.0000
+   - Recall: 0.9846
+   - F1 score: 0.9922
+   - Root-cause accuracy: 1.0000
+
+3. Input validation:
+   - Missing gc_pause_ms column rejected.
+   - NaN input rejected.
+   - Both malformed inputs returned exit code 1.
+
+4. Determinism:
+   - run_a.json and run_b.json generated.
+   - SHA256 hashes identical.
+   - Reports byte-for-byte identical.
+
+5. Regression tests:
+   - 7 tests passed.
+   - Sigmoid numerical stability verified.
+   - ROC AUC tie handling verified.
+   - Logistic gradient verified.
+   - PCA reconstruction identity verified.
+   - Gaussian logpdf and singular covariance verified.
+   - MLP gradients verified.
+
+6. Final verification:
+   - Task 8 verification: PASS
+   - Complete lab validation: 11/11 checks passed.

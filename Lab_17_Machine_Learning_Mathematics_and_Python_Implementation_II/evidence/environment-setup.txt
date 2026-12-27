@@ -1,0 +1,27 @@
+LAB 17: MACHINE LEARNING MATHEMATICS AND PYTHON IMPLEMENTATION II
+2026-12-27T06:06:22+00:00
+
+Python:
+Python 3.12.3
+
+Packages:
+NumPy: 1.26.4
+SciPy: 1.11.4
+Pandas: 2.1.4
+Scikit-learn: 1.3.2
+Pytest: 7.4.4
+
+Project directories:
+.
+./.venv
+./data
+./evidence
+./models
+./reports
+./src
+./tests
+
+Pytest configuration:
+[pytest]
+pythonpath = src
+testpaths = tests

@@ -1,0 +1,30 @@
+TASK 6: MULTIVARIATE GAUSSIAN ANOMALY DETECTOR
+2026-12-27T06:24:22+00:00
+features used: 8  shrink=0.0
+max |logpdf ours - scipy| = 1.36e-12
+chi-square threshold (alpha=0.001, df=8): 26.124
+normal val rows: mean d^2 = 8.216 (theory 8), false-positive rate = 0.0009 (target 0.001)
+test ROC AUC (score = d^2): 0.9999
+test @chi2 threshold        : precision=0.993 recall=0.987 f1=0.990
+test @F1 threshold    24.22 : precision=0.987 recall=0.993 f1=0.990
+  recall cpu_saturation      : 0.966
+  recall memory_leak         : 1.000
+  recall network_degradation : 1.000
+
+Cholesky failed: Matrix is not positive definite
+smallest covariance eigenvalue: 0.000e+00
+Hint: drop zero-variance/duplicate features, or re-run with --shrink 1e-3
+Singular case exit code: 1
+
+features used: 9  shrink=0.001
+max |logpdf ours - scipy| = 2.50e-12
+chi-square threshold (alpha=0.001, df=9): 27.877
+normal val rows: mean d^2 = 8.147 (theory 9), false-positive rate = 0.0000 (target 0.001)
+test ROC AUC (score = d^2): 0.9999
+test @chi2 threshold        : precision=0.993 recall=0.987 f1=0.990
+test @F1 threshold    23.93 : precision=0.980 recall=0.993 f1=0.987
+  recall cpu_saturation      : 0.966
+  recall memory_leak         : 1.000
+  recall network_degradation : 1.000
+
+Task 6 verification: PASS

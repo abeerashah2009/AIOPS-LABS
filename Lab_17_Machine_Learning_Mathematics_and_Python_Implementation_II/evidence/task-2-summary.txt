@@ -1,0 +1,50 @@
+TASK 2: LATENCY REGRESSION, CONDITIONING AND RIDGE
+2026-12-27T06:15:12+00:00
+cond(X'X) raw            : 6.616e+07
+largest Hessian eigenval : 1.375e+06
+max stable lr (2/L)      : 1.455e-06
+iter     0  lr=1.0e-02  mse=1.6525e+13
+iter    10  lr=1.0e-02  mse=9.6182e+95
+iter    20  lr=1.0e-02  mse=5.5984e+178
+iter    30  lr=1.0e-02  mse=3.2586e+261
+iter    40  lr=1.0e-02  mse=inf
+iter    49  lr=1.0e-02  mse=inf
+cond(X'X) raw            : 6.616e+07
+largest Hessian eigenval : 1.375e+06
+max stable lr (2/L)      : 1.455e-06
+iter     0  lr=1.0e-06  mse=1.4136e+04
+iter  1000  lr=1.0e-06  mse=1.2857e+03
+iter  2000  lr=1.0e-06  mse=1.0497e+03
+iter  3000  lr=1.0e-06  mse=9.2441e+02
+iter  4000  lr=1.0e-06  mse=8.4400e+02
+iter  4999  lr=1.0e-06  mse=7.8648e+02
+cond(X'X) standardised   : 3.280e+01
+gradient descent lr = 1/L = 0.1550
+  iter     0  train mse=41645.6723
+  iter  1000  train mse=95.7864
+  iter  2000  train mse=95.7864
+  iter  3000  train mse=95.7864
+  iter  4000  train mse=95.7864
+  iter  4999  train mse=95.7864
+max |w_closed - w_lstsq| = 1.14e-13
+max |w_closed - w_gd|    = 1.14e-13
+
+feature             true  estimated
+intercept        120.000    116.328
+cpu_util           1.500      1.486
+mem_util           0.000      0.103
+req_rate           0.080      0.077
+disk_io_wait       0.000      0.282
+gc_pause_ms        0.800      0.770
+net_retrans       40.000     39.779
+
+test R^2 = 0.9559   test RMSE = 10.39 ms
+
+Ridge path (fit on train, scored on validation):
+  lambda=0.0    ||w||=  34.625  val mse=   101.662
+  lambda=0.01   ||w||=  33.926  val mse=   102.215
+  lambda=0.1    ||w||=  30.287  val mse=   114.275
+  lambda=1.0    ||w||=  20.728  val mse=   304.682
+  lambda=10.0   ||w||=   6.222  val mse=  1430.261
+best lambda on validation: 0.0
+Task 2 verification: PASS
