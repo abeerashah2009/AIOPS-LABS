@@ -1,0 +1,11 @@
+Task 8 - Selenium Synthetic Monitoring and SLOs
+
+SLO unit tests: 4 passed.
+Healthy Chrome runs: 3 passed.
+Latency injection (3000ms): SLO_BREACH, exit 2.
+Outage injection (12000ms): TimeoutException, exit 1.
+Recovery (800ms): OK, exit 0.
+Firefox synthetic monitor: OK, exit 0.
+History contains at least 2 breach records.
+Prometheus metrics exported to artifacts/synthetic.prom.
+Maximum recorded metrics duration: 3.592 seconds.

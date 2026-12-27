@@ -1,0 +1,16 @@
+---- FAILURE A: WRONG GRID URL ----
+
+---- FAILURE B: WRONG APP URL ----
+selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+
+---- LIVE GRID SESSION ----
+Live session: 064ef1a6-d1f2-4282-b2cb-9adf601596eb
+observe-me
+Wrong Grid URL exit code: 1
+    <title>502 Bad Gateway</title>
+</head>
+<body>
+    <h1>502 Bad Gateway</h1>
+    <p>[Errno 111] Connect call failed (&#x27;127.0.0.1&#x27;, 4445)</p>
+</body>
+</html>

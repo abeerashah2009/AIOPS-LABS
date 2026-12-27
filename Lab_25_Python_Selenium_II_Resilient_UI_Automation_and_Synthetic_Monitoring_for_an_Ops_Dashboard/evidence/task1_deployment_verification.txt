@@ -1,0 +1,38 @@
+TASK 1.4 - OPSBOARD HEALTH
+ok
+
+VALID LOGIN (expect 302)
+302 http://localhost:5000/dashboard
+INVALID LOGIN (expect 401)
+401
+DASHBOARD INCIDENT COUNT (expect 3)
+4
+METRICS API
+{"cpu":63.9,"error_rate":0.7,"mem":54.4,"ts":1798385670}
+
+total=0.814598s
+BROWSER DNS
+172.18.0.4      opsboard
+172.18.0.4      opsboard
+SELENIUM GRID NODES
+{
+  "ready": true,
+  "nodes": [
+    {
+      "browser": "firefox",
+      "maxSessions": null,
+      "availability": "UP"
+    },
+    {
+      "browser": "chrome",
+      "maxSessions": null,
+      "availability": "UP"
+    }
+  ]
+}
+COMPOSE STATUS
+NAME                                                                                                        IMAGE                                                                                                      COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+lab_25_python_selenium_ii_resilient_ui_automation_and_synthetic_monitoring_for_an_ops_dashboard-chrome-1    selenium/node-chrome:4.21.0                                                                                "/opt/bin/entry_poin…"   chrome         34 seconds ago   Up 33 seconds             5900/tcp
+lab_25_python_selenium_ii_resilient_ui_automation_and_synthetic_monitoring_for_an_ops_dashboard-firefox-1   selenium/node-firefox:4.21.0                                                                               "/opt/bin/entry_poin…"   firefox        34 seconds ago   Up 33 seconds             5900/tcp
+opsboard                                                                                                    lab_25_python_selenium_ii_resilient_ui_automation_and_synthetic_monitoring_for_an_ops_dashboard-opsboard   "python app.py"          opsboard       35 seconds ago   Up 33 seconds (healthy)   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+selenium-hub                                                                                                selenium/hub:4.21.0                                                                                        "/opt/bin/entry_poin…"   selenium-hub   35 seconds ago   Up 33 seconds             0.0.0.0:4442-4444->4442-4444/tcp, [::]:4442-4444->4442-4444/tcp

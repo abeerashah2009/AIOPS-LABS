@@ -1,0 +1,29 @@
+TASK 1 - FINAL DEPLOYMENT VERIFICATION
+Health:
+ok
+
+Valid login:
+302
+Invalid login:
+401
+Actual incident rows (previous broad grep included JS template):
+4
+Grid readiness and node slots:
+{
+  "ready": true,
+  "nodes": [
+    {
+      "browser": "firefox",
+      "availability": "UP",
+      "slotCount": 2
+    },
+    {
+      "browser": "chrome",
+      "availability": "UP",
+      "slotCount": 2
+    }
+  ]
+}
+Browser DNS:
+172.18.0.4      opsboard
+172.18.0.4      opsboard

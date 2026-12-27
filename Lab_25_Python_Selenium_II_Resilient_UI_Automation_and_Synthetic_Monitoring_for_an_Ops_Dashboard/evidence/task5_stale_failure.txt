@@ -1,0 +1,148 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_refresh_keeps_first_incident _______________________
+
+dashboard = <framework.pages.dashboard_page.DashboardPage object at 0x7cd21b2f9670>
+driver = <selenium.webdriver.remote.webdriver.WebDriver (session="ef2ff7246a75413cf524b645f0e58253")>
+
+    def test_refresh_keeps_first_incident(dashboard, driver):
+        first = dashboard.incident_rows()[0]
+        before = first.text
+        dashboard.click(dashboard.REFRESH)
+        wait(driver).until(
+            lambda d: d.find_element(*dashboard.TBODY).get_attribute("data-state") == "ready"
+        )
+>       assert first.text == before
+
+tests/test_refresh.py:11:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:90: in text
+    return self._execute(Command.GET_ELEMENT_TEXT)["value"]
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:347: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7cd21c1c5520>
+response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...\\n#19 0x63a6c204335b \\u003Cunknown>\\n#20 0x63a6c2052fcc \\u003Cunknown>\\n#21 0x74c930ac2ac3 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found in the current frame
+E         (Session info: chrome=125.0.6422.76); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+E       Stacktrace:
+E       #0 0x63a6c2053e9a <unknown>
+E       #1 0x63a6c1d3d45c <unknown>
+E       #2 0x63a6c1d42b69 <unknown>
+E       #3 0x63a6c1d44915 <unknown>
+E       #4 0x63a6c1d4499c <unknown>
+E       #5 0x63a6c1d837f2 <unknown>
+E       #6 0x63a6c1dac4b2 <unknown>
+E       #7 0x63a6c1d7da79 <unknown>
+E       #8 0x63a6c1dac67e <unknown>
+E       #9 0x63a6c1dcb2cc <unknown>
+E       #10 0x63a6c1dac253 <unknown>
+E       #11 0x63a6c1d7c1c7 <unknown>
+E       #12 0x63a6c1d7cb3e <unknown>
+E       #13 0x63a6c201a2db <unknown>
+E       #14 0x63a6c201e387 <unknown>
+E       #15 0x63a6c2006e0e <unknown>
+E       #16 0x63a6c201ee52 <unknown>
+E       #17 0x63a6c1feb7af <unknown>
+E       #18 0x63a6c2043188 <unknown>
+E       #19 0x63a6c204335b <unknown>
+E       #20 0x63a6c2052fcc <unknown>
+E       #21 0x74c930ac2ac3 <unknown>
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:229: StaleElementReferenceException
+=========================== short test summary info ============================
+FAILED tests/test_refresh.py::test_refresh_keeps_first_incident - selenium.co...
+1 failed in 3.11s

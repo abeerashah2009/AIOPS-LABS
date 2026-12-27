@@ -1,0 +1,16 @@
+Task 5 - Advanced Interactions and Stale Element Handling
+
+Chrome interaction tests: 5 passed.
+Stale element demonstration: expected StaleElementReferenceException reproduced.
+Failure output: evidence/task5_stale_failure.txt
+Chrome refresh tests after fix: 2 passed.
+Firefox interaction and refresh tests: 7 passed.
+
+Coverage:
+- JavaScript confirmation dialogs
+- iframe switching
+- new browser windows
+- hover tooltips
+- JavaScript execution
+- stale element reproduction and recovery
+- refresh preserves incident identity and severity filter

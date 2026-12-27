@@ -1,0 +1,15 @@
+TASK 3 - EXPLICIT WAITS
+2026-12-27T15:40:51+00:00
+
+---- UNIT TESTS ----
+......                                                                   [100%]
+6 passed in 0.32s
+
+---- BROWSER WAIT DEMO ----
+[naive]    NoSuchElementException: #cpu is not in the DOM yet
+[implicit] cpu=35.6 found after 1.11s
+[explicit] cpu=80 after 1.22s
+[timeout]  TimeoutException after 0.5s, as expected
+
+---- SYNTAX CHECK ----
+PASS
