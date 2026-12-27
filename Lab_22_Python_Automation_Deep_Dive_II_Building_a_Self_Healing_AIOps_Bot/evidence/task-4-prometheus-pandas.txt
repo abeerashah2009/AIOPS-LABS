@@ -1,0 +1,27 @@
+=== Task 4: Prometheus API and pandas ===
+
+=== Compilation ===
+PASS
+
+=== Golden signals ===
+           up     rps  error_rate   p95_s
+service
+orders-1  1.0  3.9273         0.0  0.0865
+orders-2  1.0  3.9818         0.0  0.0817
+orders-3  1.0  3.9273         0.0  0.0896
+
+=== Invalid query handling ===
+Prometheus problem: PromError: bad_data: invalid parameter "query": 1:29: parse error: unclosed left parenthesis
+exit=2
+
+=== Latency history ===
+shape: (21, 3)
+            mean     std     max
+orders-1  0.0580  0.0169  0.1076
+orders-2  0.0529  0.0132  0.1079
+orders-3  0.0503  0.0018  0.0533
+
+=== p95 verification ===
+{"service":"orders-1","up":1.0,"p95_ok":true}
+{"service":"orders-2","up":1.0,"p95_ok":true}
+{"service":"orders-3","up":1.0,"p95_ok":true}

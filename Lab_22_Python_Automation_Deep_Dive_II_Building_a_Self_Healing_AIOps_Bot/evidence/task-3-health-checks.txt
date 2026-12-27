@@ -1,0 +1,54 @@
+Task 3 - Concurrent and resilient health checks
+Date: 2026-12-27T12:37:55+00:00
+
+=== Compilation ===
+PASS
+
+=== Retry classification ===
+True True False
+
+=== Healthy fleet ===
+{
+  "elapsed_s": 0.13,
+  "results": [
+    {
+      "name": "orders-1",
+      "healthy": true,
+      "status_code": 200,
+      "latency_ms": 46.0,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "orders-2",
+      "healthy": true,
+      "status_code": 200,
+      "latency_ms": 19.1,
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "name": "orders-3",
+      "healthy": true,
+      "status_code": 200,
+      "latency_ms": 20.6,
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}
+
+=== Retry log sample ===
+{"ts":"2026-12-27T12:37:07.893+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":1,"error":"TransientHTTPError: HTTP 503","sleep_s":0.2}
+{"ts":"2026-12-27T12:37:08.103+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":2,"error":"TransientHTTPError: HTTP 503","sleep_s":0.4}
+{"ts":"2026-12-27T12:37:09.165+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":1,"error":"TransientHTTPError: HTTP 503","sleep_s":0.2}
+{"ts":"2026-12-27T12:37:09.375+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":2,"error":"TransientHTTPError: HTTP 503","sleep_s":0.4}
+{"ts":"2026-12-27T12:37:10.486+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":1,"error":"TransientHTTPError: HTTP 503","sleep_s":0.2}
+{"ts":"2026-12-27T12:37:13.357+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":1,"error":"TransientHTTPError: HTTP 503","sleep_s":0.2}
+{"ts":"2026-12-27T12:37:13.567+00:00","level":"WARNING","logger":"aiops_bot.health","msg":"health attempt failed, retrying","service":"orders-2","attempt":2,"error":"TransientHTTPError: HTTP 503","sleep_s":0.4}
+
+=== Timeout test configuration ===
+http:
+  timeout_seconds: 0.5
+  retries: 3
+  backoff_base: 0.2

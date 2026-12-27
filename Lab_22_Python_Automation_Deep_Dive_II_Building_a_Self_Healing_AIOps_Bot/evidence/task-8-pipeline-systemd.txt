@@ -1,0 +1,42 @@
+Lab 22 - Task 8: Pipeline, Graceful Degradation and systemd
+2026-12-27T12:58:05+00:00
+
+Validation: 13 passed, 0 failed
+PASS  Task 1: 5 fleet containers running
+PASS  Task 1: 3 Prometheus targets up
+PASS  Task 2: aiops-bot entry point installed
+PASS  Task 2: config validates
+PASS  Task 2: invalid config rejected
+PASS  Task 3: concurrent health checks all healthy
+PASS  Task 4: metrics returns 3 services with p95
+PASS  Task 5: z-score handles zero variance
+PASS  Task 6: remediation state recorded
+PASS  Task 7: unit tests pass
+PASS  Task 8: run reports written
+PASS  Task 8: systemd timer active
+PASS  Task 8: last scheduled run succeeded
+----
+passed=13 failed=0
+
+Pipeline compilation:
+PASS
+
+Systemd timer:
+NEXT                        LEFT LAST                              PASSED UNIT            ACTIVATES
+Sun 2026-12-27 12:58:40 UTC  27s Sun 2026-12-27 12:56:34 UTC 1min 37s ago aiops-bot.timer aiops-bot.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+Last service result:
+Result=success
+
+Recovery proof:
+{"ts": "2026-12-27T12:56:36.003+00:00", "level": "INFO", "logger": "aiops_bot.pipeline", "msg": "run finished", "run_id": "20261227T125635Z", "actions": 0, "duration_s": 0.24}
+{"ts": "2026-12-27T12:56:41.417+00:00", "level": "WARNING", "logger": "aiops_bot.health", "msg": "health attempt failed, retrying", "service": "orders-1", "attempt": 1, "error": "ConnectError: All connection attempts failed", "sleep_s": 0.2}
+{"ts": "2026-12-27T12:56:41.618+00:00", "level": "WARNING", "logger": "aiops_bot.health", "msg": "health attempt failed, retrying", "service": "orders-1", "attempt": 2, "error": "ConnectError: All connection attempts failed", "sleep_s": 0.4}
+{"ts": "2026-12-27T12:56:42.020+00:00", "level": "ERROR", "logger": "aiops_bot.health", "msg": "service unhealthy", "service": "orders-1", "attempts": 3, "error": "ConnectError: All connection attempts failed"}
+{"ts": "2026-12-27T12:56:42.097+00:00", "level": "WARNING", "logger": "aiops_bot.anomaly", "msg": "anomaly detected", "service": "orders-1", "kind": "down", "value": 0.0}
+{"ts": "2026-12-27T12:56:42.350+00:00", "level": "INFO", "logger": "aiops_bot.remediate", "msg": "remediation action", "container": "orders-1", "reason": "ConnectError: All connection attempts failed; Prometheus scrape failing (up == 0)", "dry_run": false, "decided_at": "2026-12-27T12:56:42+00:00", "action": "restarted", "detail": "container status after restart: running"}
+{"ts": "2026-12-27T12:56:45.386+00:00", "level": "INFO", "logger": "aiops_bot.pipeline", "msg": "run finished", "run_id": "20261227T125641Z", "actions": 1, "duration_s": 4.03}
+{"run_id": "20261227T125641Z", "duration_s": 4.03, "unhealthy": ["orders-1"], "anomalies": 1, "actions": [{"container": "orders-1", "action": "restarted", "verified_healthy": true}], "report": "reports/run-20261227T125641Z.json"}

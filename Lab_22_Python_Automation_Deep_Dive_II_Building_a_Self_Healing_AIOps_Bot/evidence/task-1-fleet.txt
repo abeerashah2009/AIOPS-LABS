@@ -1,0 +1,31 @@
+Task 1 - Simulated Production Fleet
+Date: 2026-12-27T12:31:54+00:00
+
+=== Docker Compose Status ===
+NAME         IMAGE                     COMMAND                  SERVICE      CREATED              STATUS          PORTS
+loadgen      nimbus/orders:1.0         "python loadgen.py"      loadgen      About a minute ago   Up 58 seconds   8000/tcp
+orders-1     nimbus/orders:1.0         "python app.py"          orders-1     About a minute ago   Up 59 seconds   127.0.0.1:8001->8000/tcp
+orders-2     nimbus/orders:1.0         "python app.py"          orders-2     About a minute ago   Up 58 seconds   127.0.0.1:8002->8000/tcp
+orders-3     nimbus/orders:1.0         "python app.py"          orders-3     About a minute ago   Up 59 seconds   127.0.0.1:8003->8000/tcp
+prometheus   prom/prometheus:v2.53.0   "/bin/prometheus --c…"   prometheus   About a minute ago   Up 59 seconds   127.0.0.1:9090->9090/tcp
+
+=== Orders Health ===
+{"instance":"orders-1","mode":"ok","status":"ok"}
+
+{"instance":"orders-2","mode":"ok","status":"ok"}
+
+{"instance":"orders-3","mode":"ok","status":"ok"}
+
+
+=== Prometheus Targets ===
+{"instance":"orders-1:8000","health":"up"}
+{"instance":"orders-2:8000","health":"up"}
+{"instance":"orders-3:8000","health":"up"}
+
+=== Request Metrics ===
+http_requests_total{endpoint="/api/orders",status="200"} 229.0
+http_requests_total{endpoint="/health",status="200"} 3.0
+
+=== Docker Image ===
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+nimbus/orders:1.0   f36c2f2e6512        199MB         48.4MB   U

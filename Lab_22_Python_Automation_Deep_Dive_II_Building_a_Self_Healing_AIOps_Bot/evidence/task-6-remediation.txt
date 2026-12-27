@@ -1,0 +1,52 @@
+Task 6 - Guard-Railed Auto-Remediation
+Date: 2026-12-27T12:47:38+00:00
+
+1. Dry-run default:
+{
+  "container": "orders-2",
+  "reason": "health 503",
+  "dry_run": true,
+  "decided_at": "2026-12-27T12:47:38+00:00",
+  "action": "suppressed",
+  "detail": "cooldown active (247s remaining)"
+}
+
+2. Executed restart:
+StartedAt=2026-12-27T12:46:45.898854988Z Status=running
+
+3. Persisted state:
+{
+  "restarts": {
+    "orders-2": [
+      1798375605.600959
+    ]
+  }
+}
+4. Cooldown, allowlist and missing-container checks:
+{
+  "container": "orders-2",
+  "reason": "manual request",
+  "dry_run": false,
+  "decided_at": "2026-12-27T12:47:39+00:00",
+  "action": "suppressed",
+  "detail": "cooldown active (246s remaining)"
+}
+{
+  "container": "loadgen",
+  "reason": "manual request",
+  "dry_run": false,
+  "decided_at": "2026-12-27T12:47:39+00:00",
+  "action": "refused",
+  "detail": "container lacks label aiops.managed=true"
+}
+{
+  "container": "does-not-exist",
+  "reason": "manual request",
+  "dry_run": false,
+  "decided_at": "2026-12-27T12:47:40+00:00",
+  "action": "skipped",
+  "detail": "container not found"
+}
+
+5. Hourly budget simulation:
+(False, 'restart budget exhausted (3/3 in last hour)', [9500, 9600, 9650])

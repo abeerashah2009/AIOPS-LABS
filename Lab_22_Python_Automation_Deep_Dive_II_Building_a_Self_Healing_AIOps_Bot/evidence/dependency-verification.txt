@@ -1,0 +1,15 @@
+Python dependency verification
+Date: 2026-12-27T12:28:40+00:00
+
+pydantic: 2.10.6
+PyYAML: 6.0.2
+httpx: 0.28.1
+tenacity: 9.0.0
+pandas: 2.2.3
+numpy: 2.2.2
+docker: 7.1.0
+structlog: 25.1.0
+pytest: 8.3.4
+pytest-asyncio: 0.25.2
+respx: 0.22.0
+ALL IMPORTS PASSED

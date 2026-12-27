@@ -1,0 +1,51 @@
+Task 2 - Package, strict configuration and JSON logging
+Date: 2026-12-27T12:34:21+00:00
+
+=== Dependency check ===
+No broken requirements found.
+
+=== CLI help ===
+
+ Usage: aiops-bot [OPTIONS] COMMAND [ARGS]...
+
+ NimbusRetail AIOps automation bot.
+
+╭─ Options ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ --verbose  -v        Enable DEBUG logging                                                                                                                                                                           │
+│ --help               Show this message and exit.                                                                                                                                                                    │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ detect           Detect anomalies from Prometheus data.                                                                                                                                                             │
+│ health           Health-check all services.                                                                                                                                                                         │
+│ metrics          Show current golden signals per service.                                                                                                                                                           │
+│ query            Run an ad-hoc instant PromQL query.                                                                                                                                                                │
+│ remediate        Restart a container, subject to guardrails.                                                                                                                                                        │
+│ run              One full observe -> detect -> remediate -> verify cycle.                                                                                                                                           │
+│ validate-config  Validate YAML configuration and print a summary.                                                                                                                                                   │
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+=== Valid configuration ===
+{
+  "valid": true,
+  "services": [
+    "orders-1",
+    "orders-2",
+    "orders-3"
+  ],
+  "dry_run": true
+}
+
+=== Invalid configuration tests ===
+FILE: /tmp/bad-dup.yaml
+config error at (root): Value error, duplicate service names: ['orders-1']
+exit=2
+FILE: /tmp/bad-retries.yaml
+config error at http.retries: Input should be less than or equal to 10
+exit=2
+FILE: /tmp/bad-typo.yaml
+config error at http.retires: Extra inputs are not permitted
+exit=2
+FILE: /tmp/bad-url.yaml
+config error at services.1.health_url: Value error, health_url must start with http:// or https://
+exit=2

@@ -1,0 +1,32 @@
+Task 5: Robust Anomaly Detection
+
+1. Python compilation:
+   python -m py_compile src/aiops_bot/anomaly.py
+   Result: PASS
+
+2. Healthy baseline:
+   aiops-bot detect
+   Result: [] (exit 0)
+
+3. Latency anomaly:
+   Injected slow mode on orders-2.
+   Detected latency: 1.553 seconds.
+   Robust z-score: 855.6 (threshold: 3.0).
+   Result: PASS
+
+4. Error-rate anomaly:
+   Injected fail mode on orders-3.
+   Detected error rate: 0.509.
+   Result: PASS
+
+5. MAD verification:
+   Synthetic baseline with a final value of 0.06.
+   Robust z-score: 10.0.
+   Initial unavailable score: 0.0.
+   Result: PASS
+
+6. Recovery:
+   Restored all services to ok.
+   Waited 65 seconds for the Prometheus rate window.
+   aiops-bot detect returned [] (exit 0).
+   Result: PASS
