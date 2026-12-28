@@ -1,0 +1,14 @@
+TASK 2 - INSECURE BASELINE
+2026-12-28T10:10:22+00:00
+NAME           STATUS   AGE
+shop           Active   2m15s
+legacy-tools   Active   2m15s
+NAME                ROLE                        AGE
+legacy-shop-admin   ClusterRole/cluster-admin   2m15s
+NAME              TYPE     DATA   AGE
+payment-gateway   Opaque   1      2m15s
+NAME      READY   STATUS             RESTARTS   AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+toolbox   0/1     ImagePullBackOff   0          2m14s   10.244.0.5   cks-lab-control-plane   <none>           <none>
+
+RBAC audit event:
+{"level":"RequestResponse","user":"kubernetes-admin","name":"legacy-shop-admin","responseCode":201}

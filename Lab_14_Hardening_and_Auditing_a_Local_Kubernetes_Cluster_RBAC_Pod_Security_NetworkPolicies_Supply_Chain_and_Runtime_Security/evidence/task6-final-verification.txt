@@ -1,0 +1,35 @@
+===== TASK 6 FINAL CLEANUP VERIFICATION =====
+--- Gatekeeper CRDs ---
+PASS: none remain
+--- Kyverno policies ---
+Warning: kyverno.io/v1 ClusterPolicy is deprecated and will be removed in a future release; migrate to ValidatingPolicy, MutatingPolicy, GeneratingPolicy or ImageValidatingPolicy (policies.kyverno.io), see https://kyverno.io/docs/guides/migration-to-cel/
+NAME                           ADMISSION   BACKGROUND   READY   AGE     MESSAGE
+require-namespace-owner        true        false        True    2m36s   Ready
+shop-supply-chain-guardrails   true        true         True    2m37s   Ready
+--- Kyverno controllers ---
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+kyverno-admission-controller    1/1     1            1           3m42s
+kyverno-background-controller   1/1     1            1           3m42s
+kyverno-reports-controller      1/1     1            1           3m42s
+--- Shop PolicyReports ---
+NAME                                   KIND         NAME                        PASS   FAIL   WARN   ERROR   SKIP   AGE
+04d8411e-08d3-4a3c-9ebe-471f422af40c   ReplicaSet   api-6497cf5b9d              1      2      0      0       0      2m25s
+2904a51a-4241-4984-b44b-8150aa63b845   ReplicaSet   api-646cd8fb7c              3      0      0      0       0      2m25s
+4a015c55-3be3-45d2-ad6a-966b1f72125a   ReplicaSet   api-6f7fdf9dcd              3      0      0      0       0      2m25s
+6d158cad-235c-4dd6-b505-3f690e917480   ReplicaSet   api-54c7896bdd              2      1      0      0       0      2m25s
+7eef7246-74d9-4e45-8cf3-c034228fe6fb   Pod          api-669b958d5b-md78p        3      0      0      0       0      99s
+7f741154-ca6d-4ebb-ac97-04eba6257524   ReplicaSet   frontend-7547574979         3      0      0      0       0      2m25s
+81ee4c15-86c7-4777-a310-a8b96f790b01   Pod          intruder                    2      1      0      0       0      2m24s
+8ad50e01-dbf6-4c27-9d64-d8ff5ffd1825   ReplicaSet   frontend-79d6c5665c         2      1      0      0       0      2m25s
+94ca9e94-c08c-4e90-85f7-2273297ecc56   ReplicaSet   frontend-c667775c7          3      0      0      0       0      2m25s
+9dec84e9-b6cc-4641-aafe-77430ed87eda   Pod          api-669b958d5b-jpkn2        3      0      0      0       0      85s
+a3aa17a4-04e3-47c2-9081-5aa9cb2d3dba   Pod          frontend-79d6c5665c-ttbvv   2      1      0      0       0      2m25s
+a557f79d-de47-40a6-b4fb-191cc726c921   Deployment   api                         3      0      0      0       0      2m25s
+bb99d844-318a-4506-8df8-2a95c26da2b7   Deployment   frontend                    2      1      0      0       0      2m25s
+cb60ac0f-a657-4523-ac01-f56a6695ce7c   ReplicaSet   api-669b958d5b              3      0      0      0       0      79s
+--- API health ---
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           78m
+NAME                   READY   STATUS    RESTARTS   AGE
+api-669b958d5b-jpkn2   1/1     Running   0          106s
+api-669b958d5b-md78p   1/1     Running   0          2m

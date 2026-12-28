@@ -1,0 +1,19 @@
+Supply Chain Signature Verification
+===================================
+
+Image:
+localhost:5001/shop-api@sha256:9ef42a077626a7011bf703a04d290134910992b7f21b0eaf20a335ac6fa3691d
+
+Image signature: PASS
+SPDX SBOM attestation: PASS
+Verification tool: Cosign v3.1.7
+Public key: supply-chain/cosign.pub
+
+Transparency log verification was skipped using --rekor-threshold=0.
+This reduces transparency and auditability.
+
+Vulnerability status:
+Trivy: 0 HIGH/CRITICAL
+Grype: 2 HIGH (sqlite-libs); vulnerability gate remains failed.
+A valid signature does not mean the image is vulnerability-free.
+Private signing key is not included in this repository.

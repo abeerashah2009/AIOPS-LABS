@@ -1,0 +1,55 @@
+TASK 3 - POD SECURITY ADMISSION AND HARDENED WORKLOADS
+2026-12-28T10:15:38+00:00
+
+Namespace PSA labels:
+NAME   STATUS   AGE     LABELS
+shop   Active   7m31s   kubernetes.io/metadata.name=shop,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=v1.35,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+
+Hardened deployment:
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           94s
+
+Hardened pods:
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+api-54c7896bdd-jwv5v   1/1     Running   0          34s   10.244.0.7   cks-lab-control-plane   <none>           <none>
+api-54c7896bdd-lnrg6   1/1     Running   0          46s   10.244.0.6   cks-lab-control-plane   <none>           <none>
+
+Service:
+NAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+api    ClusterIP   10.96.192.233   <none>        8080/TCP   46s
+
+Runtime identity:
+uid=10001 gid=10001 groups=10001
+
+Security context:
+{
+  "serviceAccountName": "api",
+  "automountServiceAccountToken": false,
+  "securityContext": {
+    "runAsGroup": 10001,
+    "runAsNonRoot": true,
+    "runAsUser": 10001,
+    "seccompProfile": {
+      "type": "RuntimeDefault"
+    }
+  },
+  "containerSecurityContext": {
+    "allowPrivilegeEscalation": false,
+    "capabilities": {
+      "drop": [
+        "ALL"
+      ]
+    },
+    "readOnlyRootFilesystem": true
+  },
+  "resources": {
+    "limits": {
+      "cpu": "200m",
+      "memory": "64Mi"
+    },
+    "requests": {
+      "cpu": "50m",
+      "memory": "32Mi"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+===== GATEKEEPER ADMISSION TEST =====
+--- Wait for admission denial ---
+--- Negative test: no owner ---
+Error from server (Forbidden): admission webhook "validation.gatekeeper.sh" denied the request: [ns-must-have-owner] you must provide labels: {"owner"}
+--- Positive test: owner label present ---
+namespace/payments created
+--- Existing namespace fixes ---
+namespace/shop labeled
+namespace/legacy-tools labeled
+--- Audit violations ---
+{
+  "total": 7,
+  "sample": [
+    "shop",
+    "local-path-storage",
+    "legacy-tools",
+    "kube-public",
+    "kube-node-lease",
+    "default",
+    "audit-check"
+  ]
+}
+--- Owner labels ---
+NAME           STATUS   AGE   LABELS
+shop           Active   77m   kubernetes.io/metadata.name=shop,owner=team-shop,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=v1.35,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted
+legacy-tools   Active   77m   kubernetes.io/metadata.name=legacy-tools,owner=team-ops,pod-security.kubernetes.io/audit=baseline,pod-security.kubernetes.io/warn=baseline
+payments       Active   1s    kubernetes.io/metadata.name=payments,owner=team-payments

@@ -1,0 +1,36 @@
+===== KYVERNO NEGATIVE TESTS =====
+--- Test 1: External registry and latest tag ---
+Error from server (Forbidden): pods "bad-latest" is forbidden: violates PodSecurity "restricted:v1.35": allowPrivilegeEscalation != false (container "bad-latest" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "bad-latest" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "bad-latest" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "bad-latest" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+--- Test 2: Local registry image without tag ---
+Error from server (Forbidden): pods "bad-no-tag" is forbidden: violates PodSecurity "restricted:v1.35": allowPrivilegeEscalation != false (container "bad-no-tag" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "bad-no-tag" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "bad-no-tag" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "bad-no-tag" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+--- Test 3: Deployment missing CPU and memory limits ---
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "shop-api" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "shop-api" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "shop-api" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "shop-api" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+error: failed to create deployment: admission webhook "validate.kyverno.svc-fail" denied the request:
+
+resource Deployment/shop/bad-no-limits was blocked due to the following policies
+
+shop-supply-chain-guardrails:
+  autogen-require-limits: 'validation error: CPU and memory limits are required. rule autogen-require-limits failed at path /spec/template/spec/containers/0/resources/limits/'
+--- Test 4: Namespace without owner ---
+Error from server: admission webhook "validate.kyverno.svc-fail" denied the request:
+
+resource Namespace//no-owner-test was blocked due to the following policies
+
+require-namespace-owner:
+  owner-label: 'validation error: Namespaces need an ''owner'' label. rule owner-label failed at path /metadata/labels/owner/'
+===== KYVERNO POSITIVE TEST =====
+--- Restart protected API deployment ---
+deployment.apps/api restarted
+Waiting for deployment "api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+--- Current API pods ---
+NAME                   READY   STATUS        RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+api-646cd8fb7c-26th8   1/1     Terminating   0          19m   10.244.0.17   cks-lab-control-plane   <none>           <none>
+api-646cd8fb7c-n6tn7   1/1     Terminating   0          20m   10.244.0.16   cks-lab-control-plane   <none>           <none>
+api-669b958d5b-jpkn2   1/1     Running       0          13s   10.244.0.27   cks-lab-control-plane   <none>           <none>
+api-669b958d5b-md78p   1/1     Running       0          27s   10.244.0.26   cks-lab-control-plane   <none>           <none>

@@ -1,0 +1,35 @@
+===== TASK 7: FALCO RUNTIME THREAT DETECTION =====
+Mon Dec 28 11:41:18 UTC 2026
+
+===== FALCO DAEMONSET =====
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   1         1         1       1            1           <none>          8m13s
+
+===== DRIVER =====
+Mon Dec 28 11:37:57 2026:    /etc/falco/falco.yaml | schema validation: ok
+Mon Dec 28 11:37:57 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Mon Dec 28 11:37:58 2026:    /etc/falco/rules.d/lab-rules.yaml | schema validation: ok
+Mon Dec 28 11:37:58 2026: Opening 'syscall' source with modern BPF probe.
+
+===== RUNTIME ALERTS =====
+11:38:59.735978992: Warning Package manager run in container (user=<NA> uid=10001 command=apk --version container=toolbox image=docker.io/library/import-2026-12-28 ns=legacy-tools pod=toolbox) container_id=c519ee0e5159 container_name=toolbox container_image_repository=docker.io/library/import-2026-12-28 container_image_tag=2.0 k8s_pod_name=toolbox k8s_ns_name=legacy-tools
+11:41:02.061704982: Notice Shell in shop workload (command=sh -c id; ls /app parent=<NA> pod=api-669b958d5b-md78p image=docker.io/library/import-2026-12-28) container_id=71e4b041d3b4 container_name=api container_image_repository=docker.io/library/import-2026-12-28 container_image_tag=2.2 k8s_pod_name=api-669b958d5b-md78p k8s_ns_name=shop
+
+===== SECURITY CONTROL TESTS =====
+Sensitive file read: blocked (Permission denied)
+Read-only filesystem write: blocked
+Package manager execution: detected
+Shop namespace shell: detected
+Built-in terminal shell alert: not confirmed
+
+===== AUDIT LOG CORRELATION =====
+2026-12-28T11:38:59.351789Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:38:59.351789Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:38:59.998898Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:38:59.998898Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:39:50.026404Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:39:50.026404Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:39:54.761645Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:39:54.761645Z	kubernetes-admin	legacy-tools	toolbox
+2026-12-28T11:41:01.676328Z	kubernetes-admin	shop	api-669b958d5b-md78p
+2026-12-28T11:41:01.676328Z	kubernetes-admin	shop	api-669b958d5b-md78p

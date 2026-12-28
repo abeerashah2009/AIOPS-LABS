@@ -1,0 +1,25 @@
+Image: shop-api:2.2
+Base: python:3.12.16-alpine3.25
+Python: 3.12.16
+Alpine: 3.25.1
+Runtime UID/GID: 10001:10001
+
+Trivy:
+HIGH/CRITICAL findings: 0
+
+Grype:
+Critical: 0
+High: 2
+Medium: 28
+Low: 3
+Negligible: 2
+Fail-on-high exit code: 2
+
+High findings:
+- CVE-2026-154740 (sqlite-libs 3.54.1-r1)
+- CVE-2026-154739 (sqlite-libs 3.54.1-r1)
+
+Decision:
+Image is hardened and Trivy reports no HIGH/CRITICAL findings.
+Grype still reports two HIGH SQLite findings.
+Image is not marked as fully vulnerability-gate approved.

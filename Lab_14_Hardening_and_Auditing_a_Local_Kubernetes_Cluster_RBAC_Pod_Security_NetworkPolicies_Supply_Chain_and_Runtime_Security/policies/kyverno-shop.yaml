@@ -1,0 +1,87 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: shop-supply-chain-guardrails
+  annotations:
+    policies.kyverno.io/category: Supply Chain
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: restrict-registries
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - shop
+      validate:
+        message: "Images must come from localhost:5001/ or curlimages/."
+        pattern:
+          spec:
+            containers:
+              - image: "localhost:5001/*:* | curlimages/*:*"
+
+    - name: disallow-latest-tag
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - shop
+      validate:
+        message: "An explicit, non-latest image tag is required."
+        pattern:
+          spec:
+            containers:
+              - image: "*:* & !*:latest"
+
+    - name: require-limits
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - shop
+      validate:
+        message: "CPU and memory limits are required."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  limits:
+                    memory: "?*"
+                    cpu: "?*"
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-namespace-owner
+spec:
+  validationFailureAction: Enforce
+  background: false
+  rules:
+    - name: owner-label
+      match:
+        any:
+          - resources:
+              kinds:
+                - Namespace
+      exclude:
+        any:
+          - resources:
+              names:
+                - "kube-*"
+                - "kyverno"
+                - "falco"
+                - "default"
+                - "local-path-storage"
+      validate:
+        message: "Namespaces need an 'owner' label."
+        pattern:
+          metadata:
+            labels:
+              owner: "?*"

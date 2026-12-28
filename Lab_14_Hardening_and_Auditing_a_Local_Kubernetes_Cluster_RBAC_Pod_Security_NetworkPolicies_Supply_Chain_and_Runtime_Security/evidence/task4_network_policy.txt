@@ -1,0 +1,130 @@
+TASK 4 - NETWORK POLICY EVIDENCE
+Date: 2026-12-28T10:24:57+00:00
+
+---- NETWORK POLICIES ----
+NAME                            POD-SELECTOR   AGE
+allow-dns-egress                <none>         66s
+allow-frontend-to-api-egress    app=frontend   66s
+allow-frontend-to-api-ingress   app=api        66s
+default-deny-all                <none>         66s
+
+---- NETWORK POLICY YAML ----
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-dns-egress","namespace":"shop"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]}],"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-28T10:23:51Z"
+    generation: 1
+    name: allow-dns-egress
+    namespace: shop
+    resourceVersion: "2525"
+    uid: 84ed99de-d5e6-4a52-8572-782011d52921
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-frontend-to-api-egress","namespace":"shop"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api"}}}]}],"podSelector":{"matchLabels":{"app":"frontend"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-28T10:23:51Z"
+    generation: 1
+    name: allow-frontend-to-api-egress
+    namespace: shop
+    resourceVersion: "2527"
+    uid: 9dde72ce-4da9-4b4f-9890-04d5e6f357c4
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api
+    podSelector:
+      matchLabels:
+        app: frontend
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-frontend-to-api-ingress","namespace":"shop"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"frontend"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-28T10:23:51Z"
+    generation: 1
+    name: allow-frontend-to-api-ingress
+    namespace: shop
+    resourceVersion: "2526"
+    uid: 1997813d-903e-4dac-af7d-7ecb71412f5e
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: frontend
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-all","namespace":"shop"},"spec":{"podSelector":{},"policyTypes":["Ingress","Egress"]}}
+    creationTimestamp: "2026-12-28T10:23:51Z"
+    generation: 1
+    name: default-deny-all
+    namespace: shop
+    resourceVersion: "2524"
+    uid: 6bf569fa-805a-42ed-bbd9-3010c650dd53
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+    - Egress
+kind: List
+metadata:
+  resourceVersion: ""
+
+---- CNI DAEMONSETS ----
+NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kindnet      1         1         1       1            1           kubernetes.io/os=linux   22m
+kube-proxy   1         1         1       1            1           kubernetes.io/os=linux   22m
+
+---- CNI PODS ----
+kindnet-pj55t                                   1/1     Running   0          22m   172.18.0.2   cks-lab-control-plane   <none>           <none>
+
+---- CONNECTIVITY RESULTS ----
+Frontend -> API: ALLOWED
+Intruder -> API: BLOCKED
+Legacy toolbox -> API: BLOCKED
+Frontend -> Internet: BLOCKED
+
+NOTE: Observed NetworkPolicy behavior; Calico is not installed.

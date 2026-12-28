@@ -1,0 +1,13 @@
+TASK 5 - DIGEST PINNED DEPLOYMENT
+Mon Dec 28 11:11:51 UTC 2026
+
+deployment "api" successfully rolled out
+
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                            SELECTOR
+api    2/2     2            2           57m   api          localhost:5001/shop-api@sha256:9ef42a077626a7011bf703a04d290134910992b7f21b0eaf20a335ac6fa3691d   app=api
+
+Image: localhost:5001/shop-api@sha256:9ef42a077626a7011bf703a04d290134910992b7f21b0eaf20a335ac6fa3691d
+Pull policy: Never
+
+api-646cd8fb7c-26th8 | Running | docker.io/library/import-2026-12-28@sha256:199e15573a5cf119fd88ee30d667cad572d639963834a0db844d6c7fefcfd594 | Ready=true
+api-646cd8fb7c-n6tn7 | Running | docker.io/library/import-2026-12-28@sha256:199e15573a5cf119fd88ee30d667cad572d639963834a0db844d6c7fefcfd594 | Ready=true

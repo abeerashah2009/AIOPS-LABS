@@ -1,0 +1,33 @@
+TASK 1 - BASELINE SECURITY SCAN
+2026-12-28T10:07:44+00:00
+
+kube-bench CIS 2.0:
+{
+  "total_pass": 54,
+  "total_fail": 8,
+  "total_warn": 44,
+  "total_info": 0
+}
+
+Kubescape version:
+Your current version is: v4.0.23
+Build commit: 343cf6ad466cadaa1b004f7327feb90c3107c7ee
+Build date: 2026-12-17T14:27:40Z
+
+Kubescape compliance:
+{
+  "complianceScore": 75.29915,
+  "score": 16.546762
+}
+
+Audit event:
+Kubernetes API audit logging verification
+2026-12-28T10:04:20+00:00
+NAME                    STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION   CONTAINER-RUNTIME
+cks-lab-control-plane   Ready    control-plane   104s   v1.35.8   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1014-aws   containerd://2.3.4
+audit-log-maxage=7
+audit-log-maxbackup=3
+audit-log-maxsize=100
+audit-log-path=/etc/kubernetes/audit/kube-apiserver-audit.log
+audit-policy-file=/etc/kubernetes/audit/audit-policy.yaml
+{"level":"Metadata","verb":"create","user":"kubernetes-admin","resource":"namespaces","name":"audit-check","responseCode":201}

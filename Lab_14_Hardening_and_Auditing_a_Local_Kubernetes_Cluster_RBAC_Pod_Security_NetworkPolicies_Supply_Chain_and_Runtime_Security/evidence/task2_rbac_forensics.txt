@@ -1,0 +1,20 @@
+Task 2 - RBAC Least Privilege and Audit Forensics
+2026-12-28T10:10:44+00:00
+NAME                                         CREATED AT
+role.rbac.authorization.k8s.io/ci-deployer   2026-12-28T10:10:26Z
+
+NAME                                                ROLE               AGE
+rolebinding.rbac.authorization.k8s.io/ci-deployer   Role/ci-deployer   18s
+NAME          AGE
+ci-deployer   18s
+default       2m37s
+Error from server (NotFound): clusterrolebindings.rbac.authorization.k8s.io "legacy-shop-admin" not found
+
+CI deployment permission:
+yes
+CI secret permission:
+no
+
+Audit deletion event:
+{"user":"kubernetes-admin","name":"legacy-shop-admin","code":null}
+{"user":"kubernetes-admin","name":"legacy-shop-admin","code":200}
