@@ -1,0 +1,20 @@
+TASK 6 - TRIGGERS AND LIFECYCLE OPERATIONS
+2026-12-28T09:07:37+00:00
+
+---- CONFIG BEFORE-UP TRIGGER ----
+25:  config.trigger.before :up do |t|
+26-    t.info = "AioOps lab: starting machine (LAB_ENV=#{lab_env})"
+27-  end
+28-
+
+---- HOST SMOKE TEST ----
+SMOKE PASS: backends seen: node=web1 node=web2 (attempt 1)
+
+---- ARCHIVED WEB2 LOGS ----
+-rw-rw-r-- 1 ubuntu docker 4.2K Dec 28 09:04 archive/web2-access-20261228090443.jsonl
+26 archive/web2-access-20261228090443.jsonl
+
+---- FINAL MACHINE STATUS ----
+web1,running
+web2,running
+lb,running

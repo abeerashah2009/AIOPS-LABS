@@ -1,0 +1,39 @@
+TASK 7 - BREAK AND FIX SYSTEMATIC TROUBLESHOOTING
+2026-12-28T09:12:12+00:00
+
+---- FAULT 1: YAML LOAD ERROR ----
+Message: Psych::SyntaxError: (/home/ubuntu/vagrant2-lab/platform/nodes.yml): did not find expected '-' indicator while parsing a block collection at line 6 column 3
+Vagrantfile validated successfully.
+
+---- FAULT 2: MISSING SSH KEY ----
+* `private_key_path` file must exist: /home/ubuntu/vagrant2-lab/keys/vagrant_lab_key
+SSH_OK
+
+---- FAULT 3: PORT COLLISION ----
+on these ports. The forwarded port to 8080 is already in use
+    lb: SMOKE PASS: backends seen: node=web1 node=web2 (attempt 1)
+
+---- FAULT 4: ANSIBLE UNDEFINED VARIABLE ----
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: ansible.errors.AnsibleUndefinedVariable: 'app_version' is undefined
+fatal: [web1]: FAILED! => {"changed": false, "msg": "AnsibleUndefinedVariable: 'app_version' is undefined"}
+web1                       : ok=5    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+---- FAULT 5: LATENT NGINX CONFIGURATION ----
+lb                         : ok=5    changed=2    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+---- FINAL VERIFICATION ----
+2
+app_version: "1.0.0"
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+SMOKE PASS: backends seen: node=web1 node=web2 (attempt 1)
+Current machine states:
+
+web1                      running (docker)
+web2                      running (docker)
+lb                        running (docker)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.

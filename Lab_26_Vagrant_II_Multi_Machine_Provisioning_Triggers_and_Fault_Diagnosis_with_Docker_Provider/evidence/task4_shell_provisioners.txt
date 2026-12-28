@@ -1,0 +1,24 @@
+TASK 4 - SHELL PROVISIONERS
+Mon Dec 28 08:46:11 UTC 2026
+
+Provisioner scripts:
+total 8
+-rwxrwxr-x 1 ubuntu docker 503 Dec 28 08:43 bootstrap.sh
+-rwxrwxr-x 1 ubuntu docker 322 Dec 28 08:43 diag.sh
+
+Vagrant validation:
+Vagrantfile validated successfully.
+
+Final node environments:
+[web1]
+NODE_ROLE=web
+LAB_ENV=dev
+PROVISIONED_AT=2026-12-28T08:44:25Z
+[web2]
+NODE_ROLE=web
+LAB_ENV=dev
+PROVISIONED_AT=2026-12-28T08:45:48Z
+[lb]
+NODE_ROLE=lb
+LAB_ENV=dev
+PROVISIONED_AT=2026-12-28T08:44:48Z

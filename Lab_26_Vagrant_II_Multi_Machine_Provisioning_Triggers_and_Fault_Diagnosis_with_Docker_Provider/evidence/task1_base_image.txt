@@ -1,0 +1,21 @@
+TASK 1 - Vagrant Docker Base Image
+Date: 2026-12-28T08:36:50+00:00
+
+Host UID/GID:
+uid=1000(ubuntu) gid=984(docker) groups=984(docker),4(adm),24(cdrom),27(sudo),30(dip),105(lxd),1000(ubuntu)
+
+SSH public key:
+-rw-r--r-- 1 ubuntu docker 94 Dec 28 08:35 /home/ubuntu/vagrant2-lab/keys/vagrant_lab_key.pub
+
+Docker image:
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+aiops/vagrant-base:24.04   7462950426ea        207MB         51.7MB        
+
+Image command:
+[/bin/sh -c ssh-keygen -A && exec /usr/sbin/sshd -D -e]
+
+Vagrant user:
+uid=1000(vagrant) gid=984(vagrant) groups=984(vagrant)
+
+Provider:
+No plugins installed.

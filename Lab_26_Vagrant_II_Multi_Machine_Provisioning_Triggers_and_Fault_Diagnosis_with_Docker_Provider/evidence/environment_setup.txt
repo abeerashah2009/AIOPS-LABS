@@ -1,0 +1,15 @@
+LAB 26 - Vagrant II
+Topic: Multi-Machine Provisioning, Triggers and Fault Diagnosis with the Docker Provider
+Date: 2026-12-28T08:34:38+00:00
+
+Ubuntu 24.04.5 LTS
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       307Mi        14Mi       2.2Gi       2.2Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  9.1G   19G  33% /
+Docker version 29.9.0, build f415da8
+Vagrant 2.4.3
+ansible [core 2.17.7]
+Docker server: 29.9.0

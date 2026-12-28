@@ -1,0 +1,64 @@
+TASK 3 - Data-Driven Multi-Machine Vagrantfile
+Date: 2026-12-28T08:42:11+00:00
+
+Topology:
+defaults:
+  image: aiops/vagrant-base:24.04
+  network_prefix: "172.30.50"
+  memory: 256m
+nodes:
+  - name: web1
+    role: web
+    ip_suffix: 11
+    ssh_port: 2211
+  - name: web2
+    role: web
+    ip_suffix: 12
+    ssh_port: 2212
+  - name: lb
+    role: lb
+    ip_suffix: 10
+    ssh_port: 2210
+    memory: 192m
+    forwarded_ports:
+      - guest: 80
+        host: 8080
+
+Validation:
+Vagrantfile validated successfully.
+
+Machine states:
+1798447339,web1,state,running
+1798447339,web2,state,running
+1798447340,lb,state,running
+
+Docker network:
+vagrant_network_172.30.50.0/24
+
+Container IP and memory:
+/web1 bridge=172.17.0.2 vagrant_network_172.30.50.0/24=172.30.50.11 mem=268435456
+/web2 bridge=172.17.0.3 vagrant_network_172.30.50.0/24=172.30.50.12 mem=268435456
+/lb bridge=172.17.0.4 vagrant_network_172.30.50.0/24=172.30.50.10 mem=201326592
+
+Published ports:
+lb 127.0.0.1:2210->22/tcp, 127.0.0.1:8080->80/tcp
+web2 127.0.0.1:2212->22/tcp
+web1 127.0.0.1:2211->22/tcp
+
+SSH config web2:
+  HostName 127.0.0.1
+  Port 2212
+
+Network connectivity:
+PING 172.30.50.10 (172.30.50.10) 56(84) bytes of data.
+64 bytes from 172.30.50.10: icmp_seq=1 ttl=64 time=0.080 ms
+
+--- 172.30.50.10 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.080/0.080/0.080/0.000 ms
+PING 172.30.50.12 (172.30.50.12) 56(84) bytes of data.
+64 bytes from 172.30.50.12: icmp_seq=1 ttl=64 time=0.056 ms
+
+--- 172.30.50.12 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.056/0.056/0.056/0.000 ms

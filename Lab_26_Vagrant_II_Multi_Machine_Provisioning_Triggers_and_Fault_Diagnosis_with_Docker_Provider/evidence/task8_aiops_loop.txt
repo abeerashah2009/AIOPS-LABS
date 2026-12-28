@@ -1,0 +1,58 @@
+LAB 26 - TASK 8 AIOPS LOOP
+2026-12-28T09:33:42+00:00
+
+---- FIXTURE DETECTOR TESTS ----
+faulty requests=20   errors=4    error_rate= 20.0% p95_ms=    2.0 status=ANOMALY
+healthy requests=18   errors=0    error_rate=  0.0% p95_ms=    2.0 status=OK
+slow  requests=20   errors=0    error_rate=  0.0% p95_ms=  900.0 status=ANOMALY
+SUMMARY: 2 anomalous node(s); probable source: faulty
+PASS: faulty and slow fixtures detected
+
+---- DYNAMIC WEB COUNT ----
+Vagrantfile validated successfully.
+Current machine states:
+
+web1                      running (docker)
+web2                      running (docker)
+lb                        running (docker)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+
+---- NGINX CONFIGURATION ----
+[web1]
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[web2]
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[lb]
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+---- LOAD BALANCER SMOKE ----
+SMOKE PASS: expected=2, seen=2: node=web1 node=web2 (attempt 1)
+
+---- LIVE DETECTOR TEST ----
+    100 200
+collected 100 lines from lb
+collected 50 lines from web1
+collected 50 lines from web2
+lb    requests=100  errors=0    error_rate=  0.0% p95_ms=    1.0 status=OK
+web1  requests=50   errors=0    error_rate=  0.0% p95_ms=    0.0 status=OK
+web2  requests=50   errors=0    error_rate=  0.0% p95_ms=    0.0 status=OK
+web3  requests=30   errors=0    error_rate=  0.0% p95_ms=    0.0 status=OK
+SUMMARY: all nodes healthy
+PASS: live traffic healthy
+
+---- FAULT RATE RESET ----
+---
+# Incident resolved: fault injection disabled
+fault_rate: 0
+
+---- FINAL CONTAINER STATUS ----
+NAMES     STATUS          PORTS
+lb        Up 25 minutes   127.0.0.1:2210->22/tcp, 127.0.0.1:8080->80/tcp
+web2      Up 29 minutes   127.0.0.1:2212->22/tcp
+web1      Up 29 minutes   127.0.0.1:2211->22/tcp

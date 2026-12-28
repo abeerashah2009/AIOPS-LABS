@@ -1,0 +1,10 @@
+.vagrant/
+.ssh_config
+data/
+archive/
+logs/*
+*.bak
+__pycache__/
+*.py[cod]
+.venv/
+.env

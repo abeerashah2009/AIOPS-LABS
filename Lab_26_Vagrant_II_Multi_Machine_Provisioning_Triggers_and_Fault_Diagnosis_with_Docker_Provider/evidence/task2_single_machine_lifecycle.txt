@@ -1,0 +1,16 @@
+TASK 2 - Single-Machine Lifecycle with Docker Provider
+Date: 2026-12-28T08:39:48+00:00
+
+Vagrant validation:
+Vagrantfile validated successfully.
+
+Final machine state:
+1798447190,sandbox,state,not_created
+
+Docker remaining containers:
+
+Synced folder file:
+-rw-rw-r-- 1 1000 984 0 Dec 28 08:39 /home/ubuntu/vagrant2-lab/sandbox/hello-from-guest.txt
+
+Snapshot capability:
+==> sandbox: VM not created. Moving on...
